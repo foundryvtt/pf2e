@@ -12,6 +12,7 @@ import { ItemPF2e, PhysicalItemPF2e } from "@item";
 import { ConditionSource, EffectSource, ItemSourcePF2e, PhysicalItemSource } from "@item/base/data/index.ts";
 import type { PickableThing } from "@module/apps/pick-a-thing-prompt/app.ts";
 import { RollNotePF2e } from "@module/notes.ts";
+import type { TokenDocumentPF2e } from "@scene";
 import { BaseDamageData } from "@system/damage/index.ts";
 import { RollTwiceOption } from "@system/rolls.ts";
 import { DataUnionField, RecordField, StrictNumberField, StrictStringField } from "@system/schema-data-fields.ts";
@@ -158,10 +159,11 @@ function extractRollSubstitutions(
 
 async function processPreUpdateActorHooks(
     changed: Record<string, unknown>,
-    { pack }: { pack: string | null },
+    { parent = null, pack = null }: { parent?: TokenDocumentPF2e | null; pack?: string | null },
 ): Promise<void> {
     const actorId = String(changed._id);
-    const actor = pack ? await game.packs.get(pack)?.getDocument(actorId) : game.actors.get(actorId);
+    // Unlinked token actors aren't in game.actors
+    const actor = parent?.actor ?? (pack ? await game.packs.get(pack)?.getDocument(actorId) : game.actors.get(actorId));
     if (!(actor instanceof ActorPF2e)) return;
 
     // Run preUpdateActor rule element callbacks
@@ -299,6 +301,44 @@ function processChoicesFromData(data: unknown): PickableThing<string>[] {
     return [];
 }
 
+/** Status/circumstance bonuses, non-ability penalties, and battle-form slugs apply on both sides of a fixed-vs-own comparison. */
+function isSharedStatisticModifier(modifier: Modifier): boolean {
+    if (modifier.slug === "battle-form") return true;
+    if (modifier.type === "ability") return false;
+    return ["status", "circumstance"].includes(modifier.type) || modifier.modifier < 0;
+}
+
+/** Whether a listed/fixed modifier should replace the actor's own statistic. */
+function useFixedStatisticModifier({
+    fixed,
+    own,
+    modifiers,
+    ownIfHigher,
+}: {
+    fixed: number;
+    own: number;
+    modifiers: readonly Modifier[];
+    ownIfHigher: boolean;
+}): boolean {
+    const shared = modifiers
+        .filter((m) => m.enabled && isSharedStatisticModifier(m))
+        .reduce((sum, m) => sum + m.modifier, 0);
+    return !ownIfHigher || fixed + shared >= own;
+}
+
+/** Disable ineligible statistic modifiers that do not apply on top of a fixed value. */
+function suppressUnsharedModifiers(statistic: { modifiers: readonly Modifier[] }): void {
+    for (const modifier of statistic.modifiers) {
+        if (isSharedStatisticModifier(modifier)) continue;
+        modifier.adjustments.push({ slug: null, test: () => true, suppress: true });
+        modifier.ignored = true;
+        modifier.enabled = false;
+    }
+    if (statistic instanceof StatisticModifier) {
+        statistic.calculateTotal();
+    }
+}
+
 function createPreselectChoicesField(): PreselectChoicesField {
     return new RecordField(
         new foundry.data.fields.StringField({ required: true, blank: false }),
@@ -337,9 +377,12 @@ export {
     extractNotes,
     extractRollSubstitutions,
     extractRollTwice,
+    isSharedStatisticModifier,
     processChoicesFromData,
     processDamageCategoryStacking,
     processPreUpdateActorHooks,
+    suppressUnsharedModifiers,
+    useFixedStatisticModifier,
 };
 
 export type { PreselectChoicesField };

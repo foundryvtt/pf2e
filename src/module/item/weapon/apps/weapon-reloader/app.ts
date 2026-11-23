@@ -47,13 +47,12 @@ class WeaponReloader extends SvelteApplicationMixin<
 
     /** A special close if clicked outside listener, pre-bound to "this" for add/remove support */
     #closeListener = (event: PointerEvent | KeyboardEvent | WheelEvent) => {
-        if (event instanceof KeyboardEvent && event.key === "Escape") {
+        if (fu.isElementInstanceOf(event, KeyboardEvent) && event.key === "Escape") {
             event.stopPropagation();
             this.close();
         } else if (
-            event instanceof PointerEvent &&
-            event.target instanceof HTMLElement &&
-            event.target.closest(".application") !== this.element
+            fu.isElementInstanceOf(event, PointerEvent) &&
+            htmlClosest(event.target, ".application") !== this.element
         ) {
             this.close();
         }
@@ -199,7 +198,10 @@ class WeaponReloader extends SvelteApplicationMixin<
         document.addEventListener("keydown", this.#closeListener, { signal });
 
         this.#hook = Hooks.on("renderCreatureSheetPF2e", (app) => {
-            if (String((app as CreatureSheetPF2e<CreaturePF2e>).appId) === this.#anchorAppId) this.setPosition();
+            // Wait for the sheet to restore its scroll positions
+            if (String((app as CreatureSheetPF2e<CreaturePF2e>).appId) === this.#anchorAppId) {
+                queueMicrotask(() => this.setPosition());
+            }
         });
     }
 

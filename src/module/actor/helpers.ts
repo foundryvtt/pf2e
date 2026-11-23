@@ -7,7 +7,11 @@ import type { AbilityTrait } from "@item/ability/types.ts";
 import { ActionCost } from "@item/base/data/system.ts";
 import { createEffectAreaLabel } from "@item/helpers.ts";
 import { NPC_ATTACK_ACTIONS } from "@item/melee/values.ts";
-import { getPropertyRuneStrikeAdjustments } from "@item/physical/runes.ts";
+import {
+    getPropertyRuneAttackNotes,
+    getPropertyRuneDegreeAdjustments,
+    getPropertyRuneStrikeAdjustments,
+} from "@item/physical/runes.ts";
 import { EffectAreaShape } from "@item/types.ts";
 import type { AreaAttackContextFlag } from "@module/chat-message/data.ts";
 import { ChatMessagePF2e } from "@module/chat-message/document.ts";
@@ -21,7 +25,6 @@ import {
     extractRollSubstitutions,
     extractRollTwice,
 } from "@module/rules/helpers.ts";
-import { extractDegreeOfSuccessAdjustments } from "@system/degree-of-success.ts";
 import { eventToRollParams } from "@module/sheet/helpers.ts";
 import type { RegionDocumentPF2e, ScenePF2e } from "@scene";
 import type { EnvironmentRegionBehavior } from "@scene/region-behavior/types.ts";
@@ -29,6 +32,7 @@ import { Check, CheckCheckContext, CheckRoll } from "@system/check/index.ts";
 import { DamageDamageContext, DamagePF2e } from "@system/damage/index.ts";
 import { DamageRoll } from "@system/damage/roll.ts";
 import { WeaponDamagePF2e } from "@system/damage/weapon.ts";
+import { extractDegreeOfSuccessAdjustments } from "@system/degree-of-success.ts";
 import type { AttackRollParams, DamageRollParams } from "@system/rolls.ts";
 import { Statistic } from "@system/statistic/statistic.ts";
 import { ErrorPF2e, getActionGlyph, signedInteger, sluggify } from "@util/misc.ts";
@@ -66,7 +70,7 @@ async function resetActors(actors?: Iterable<ActorPF2e>, options: ResetActorsRen
 
     if (options.tokens) {
         for (const token of R.unique(Array.from(actors).flatMap((a) => a.getActiveTokens(true, true)))) {
-            token.simulateUpdate();
+            token.checkAuras();
         }
     }
 }
@@ -599,7 +603,11 @@ function strikeFromMeleeItem(item: MeleePF2e<ActorPF2e>): NPCStrike {
             });
 
             const attackEffects = actor.isOfType("npc") ? await actor.getAttackEffects(item) : [];
-            const notes = [attackEffects, extractNotes(context.origin.actor.synthetics.rollNotes, domains)].flat();
+            const notes = [
+                attackEffects,
+                getPropertyRuneAttackNotes(item),
+                extractNotes(context.origin.actor.synthetics.rollNotes, domains),
+            ].flat();
             const rollTwice =
                 params.rollTwice ||
                 extractRollTwice(context.origin.actor.synthetics.rollTwice, domains, context.options);
@@ -608,13 +616,16 @@ function strikeFromMeleeItem(item: MeleePF2e<ActorPF2e>): NPCStrike {
                 domains,
                 context.options,
             );
-            const dosAdjustments = extractDegreeOfSuccessAdjustments({
-                self: context.origin.actor,
-                selfRole: "origin",
-                opposer: context.target?.actor,
-                domains,
-                options: context.options,
-            });
+            const dosAdjustments = [
+                getPropertyRuneDegreeAdjustments(item),
+                extractDegreeOfSuccessAdjustments({
+                    self: context.origin.actor,
+                    selfRole: "origin",
+                    opposer: context.target?.actor,
+                    domains,
+                    options: context.options,
+                }),
+            ].flat();
 
             const allModifiers = [map, params.modifiers, context.origin.modifiers].flat().filter(R.isTruthy);
             const check = new CheckModifier("strike", context.origin.statistic ?? strike, allModifiers);
@@ -1109,12 +1120,12 @@ export {
     getAttackDamageDomains,
     getRangeIncrement,
     getStrikeAttackDomains,
+    getTempHPSourceId,
     isOffGuardFromFlanking,
     isReallyPC,
     iterateAllItems,
     migrateActorSource,
     resetActors,
-    getTempHPSourceId,
     setHitPointsRollOptions,
     transferItemsBetweenActors,
     userColorForActor,

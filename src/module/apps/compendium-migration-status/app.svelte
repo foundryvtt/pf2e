@@ -4,11 +4,7 @@
     import UnmigratedList from "../migration-summary/unmigrated-list.svelte";
     import type { CompendiumMigrationStatusContext } from "./app.ts";
 
-    const {
-        foundryApp,
-        getState,
-        migrate,
-    }: CompendiumMigrationStatusContext & SvelteAppProps<CompendiumMigrationStatusContext> = $props();
+    const { foundryApp, getState, migrate }: SvelteAppProps<CompendiumMigrationStatusContext> = $props();
     const data = $derived(getState());
     let isMigrating = $state(false);
     let statusEl = $state<HTMLElement>();
@@ -21,8 +17,8 @@
             isMigrating = false;
             // Disabling the button (and removing it on success) drops keyboard focus to the body
             await tick();
-            if (document.activeElement === document.body) {
-                statusEl?.querySelector<HTMLElement>("button, .updated")?.focus();
+            if (statusEl && statusEl.ownerDocument.activeElement === statusEl.ownerDocument.body) {
+                statusEl.querySelector<HTMLElement>("button, .updated")?.focus();
             }
         }
     }

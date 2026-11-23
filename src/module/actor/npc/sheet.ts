@@ -6,16 +6,15 @@ import { NPCSkillsEditor } from "@actor/npc/skills-editor/app.ts";
 import { SheetClickActionHandlers } from "@actor/sheet/base.ts";
 import { createAbilityViewData } from "@actor/sheet/helpers.ts";
 import { RecallKnowledgePopup } from "@actor/sheet/popups/recall-knowledge-popup.ts";
-import { ATTRIBUTE_ABBREVIATIONS, SAVE_TYPES } from "@actor/values.ts";
+import { SAVE_TYPES } from "@actor/values.ts";
 import type { ActorSheetOptions } from "@client/appv1/sheets/actor-sheet.d.mts";
-import type { MeleePF2e, MeleeSource } from "@item/melee/index.ts";
+import type { MeleePF2e } from "@item/melee/index.ts";
 import { createNPCAttackTraitsAndTags, createTagifyTraits, eventToRollParams } from "@module/sheet/helpers.ts";
 import type { UserPF2e } from "@module/user/document.ts";
-import { DicePF2e } from "@scripts/dice.ts";
 import type { HTMLTagifyTagsElement } from "@system/html-elements/tagify-tags.ts";
 import type { StatisticRollParameters } from "@system/statistic/index.ts";
 import { TextEditorPF2e } from "@system/text-editor.ts";
-import { htmlClosest, htmlQuery, htmlQueryAll, localizeList, setHasElement, sortLabeledRecord } from "@util";
+import { htmlClosest, htmlQuery, htmlQueryAll, localizeList, sortLabeledRecord } from "@util";
 import { tagify } from "@util/tags.ts";
 import * as R from "remeda";
 import { NPCConfig } from "./config.ts";
@@ -268,14 +267,16 @@ class NPCSheetPF2e extends AbstractNPCSheet {
 
         // Speed
         const speeds = sheetData.data.movement.speeds;
+        const land = speeds.land;
+        const sourceLand = sourceAttributes.speed.value;
         const noLandTravel = R.omit(speeds, ["land", "travel"]);
         sheetData.speeds = {
             land: {
-                label: speeds.land.label,
-                value: speeds.land.value,
+                label: land?.label ?? "",
+                value: land?.value ?? 0,
                 details: sourceAttributes.speed.details,
-                adjustedHigher: speeds.land.value > sourceAttributes.speed.value,
-                adjustedLower: sourceAttributes.speed.value < speeds.land.value,
+                adjustedHigher: land ? land.value > sourceLand : false,
+                adjustedLower: land ? land.value < sourceLand : sourceLand > 0,
             },
             ...R.mapValues(noLandTravel, (speed, type) => {
                 if (!speed) return null;
@@ -415,18 +416,6 @@ class NPCSheetPF2e extends AbstractNPCSheet {
             return popup.render({ force: true, actor });
         };
 
-        handlers["roll-attribute"] = (event, anchor) => {
-            const attribute = anchor?.parentElement?.dataset.attribute;
-            if (!setHasElement(ATTRIBUTE_ABBREVIATIONS, attribute)) return;
-            const modifier = this.actor.system.abilities[attribute].mod;
-            const parts = ["@modifier"];
-            const title = _loc(`PF2E.AbilityCheck.${attribute}`);
-            const data = { modifier };
-            const speaker = ChatMessage.getSpeaker({ token: this.token, actor: this.actor });
-
-            return DicePF2e.d20Roll({ event, parts, data, title, speaker });
-        };
-
         if (this.isEditable) {
             handlers["generate-attack"] = async (event) => {
                 const actor = this.actor;
@@ -444,21 +433,18 @@ class NPCSheetPF2e extends AbstractNPCSheet {
                         content: _loc("PF2E.Actor.NPC.GenerateAttack.Confirm.Content"),
                         no: { default: true },
                     });
-                    if (proceed) {
-                        await actor.deleteEmbeddedDocuments("Item", existing, { render: false });
-                    } else {
-                        return;
-                    }
+                    if (proceed) await actor.deleteEmbeddedDocuments("Item", existing, { render: false });
+                    else return;
                 }
 
                 // Create actions, and either relink to existing actions or create them
-                const attacks = item.toNPCAttacks().map((a) => a.toObject());
+                const attacks = item.toNPCAttacks();
                 const missingLinks = actor.itemTypes.melee.filter((m) => !m.linkedWeapon);
-                const getComparisonSubset = (item: MeleeSource | MeleePF2e) => ({
+                const getComparisonSubset = (item: MeleePF2e) => ({
                     name: item.name,
                     ...R.pick(item.system, ["action", "range"]),
                 });
-                const pairs = attacks.map((a): [MeleeSource, MeleePF2e | null] => [
+                const pairs = attacks.map((a): [MeleePF2e, MeleePF2e | null] => [
                     a,
                     missingLinks.find(
                         (l) =>
@@ -467,19 +453,27 @@ class NPCSheetPF2e extends AbstractNPCSheet {
                     ) ?? null,
                 ]);
                 const update = {
-                    itemCreates: pairs.filter((p) => !p[1]).map((p) => p[0]),
+                    itemCreates: pairs.filter((p) => !p[1]).map((p) => p[0].toObject()),
                     itemUpdates: pairs
-                        .filter((p): p is [MeleeSource, MeleePF2e] => !!p[1])
-                        .map(([newAction, oldAction]) => ({
-                            _id: oldAction.id,
-                            [`flags.${SYSTEM_ID}.linkedWeapon`]: newAction.flags[SYSTEM_ID].linkedWeapon,
-                        })),
+                        .filter((p): p is [MeleePF2e, MeleePF2e] => !!p[1])
+                        .map(([newAction, oldAction]) => {
+                            type UpdateData = { _id: string; flags?: Record<string, Record<string, unknown>> };
+                            const update: UpdateData = { _id: oldAction.id };
+                            const linkedWeapon = newAction.flags[SYSTEM_ID].linkedWeapon;
+                            if (linkedWeapon) {
+                                const { damageRolls, rules } = oldAction._source.system;
+                                const syncWeaponFeatures =
+                                    Object.keys(damageRolls).length > 1 || rules.length > 0 ? false : _del;
+                                update.flags = { [SYSTEM_ID]: { linkedWeapon, syncWeaponFeatures } };
+                            }
+                            return update;
+                        }),
                 };
                 await applyActorGroupUpdate(actor, update);
 
                 // Show correct notification based on update
                 const localizationKey = `PF2E.Actor.NPC.GenerateAttack.Notification.${update.itemCreates.length ? "New" : "Relinked"}`;
-                ui.notifications.info(_loc(localizationKey, { attack: attacks.at(0)?.name ?? "" }));
+                ui.notifications.info(localizationKey, { format: { attack: attacks.at(0)?.name ?? "" } });
             };
         }
 

@@ -1,3 +1,173 @@
+## 1.7.1
+
+### System Improvements
+
+- (Chromatic Penguin) Add shared list components and port the spell list onto them
+- (Dire Weasel) Allow Keen runes to affect NPC Strikes
+- (Dire Weasel) Emit rune attack notes
+
+### Bugfixes
+
+- (Chromatic Penguin) Fix `reevaluateOnUpdate` grants on unlinked tokens
+- (Chromatic Penguin) Fix natural total roll options for substituted check rolls
+- (Chromatic Penguin) Fix Tab in spell preparation and polish the popover menu
+- (Chromatic Penguin) Fix TokenImage scale on tokens without autoscale
+- (Chromatic Penguin) Fix worn-or-held and misread worn usages
+- (Chromatic Penguin) Mark Svelte drops as handled instead of stopping them
+- (stwlam) Fix application of creature size in `BattleFormRuleElement`
+- (stwlam) Fix scrollability of `UserConfigPF2e`'s upstream content tab
+- (stwlam) Guard against non-GMs attempting to set initial world time
+- (Supe) Fix inventory search filter on limited merchants
+
+### Data Updates
+
+- (Ambrose) Condense Animal Form spell effect
+- (Dantar) Replace empty /act perform with Perform action
+- (kromko) Add missing localization strings
+- (kromko) Add missing SF embedded physical item and spell compendium sources
+- (kromko) Add missing text to lashunta ancestry journal page
+- (kromko) Standardize background description formatting
+- (Longstrider) Automate technomancer archetype
+- (Longstrider) Brush up pharmacologist, shield ace, and vehicle pilot archetypes
+
+## 1.7.0
+
+### System Improvements
+
+- (Chromatic Penguin) Keep ammunition rules off alternate weapon usages
+- (Dantar) Display confirmation dialog when clicking to remove rule elements
+- (Dantar) Inherit runes and materials from linked weapons for NPC attacks
+- (Dantar) Make Shift a default confirmation skip button
+- (In3luki) Add `defense` filter to Compendium Browser spell tab
+- (stwlam) Add support for applying elite/weak adjustments to non-persisted NPCs
+
+### Bugfixes
+
+- (Cerapter) Fix ammunition crafted with `CraftingAbility.craft()` not getting the infused trait
+- (Chromatic Penguin) Allow 8-digit organized play numbers and brush up level bump toggle styling
+- (Chromatic Penguin) Default troop movement to Stride when combat starts
+- (Chromatic Penguin) Fix hotbar macros for roll option toggles with suboptions
+- (Chromatic Penguin) Fix NPC class DC for critical specialization saves
+- (Chromatic Penguin) Fix token resize errors when no scene is viewed
+- (Chromatic Penguin) Hide parties and party members a user does not have permission to see in the directory
+- (Chromatic Penguin) Place templates exclusively on the currently viewed scene level
+- (Chromatic Penguin) Prevent V1 sheet styles from leaking into V2 sheets
+- (Chromatic Penguin) Refrain from resolving ignored RollOptions
+- (Dantar) Make lore proficiencies adjust to sheet width
+- (stwlam) Fix handling of `syncWeaponFeatures` flag when regenerating NPC attacks
+
+### Data Updates
+
+- (Ikaguia) Add automation for Exceptional Reach, Long Reach, Stretching Reach, and Whirling Swipe
+- (kromko) Fix minor formatting issues and inline links in technomancer feats
+- (kromko) Improve formatting of tables in Improving Equipment journal page
+- (Longstrider) Add "One regional language" to ancestries
+- (Longstrider) Add spellshape feats to technomancer Programming Languages
+- (Longstrider) Automate technomancer basics and brush up feat descriptions
+- (Longstrider) Brush up grenadier, junkomancer, mechanic, and nanocyte archetypes
+- (Longstrider) Fix Magefoil Grenades' and Szynegation Grenades' groups and base items
+- (nobbyfix) Fix Nanite Snipe's traits, damage type, and description
+- (steve148) Fix Null Space Chamber's price and Server of the Streamer's skill name
+- (Tikael) Fix description of SF2e android Constructed feature
+- (Tikael) Make Glitching, Suppressed, and Untethered condition items
+
+### Under the Hood
+
+- (Chromatic Penguin) Add AppV2 actor base sheet
+- (Dantar) Make land speed nullable
+- (stwlam) Divert system token management to upstream API
+
+## 1.6.1
+
+### Bugfixes
+
+- (Chromatic Penguin) Fix detached window handling across apps
+- (Chromatic Penguin) Fix missing spell level on spell prep links
+- (Chromatic Penguin) Fix modifier tooltip type options on Firefox and brush up value stepper
+- (Dantar) Fix familiar abilities formatting
+- (Dantar) Fix skill proficiency selector sizing on Firefox
+- (Dantar) Make Pick-a-thing's placeholder localizable
+- (Dantar) Prevent AE-likes pushing duplicate entries onto complex-object arrays
+
+### Data Updates
+
+- (Ambrose) Add Improvised Weapons entry and correct Improving Equipment section in GM screen
+- (Ambrose) Add missing Junk Grenade spell and localize Junk trait
+- (Ambrose) Correct Necrotic Infusion (Tactical)'s name
+- (Dantar) Fix grenade rarities
+- (kromko) Add missing localizations
+- (kromko) Add missing trait to mechanic class features and prerequisite to Quickened Nanites
+- (kromko) Correct corrosive grenade names
+- (kromko) Fix formatting and capitalization in some item and spell names and descriptions
+- (kromko) Update necrolung description and rules, and remove the superior version
+- (Longstrider) Brush up mechanic class features, actions, and feats
+- (nobbyfix) Add localization for Tech Core armor traits
+- (nobbyfix) Update publication source for various Starfinder items
+- (Tikael) Fix usage of Arcane Adapter and Impact Enhancer
+
+### Under the Hood
+
+- (Chromatic Penguin) Convert `AncestrySystemData` to `TypeDataModel`
+
+## 1.6.0
+
+### Highlights
+
+- (Ambrose, Mecha Maya, Rigo, Tikael) Add Tech Core content
+
+### System Improvements
+
+- (Chromatic Penguin) Add `affects` option to `AdjustDegreeOfSuccess`
+- (Chromatic Penguin) Add temporary HP roll options
+- (Chromatic Penguin) Use listed damage for PC Strike REs with a fixed attack modifier
+- (Dantar) Allow Strike RE for PCs to use own or fixed attack modifier
+- (Dantar) Brush up persistent damage chat card
+- (Dantar) Show travel speed breakdown tooltip
+- (Idle) Add `preselectChoices` to auras
+- (kromko) Apply derived feat traits in compendium browser filters
+- (kromko) Improve feat embed headings and support a generic feature level label
+- (stwlam) Make RE-created lore skills non-editable from PC and NPC sheets
+- (stwlam) Prepare base data of lore skills early enough for AE-likes
+- (Supe) Close tooltip when opening scene darkness slider
+
+### Bugfixes
+
+- (Ambrose) Fix localization for World Clock settings in Scene config
+- (Chromatic Penguin) Allow null NPC skill bases and show the resolved modifier as placeholder
+- (Chromatic Penguin) Always give magazine weapons a capacity of 1
+- (Chromatic Penguin) Brush up compendium browser accessibility and theming
+- (Chromatic Penguin) Fix class features without a source ID not being granted on level up
+- (Chromatic Penguin) Fix logo border and PF logo showing on SF limited character sheet
+- (Chromatic Penguin) Fix mirrored tokens ignoring scale in chat portraits
+- (Chromatic Penguin) Keep drag data for content links in detached and AppV2 windows
+- (HeliumAnt) Fix parchment backgrounds when served under a route prefix
+- (kromko) Strip special characters and lower diacritic marks in ABC Picker search
+- (stwlam) Check that token is on viewed level in `TokenPF2e#_isVisionSource`
+- (stwlam) Handle unquantified Reach trait when determining reach of NPC attacks
+- (stwlam) Honor `Scene#environment#darknessLock` in `ScenePF2e#darknessSyncedToTime`
+
+### Data Updates
+
+- (kromko) Change SF archetypes journal to use enhanced feat embeds
+- (kromko) Clean up some equipment effects
+- (kromko) Consolidate some lores
+- (kromko) Fix a few embedded item sources
+- (kromko) Fix some broken links
+- (kromko) Fix typo in Blinding Awe description
+- (kromko) Remove inline checks and links from trait descriptions
+- (Longstrider) Add Medicinal Trinket effect
+- (Longstrider) Add missing traits to Strength in Numbers
+- (Longstrider) Add Nightmare spell link to Desna entries
+- (Longstrider) Brush up brenneri, copaxi, fonqugon, formian, ijtikri, izalguun, madrosarai, maraquoi, moyishuu, and novian feats
+- (Longstrider) Brush up Secrets of the Swarm item descriptions
+- (steve148) Fix functionary's mask rarity
+- (theksi) Add actors and items from Starfinder Society scenarios 2-01 through 2-06
+- (Tikael) Clean up and localize background lore skills
+
+### Under the Hood
+
+- (stwlam) Consolidate perception preparation among creature actors
+
 ## 1.5.1
 
 ### System Improvements
