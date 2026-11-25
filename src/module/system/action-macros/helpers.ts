@@ -357,6 +357,12 @@ class ActionMacroHelpers {
         return bestItem ?? null;
     }
 
+    static getManeuverWeapon(actor: ActorPF2e, traits: WeaponTrait[], selector: string): WeaponPF2e<ActorPF2e> | null {
+        const weapon = ActionMacroHelpers.getBestEquippedItemForAction(actor, traits, selector);
+        if (weapon || !actor.isOfType("character")) return weapon;
+        return actor.system.actions.find((s) => s.item.slug === "basic-unarmed")?.item ?? null;
+    }
+
     /** Attempts to get the label for the given statistic using a slug */
     static getSimpleCheckLabel(slug: string): string | null {
         switch (slug) {
