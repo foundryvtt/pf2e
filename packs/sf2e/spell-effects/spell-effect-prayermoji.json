@@ -4,7 +4,7 @@
     "name": "Spell Effect: Prayermoji",
     "system": {
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.sf2e.spells.Item.Prayermoji]</p>\n<p>You gain one of the following benefits:</p><ul><li><p><strong>Prayer of Grace</strong> You gain a +20-foot status bonus to your Speeds until the start of your next turn.</p></li><li><p><strong>Prayer of Healing</strong> You regain Hit Points at the start of your next turn.</p></li><li><p><strong>Prayer of Protection</strong> You gain a +1 status bonus to AC and saving throws until the start of your next turn.</p></li><li><p><strong>Prayer of Retribution</strong> Until the start of your next turn, creatures that hit you with melee Strikes take spirit damage.</p></li></ul>"
+            "value": "<p>Granted by @UUID[Compendium.sf2e.spells.Item.Prayermoji]</p>\n<p>You gain one of the following benefits:</p><ul><li><p><strong>Prayer of Grace</strong> You gain a +20-foot status bonus to your Speeds.</p></li><li><p><strong>Prayer of Healing</strong> You regain Hit Points at the start of your turn.</p></li><li><p><strong>Prayer of Protection</strong> You gain a +1 status bonus to AC and saving throws.</p></li><li><p><strong>Prayer of Retribution</strong> Creatures that hit you with melee Strikes take spirit damage.</p></li></ul>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -25,23 +25,23 @@
             {
                 "alwaysActive": true,
                 "key": "RollOption",
-                "label": "Prayeremoji",
+                "label": "PF2E.SpecificRule.SpellEffectPrayermoji.Label",
                 "option": "prayer",
                 "suboptions": [
                     {
-                        "label": "Prayer of Grace",
+                        "label": "PF2E.SpecificRule.SpellEffectPrayermoji.PrayerofGrace",
                         "value": "grace"
                     },
                     {
-                        "label": "Prayer of Healing",
+                        "label": "PF2E.SpecificRule.SpellEffectPrayermoji.PrayerofHealing",
                         "value": "healing"
                     },
                     {
-                        "label": "Prayer of Protection",
+                        "label": "PF2E.SpecificRule.SpellEffectPrayermoji.PrayerofProtection",
                         "value": "protection"
                     },
                     {
-                        "label": "Prayer of Retribution",
+                        "label": "PF2E.SpecificRule.SpellEffectPrayermoji.PrayerofRetribution",
                         "value": "retribution"
                     }
                 ],
@@ -96,7 +96,7 @@
                 "selector": [
                     "damage-received"
                 ],
-                "text": "You take @Damage[(@item.level - 1)[spirit]] damage",
+                "text": "PF2E.SpecificRule.SpellEffectPrayermoji.PrayerofRetributionNote",
                 "title": "{item|name}"
             }
         ],
