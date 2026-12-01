@@ -406,20 +406,15 @@
         }
 
         > :global(.rarity-uncommon) {
-            --rarity-color: var(--color-rarity-uncommon);
+            color: var(--color-text-rarity-uncommon);
         }
 
         > :global(.rarity-rare) {
-            --rarity-color: var(--color-rarity-rare);
+            color: var(--color-text-rarity-rare);
         }
 
         > :global(.rarity-unique) {
-            --rarity-color: var(--color-rarity-unique);
-        }
-
-        /* Normal rarity colors are too dark to read on dark mode */
-        > :global(:is(.rarity-uncommon, .rarity-rare, .rarity-unique)) {
-            color: light-dark(var(--rarity-color), oklch(from var(--rarity-color) 0.78 c h));
+            color: var(--color-text-rarity-unique);
         }
     }
 </style>
