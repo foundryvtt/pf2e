@@ -25,7 +25,7 @@ async function treatWoundsMacroCallback({
 }): Promise<void> {
     const successLabel = outcome ? _loc(`PF2E.Check.Result.Degree.Check.${outcome}`) : "";
     const magicHands = CheckFeat(actor, "magic-hands");
-    const riskySurgery = !!message.flags[SYSTEM_ID].modifiers?.some((m) => m.slug === "risky-surgery" && m.enabled);
+    const riskySurgery = !!message.flags[SYSTEM_ID].context?.options?.includes("risky-surgery");
     const bonusString = bonus > 0 ? `+ ${bonus}` : "";
 
     const healFormula = (() => {
