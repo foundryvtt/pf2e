@@ -128,8 +128,8 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         style: ({ content, filename }: { content: string; filename?: string }) =>
             filename?.includes("node_modules") ? undefined : { code: `@layer ${systemLayer}components { ${content} }` },
     };
-    // Third-party CSS keeps its place at the start of the base rules. It can end up ahead of layers.css in the
-    // bundle, so it repeats the layer order to keep its own layer from being declared first.
+    // Third-party CSS gets its own layer. It can end up ahead of layers.css in the bundle, so it repeats the layer
+    // order to keep its own layer from being declared first.
     const layerOrder = fs
         .readFileSync(path.resolve(ROOT_DIR, "src/styles/layers.css"), "utf-8")
         .match(/@layer [^;]+;/)?.[0];
@@ -137,7 +137,7 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         name: "vendor-layer",
         transform: (code, id) => {
             if (!/node_modules\/.+\.css$/.test(id)) return;
-            const layered = `${layerOrder}\n@layer base { ${code} }`;
+            const layered = `${layerOrder}\n@layer vendor { ${code} }`;
             return command === "serve" ? `@layer system { ${layered} }` : layered;
         },
     };
