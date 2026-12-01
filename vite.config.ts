@@ -108,13 +108,19 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
     // sf2e styling is appended to the main stylesheet only. Svelte components are system-agnostic and theme
     // themselves through CSS custom properties.
     const stylesDir = path.resolve(ROOT_DIR, "src/styles").split(path.sep).join("/");
+    const staticDir = path.resolve(ROOT_DIR, "static").split(path.sep).join("/");
     const sf2eStyles: Vite.Plugin = {
         name: "sf2e-styles",
         enforce: "pre",
         transform: (code, id) => {
             if (SYSTEM_ID !== "sf2e") return;
-            if (id === `${stylesDir}/main.css`) return `${code}\n@import "./sf2e/index.css" layer(base);`;
-            if (id === `${stylesDir}/vite-hmr.css`) return `${code}\n@import "./sf2e/index.css" layer(system.base);`;
+            if (id === `${stylesDir}/main.css`) {
+                return `${code}\n@import "./sf2e/tokens.css" layer(tokens);\n@import "./sf2e/index.css" layer(base);`;
+            }
+            if (id === `${stylesDir}/vite-hmr.css`) {
+                const tokens = `@import "./sf2e/tokens.css" layer(system.tokens);`;
+                return `${code}\n${tokens}\n@import "./sf2e/index.css" layer(system.base);`;
+            }
             return;
         },
     };
@@ -243,7 +249,8 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
                 name: "hmr-handler",
                 apply: "serve",
                 handleHotUpdate(context) {
-                    if (context.file.startsWith(path.resolve(outDir))) return;
+                    // Only static/ holds the system's lang files and templates
+                    if (!context.file.startsWith(`${staticDir}/`)) return;
                     if (context.file.endsWith("en.json")) {
                         const basePath = context.file.slice(context.file.indexOf("lang/"));
                         console.debug(`Updating lang file at ${basePath}`);
