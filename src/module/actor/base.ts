@@ -642,10 +642,9 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
 
             // Set default token dimensions for familiars and vehicles
             const dimensionMap: { [K in ActorType]?: number } = { familiar: 0.5, vehicle: 2 };
-            const dimension = dimensionMap[source.type] ?? 1;
-            merged.prototypeToken.height ??= dimension;
-            merged.prototypeToken.width ??= dimension;
-            merged.prototypeToken.depth ??= dimension;
+            merged.prototypeToken.height ??= dimensionMap[source.type] ?? 1;
+            merged.prototypeToken.width ??= merged.prototypeToken.height;
+            merged.prototypeToken.depth ??= merged.prototypeToken.height;
 
             const sourceSize = source.system?.traits?.size?.value;
             if (linkToActorSize && sourceSize) {
