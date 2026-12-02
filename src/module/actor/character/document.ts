@@ -28,7 +28,7 @@ import {
 } from "@actor/modifiers.ts";
 import { CheckContext } from "@actor/roll-context/check.ts";
 import { DamageContext } from "@actor/roll-context/damage.ts";
-import type { AttributeString } from "@actor/types.ts";
+import type { AttributeString, SaveType } from "@actor/types.ts";
 import { ATTRIBUTE_ABBREVIATIONS, SAVE_TYPES } from "@actor/values.ts";
 import type { Rolled } from "@client/dice/_module.d.mts";
 import type {
@@ -73,7 +73,7 @@ import { Predicate } from "@system/predication.ts";
 import { AttackRollParams, DamageRollParams, RollParameters } from "@system/rolls.ts";
 import { ArmorStatistic, Statistic } from "@system/statistic/index.ts";
 import { createHTMLElement } from "@util";
-import { ErrorPF2e, getActionGlyph, setHasElement, signedInteger, sluggify } from "@util/misc.ts";
+import { ErrorPF2e, getActionGlyph, setHasElement, signedInteger, sluggify, tupleHasValue } from "@util/misc.ts";
 import { traitSlugToObject } from "@util/tags.ts";
 import * as R from "remeda";
 import { CharacterCrafting } from "./crafting/index.ts";
@@ -1165,6 +1165,17 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
             return { type, value: areaAnnotation.value || (type === "burst" ? 5 : itemRange) };
         })();
 
+        const saveType = ((): SaveType => {
+            // Handle grenades
+            if (weapon.baseType === "grenade") {
+                const description = weapon.system.description.value;
+                const saveMatch = description.match(/Check\[(?<saveType>fortitude|reflex|will)\|against:class\]/);
+                const value = saveMatch?.groups?.saveType;
+                if (tupleHasValue(SAVE_TYPES, value)) return value;
+            }
+            return "reflex";
+        })();
+
         const actionLabel = `PF2E.Actions.${sluggify(action, { camel: "bactrian" })}.Title`;
         const weaponSlug = weapon.slug ?? sluggify(weapon.name);
         const meleeOrRanged = weapon.isMelee ? "melee" : "ranged";
@@ -1228,6 +1239,7 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
                             actionCost,
                             options,
                             area,
+                            saveType,
                         });
                     },
                 },

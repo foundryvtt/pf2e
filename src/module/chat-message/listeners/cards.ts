@@ -230,7 +230,11 @@ class ChatCards {
                     const dc =
                         (tupleHasValue(["area-fire", "auto-fire"], context?.type) ? context.dc : null) ??
                         (attack && "statistic" in attack ? attack.statistic.dc : null);
-                    return this.#rollActorSaves({ event, saveType: "reflex", origin: actor, item, dc });
+                    const saveType = tupleHasValue(["area-fire", "auto-fire"], context?.type) ? context.saveType : null;
+                    if (!tupleHasValue(SAVE_TYPES, saveType)) {
+                        throw ErrorPF2e(`"${saveType}" is not a recognized save type`);
+                    }
+                    return this.#rollActorSaves({ event, saveType, origin: actor, item, dc });
                 }
                 case "roll-area-damage":
                     attack?.damage?.({ event });

@@ -45,7 +45,7 @@ import { CheckModifier, Modifier, StatisticModifier, createAttributeModifier } f
 import type { NPCAreaAttack, NPCAttackAction, NPCStrike } from "./npc/data.ts";
 import { CheckContext } from "./roll-context/check.ts";
 import { DamageContext } from "./roll-context/damage.ts";
-import type { ActorGroupUpdate, AttributeString, AuraEffectData } from "./types.ts";
+import type { ActorGroupUpdate, AttributeString, AuraEffectData, SaveType } from "./types.ts";
 
 /**
  * Reset and rerender a provided list of actors. Omit argument to reset all world and synthetic actors
@@ -760,6 +760,7 @@ function areaFireFromMeleeItem(item: MeleePF2e<ActorPF2e>): NPCAreaAttack {
                         actionCost,
                         options: baseOptions,
                         area: item.system.area,
+                        saveType: "reflex",
                     });
                 },
             },
@@ -877,6 +878,7 @@ interface AreaAttackOptions {
     actionCost: ActionCost;
     options: string[];
     area: { type: EffectAreaShape; value: number };
+    saveType: SaveType;
 }
 
 /** Creates an area fire message with buttons to roll saves and damage */
@@ -889,6 +891,7 @@ async function createAreaAttackMessage({
     actionCost,
     options,
     area,
+    saveType,
 }: AreaAttackOptions): Promise<void> {
     const dc = statistic.dc;
 
@@ -909,7 +912,7 @@ async function createAreaAttackMessage({
         description,
         saveLabel: _loc("PF2E.SaveDCLabelBasic", {
             dc: dc.value,
-            type: _loc(CONFIG.PF2E.saves.reflex),
+            type: _loc(CONFIG.PF2E.saves[saveType]),
         }),
         areaLabel: createEffectAreaLabel(area),
         saveBreakdown: dc.breakdown,
@@ -917,6 +920,7 @@ async function createAreaAttackMessage({
     const context: AreaAttackContextFlag = {
         type: action,
         area,
+        saveType,
         identifier,
         domains: dc.domains,
         options,
