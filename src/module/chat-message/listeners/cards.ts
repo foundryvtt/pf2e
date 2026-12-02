@@ -230,7 +230,10 @@ class ChatCards {
                     const dc =
                         (tupleHasValue(["area-fire", "auto-fire"], context?.type) ? context.dc : null) ??
                         (attack && "statistic" in attack ? attack.statistic.dc : null);
-                    const saveType = tupleHasValue(["area-fire", "auto-fire"], context?.type) ? context.saveType : null;
+                    // Fall back to the default reflex for messages created in 8.7.2 or earlier
+                    const saveType = tupleHasValue(["area-fire", "auto-fire"], context?.type)
+                        ? (context.saveType ?? "reflex")
+                        : null;
                     if (!tupleHasValue(SAVE_TYPES, saveType)) {
                         throw ErrorPF2e(`"${saveType}" is not a recognized save type`);
                     }
