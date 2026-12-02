@@ -1169,7 +1169,7 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
             // Handle grenades
             if (weapon.baseType === "grenade") {
                 const description = weapon.system.description.value;
-                const saveMatch = description.match(/Check\[(?<saveType>fortitude|reflex|will)\|against:class\]/);
+                const saveMatch = description.match(/Check\[(?<saveType>fortitude|reflex|will)\|against:class.*\]/);
                 const value = saveMatch?.groups?.saveType;
                 if (tupleHasValue(SAVE_TYPES, value)) return value;
             }
