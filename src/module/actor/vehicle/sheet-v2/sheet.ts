@@ -22,6 +22,7 @@ class VehicleSheetV2 extends ActorSheetPF2eV2<VehiclePF2e> {
         primary: {
             tabs: [
                 { id: "details", label: "PF2E.Details", icon: "fa-solid fa-dharmachakra" },
+                { id: "actions", label: "PF2E.TabActionsLabel", glyph: "1" },
                 { id: "description", label: "PF2E.TabDescriptionLabel", icon: "fa-solid fa-book-open-reader" },
             ],
         },

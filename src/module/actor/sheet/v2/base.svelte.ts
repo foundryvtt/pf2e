@@ -10,6 +10,7 @@ import { itemIsOfType } from "@item/helpers.ts";
 import { sizeItemForActor, transferCredits } from "@item/physical/helpers.ts";
 import { TradeDialog } from "@module/apps/trade-dialog/app.svelte.ts";
 import type { DropCanvasItemData } from "@module/canvas/drop-canvas-data.ts";
+import { isDropHandled } from "@module/sheet/drop-target.ts";
 import { eventToRollParams } from "@module/sheet/helpers.ts";
 import { SvelteApplicationMixin, type SvelteApplicationRenderContext } from "@module/sheet/mixin.svelte.ts";
 import { DamageRoll } from "@system/damage/roll.ts";
@@ -47,6 +48,8 @@ interface SheetPermissions {
 }
 
 interface ActorSheetStateV2 {
+    /** The same actor each render. Reading it from the state reruns whatever is built from it. */
+    actor: ActorPF2e;
     permissions: SheetPermissions;
     tabs: SheetTabData[];
     activeTab: string;
@@ -137,6 +140,7 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
             ...context,
             foundryApp: this,
             state: {
+                actor,
                 permissions,
                 tabs: this.sheetTabs,
                 activeTab: this.activeTab,
@@ -167,9 +171,14 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
         try {
             if (this.isEditable) await this.actor.update({ [path]: value });
         } catch (error) {
-            ui.notifications.error(error instanceof Error ? error.message : String(error), { console: true });
+            this.reportError(error);
         }
         return fu.getProperty(this.actor._source, path);
+    }
+
+    /** Notify and log a failed write, like core's form handler, rather than leave an unhandled rejection */
+    reportError(error: unknown): void {
+        ui.notifications.error(error instanceof Error ? error.message : String(error), { console: true });
     }
 
     protected openTagSelector(objectProperty: string, configTypes: SelectableTagField[]): void {
@@ -214,6 +223,8 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
 
     /** Core reads the drop data too late for uncached compendium items and doesn't pass drop zone context */
     protected override async _onDrop(event: DragEvent): Promise<void> {
+        // A list inside the sheet already took it
+        if (isDropHandled(event)) return;
         const data = TextEditorPF2e.getDragEventData(event);
         await this.handleDrop(R.isPlainObject(data) ? data : {}, event);
     }
