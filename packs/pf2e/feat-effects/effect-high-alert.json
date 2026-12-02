@@ -25,7 +25,12 @@
             {
                 "key": "FlatModifier",
                 "predicate": [
-                    "origin:trait:devil"
+                    {
+                        "or": [
+                            "origin:trait:devil",
+                            "high-alert"
+                        ]
+                    }
                 ],
                 "selector": [
                     "ac",
@@ -33,6 +38,13 @@
                 ],
                 "type": "circumstance",
                 "value": 1
+            },
+            {
+                "domain": "all",
+                "key": "RollOption",
+                "label": "Attacker allied with Cheliax",
+                "option": "high-alert",
+                "toggleable": true
             }
         ],
         "start": {
