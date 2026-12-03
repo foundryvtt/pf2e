@@ -162,7 +162,7 @@
     }
 
     .item {
-        align-items: top;
+        align-items: flex-start;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -228,7 +228,6 @@
                 &.selected {
                     font-weight: 600;
                     opacity: unset;
-                    color: var();
                 }
             }
         }

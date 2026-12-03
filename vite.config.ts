@@ -373,7 +373,7 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
             watch: { ignored: ["dist", "packs", "packs-temp", "tests"].map((d) => path.resolve(ROOT_DIR, d, "**")) },
         },
         plugins,
-        css: { devSourcemap: buildMode === "development" },
+        dev: { sourcemap: { js: true, css: buildMode === "development" } },
     };
 });
 
