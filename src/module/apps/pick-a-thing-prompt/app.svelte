@@ -183,7 +183,6 @@
         .item-info {
             --button-size: var(--font-size-24);
             border: 1px solid var(--border-color);
-            min-width: 120px;
             justify-content: center;
             width: var(--font-size-24);
             min-width: unset;
