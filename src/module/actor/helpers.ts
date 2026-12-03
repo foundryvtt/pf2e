@@ -35,6 +35,8 @@ import { WeaponDamagePF2e } from "@system/damage/weapon.ts";
 import { extractDegreeOfSuccessAdjustments } from "@system/degree-of-success.ts";
 import type { AttackRollParams, DamageRollParams } from "@system/rolls.ts";
 import { Statistic } from "@system/statistic/statistic.ts";
+import { TextEditorPF2e } from "@system/text-editor.ts";
+import { createHTMLElement } from "@util";
 import { ErrorPF2e, getActionGlyph, signedInteger, sluggify } from "@util/misc.ts";
 import { traitSlugToObject } from "@util/tags.ts";
 import * as R from "remeda";
@@ -760,7 +762,7 @@ function areaFireFromMeleeItem(item: MeleePF2e<ActorPF2e>): NPCAreaAttack {
                         actionCost,
                         options: baseOptions,
                         area: item.system.area,
-                        saveType: "reflex",
+                        save: { statistic: "reflex", basic: true },
                     });
                 },
             },
@@ -878,7 +880,7 @@ interface AreaAttackOptions {
     actionCost: ActionCost;
     options: string[];
     area: { type: EffectAreaShape; value: number };
-    saveType: SaveType;
+    save?: { statistic: SaveType; basic: boolean };
 }
 
 /** Creates an area fire message with buttons to roll saves and damage */
@@ -891,7 +893,7 @@ async function createAreaAttackMessage({
     actionCost,
     options,
     area,
-    saveType,
+    save,
 }: AreaAttackOptions): Promise<void> {
     const dc = statistic.dc;
 
@@ -907,13 +909,23 @@ async function createAreaAttackMessage({
         item,
         traits: [traitSlugToObject("attack", CONFIG.PF2E.actionTraits)],
     });
+    const saveType = save?.statistic;
+    const saveLabel = ((): string | null => {
+        if (!saveType) return null;
+        const saveKey = save?.basic ? "PF2E.SaveDCLabelBasic" : "PF2E.SaveDCLabel";
+        const localized = _loc(saveKey, {
+            dc: dc.value,
+            type: _loc(CONFIG.PF2E.saves[saveType]),
+        });
+        const tempElement = createHTMLElement("div", { innerHTML: localized });
+        const visibility = game.pf2e.settings.metagame.dcs ? "all" : "owner";
+        TextEditorPF2e.convertXMLNode(tempElement, "dc", { visibility, whose: null });
+        return tempElement.innerHTML;
+    })();
     const content = await fa.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/chat/action/area-fire.hbs`, {
         actor,
         description,
-        saveLabel: _loc("PF2E.SaveDCLabelBasic", {
-            dc: dc.value,
-            type: _loc(CONFIG.PF2E.saves[saveType]),
-        }),
+        saveLabel,
         areaLabel: createEffectAreaLabel(area),
         saveBreakdown: dc.breakdown,
     });
