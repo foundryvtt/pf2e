@@ -3,7 +3,7 @@ import { ElevatedPoint, Point } from "@common/_types.mjs";
 import { DatabaseCreateOperation } from "@common/abstract/_types.mjs";
 import { BaseShapeData } from "@common/data/_module.mjs";
 import { SpriteMesh } from "../containers/_module.mjs";
-import { AmbientSound, PlaceableObject, Region } from "../placeables/_module.mjs";
+import { AmbientSound, PlaceableObject, Region, Token } from "../placeables/_module.mjs";
 import PointSoundSource from "../sources/point-sound-source.mjs";
 import { CanvasLayerOptions } from "./base/canvas-layer.mjs";
 
@@ -185,4 +185,78 @@ interface RegionPlacementOptions<TRegion extends Region> {
         shapeIndex: number;
         shapeCount: number;
     }) => boolean | void;
+}
+
+interface TokenPlacementOptions<TToken extends Token> {
+    /**
+     * Create the Tokens? If false, the preview documents is returned. Default: `true`. Non-GMs cannot create Tokens
+     * while the game is paused.
+     */
+    create?: boolean;
+
+    /** Optional creation options. By default the creation option `controlObject` is true. */
+    createOptions?: Partial<Omit<DatabaseCreateOperation<null>, "parent">>;
+
+    /** Allow rotation of the Tokens? Default: `true`. */
+    allowRotation?: boolean;
+
+    /**
+     * Called when the pointer is moved and after starting the placement of the next Token on confirm and skip. This
+     * callback replaces the default behavior if false is returned. If false is returned, the callback should modify
+     * the passed `document` and set the render flags on `preview` corresponding to the applied changes.
+     */
+    onMove?: (args: {
+        event: PIXI.FederatedEvent;
+        preview: TToken;
+        document: TToken["document"];
+        index: number;
+        count: number;
+        position: Point;
+        snap: boolean;
+    }) => boolean | void;
+
+    /**
+     * Called when the mouse wheel is scrolled. This callback replaces the default behavior if false is returned.
+     * If false is returned, the callback should modify the `document` and set the render flags on `preview`
+     * corresponding to the applied changes.
+     */
+    onRotate?: (args: {
+        event: WheelEvent;
+        preview: TToken;
+        document: TToken["document"];
+        index: number;
+        count: number;
+        precise: boolean;
+    }) => boolean | void;
+
+    /** Called when the position or rotation of the Token that is placed has changed. */
+    onChange?: (args: { preview: TToken; document: TToken["document"]; index: number; count: number }) => void;
+
+    /**
+     * Called before the confirmation (left-click) of a Token placement. This callback may return false to prevent
+     * the placement of the Token and display a warning.
+     */
+    preConfirm?: (args: {
+        event: PIXI.FederatedEvent;
+        document: TToken["document"];
+        index: number;
+        count: number;
+    }) => boolean | void;
+
+    /**
+     * Called before skipping (right-click) of a Token placement. This callback may return false to prevent
+     * skipping of the Token and display a warning.
+     */
+    preSkip?: (args: {
+        event: PIXI.FederatedEvent;
+        document: TToken["document"];
+        index: number;
+        count: number;
+    }) => boolean | void;
+
+    /**
+     * Called at the end of the workflow before the Token documents are created/returned. This callback may return
+     * a falsely value other than undefined to prevent the Tokens from being created/returned.
+     */
+    preCommit?: (documents: readonly TToken["document"][]) => Promise<unknown> | unknown;
 }
