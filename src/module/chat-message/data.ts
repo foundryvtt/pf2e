@@ -128,7 +128,7 @@ interface SpellCastContextFlag {
 interface AreaAttackContextFlag {
     type: "area-fire" | "auto-fire";
     area: { type: EffectAreaShape; value: number };
-    saveType?: SaveType;
+    saveType?: SaveType | null;
     identifier: string;
     domains: string[];
     options: string[];

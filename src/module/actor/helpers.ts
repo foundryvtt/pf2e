@@ -762,7 +762,7 @@ function areaFireFromMeleeItem(item: MeleePF2e<ActorPF2e>): NPCAreaAttack {
                         actionCost,
                         options: baseOptions,
                         area: item.system.area,
-                        save: { statistic: "reflex", basic: true },
+                        save: item.system.save,
                     });
                 },
             },
@@ -880,7 +880,7 @@ interface AreaAttackOptions {
     actionCost: ActionCost;
     options: string[];
     area: { type: EffectAreaShape; value: number };
-    save?: { statistic: SaveType; basic: boolean };
+    save: { statistic: SaveType | null; basic: boolean } | null;
 }
 
 /** Creates an area fire message with buttons to roll saves and damage */
