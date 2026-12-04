@@ -587,7 +587,11 @@ class NPCPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nul
         }
         const newSize = new ActorSizePF2e({ value: changes.system.traits.size.value });
         const currentSize = this.system.traits.size;
-        if (newSize.wide !== currentSize.wide || newSize.long !== currentSize.long) {
+        if (
+            newSize.wide !== currentSize.wide ||
+            newSize.long !== currentSize.long ||
+            newSize.high !== currentSize.high
+        ) {
             const prototypeToken = (changes.prototypeToken ??= {});
             prototypeToken.width = newSize.wide / 5;
             prototypeToken.height = newSize.long / 5;
