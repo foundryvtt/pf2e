@@ -97,7 +97,7 @@ class MeleeSystemData extends ItemSystemModel<MeleePF2e, NPCAttackSystemSchema> 
                     }),
                     basic: new fields.BooleanField({ initial: true }),
                 },
-                { required: true, nullable: true, initial: { statistic: "reflex", basic: true } }
+                { required: true, nullable: true, initial: { statistic: "reflex", basic: true } },
             ),
             damageRolls: new RecordField(
                 new fields.StringField({ required: true, nullable: false, blank: false, initial: undefined }),
@@ -260,7 +260,7 @@ type EffectAreaSchema = {
 type EffectAreaSaveSchema = {
     statistic: fields.StringField<SaveType, SaveType, true, true, true>;
     basic: fields.BooleanField;
-}
+};
 
 type MeleeSystemSource = fields.SourceFromSchema<NPCAttackSystemSchema> & {
     level?: never;
