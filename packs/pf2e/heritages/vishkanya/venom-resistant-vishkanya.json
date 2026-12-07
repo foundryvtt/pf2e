@@ -26,31 +26,57 @@
             {
                 "key": "Note",
                 "outcome": [
-                    "success",
-                    "criticalSuccess"
+                    "success"
                 ],
                 "predicate": [
-                    "poison",
-                    "virulent"
+                    "item:trait:poison",
+                    {
+                        "not": "item:trait:virulent"
+                    }
                 ],
                 "selector": "saving-throw",
-                "text": "PF2E.SpecificRule.Vishkanya.VenomResistantVishkanya.VirulentSaveNote",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.SuccessNote",
                 "title": "{item|name}"
             },
             {
                 "key": "Note",
                 "outcome": [
-                    "success",
                     "criticalSuccess"
                 ],
                 "predicate": [
-                    "poison",
+                    "item:trait:poison",
                     {
-                        "not": "virulent"
+                        "not": "item:trait:virulent"
                     }
                 ],
                 "selector": "saving-throw",
-                "text": "PF2E.SpecificRule.Vishkanya.VenomResistantVishkanya.PoisonSaveNote",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.CriticalSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "success"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    "item:trait:virulent"
+                ],
+                "selector": "saving-throw",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.VirulentSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    "item:trait:virulent"
+                ],
+                "selector": "saving-throw",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.VirulentCriticalSuccessNote",
                 "title": "{item|name}"
             }
         ],

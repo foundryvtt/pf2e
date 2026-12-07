@@ -28,11 +28,58 @@
         "rules": [
             {
                 "key": "Note",
+                "outcome": [
+                    "success"
+                ],
                 "predicate": [
-                    "poison"
+                    "item:trait:poison",
+                    {
+                        "not": "item:trait:virulent"
+                    }
                 ],
                 "selector": "fortitude",
-                "text": "PF2E.SpecificRule.Poppet.WashOut.Note",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.SuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    {
+                        "not": "item:trait:virulent"
+                    }
+                ],
+                "selector": "fortitude",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.CriticalSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "success"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    "item:trait:virulent"
+                ],
+                "selector": "fortitude",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.VirulentSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    "item:trait:virulent"
+                ],
+                "selector": "fortitude",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.VirulentCriticalSuccessNote",
                 "title": "{item|name}"
             }
         ],
