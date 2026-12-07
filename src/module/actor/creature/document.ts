@@ -442,6 +442,7 @@ abstract class CreaturePF2e<
 
         // Fill or prune incomplete base skill data
         for (const [slug, skill] of fu.iterateEntries(this.system.skills)) {
+            skill.label ||= CONFIG.PF2E.specificLore[slug];
             if (!slug || slug !== sluggify(slug) || !(slug in CONFIG.PF2E.skills || skill.label)) {
                 delete this.system.skills[slug];
                 continue;
