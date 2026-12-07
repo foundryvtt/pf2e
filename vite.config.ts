@@ -30,8 +30,7 @@ const CONDITION_SOURCES = ((): ConditionSource[] => {
     return [...sources, ...build("sf2e").filter((s) => !slugs.has(s.system.slug))];
 })();
 const EN_JSON = JSON.parse(fs.readFileSync("./static/lang/en.json", { encoding: "utf-8" }));
-const SPECIFIC_LORE = JSON.parse(fs.readFileSync("./static/lang/re-en.json", { encoding: "utf-8" })).PF2E
-    .SpecificLore;
+const SPECIFIC_LORE = JSON.parse(fs.readFileSync("./static/lang/re-en.json", { encoding: "utf-8" })).PF2E.SpecificLore;
 
 /** Get UUID redirects from JSON file, converting names to IDs. */
 function getUuidRedirects({ systemId }: { systemId: SystemId }): Record<CompendiumUUID, CompendiumUUID> {
