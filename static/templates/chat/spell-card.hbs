@@ -34,7 +34,7 @@
                     {{{data.save.label}}}
                 </button>
             {{/if}}
-            {{#if (or data.check data.hasDamage data.counteraction data.area.type)}}
+            {{#if (or data.check data.hasDamage data.counteraction data.area.type data.summon.detail)}}
                 <section class="owner-buttons">
                     {{#if data.check}}
                         <div class="spell-attack-buttons">
@@ -67,6 +67,14 @@
                             </button>
                             <button class="small hidden" type="button" data-action="spell-template-clear" data-visibility="owner" data-tooltip="{{localize "PF2E.Item.Spell.MeasuredTemplate.Clear"}}">
                                 <i class="fa-solid fa-fw fa-trash"></i>
+                            </button>
+                        </div>
+                    {{/if}}
+                    {{#if data.summon.detail}}
+                        <div class="spell-button">
+                            <button type="button" data-action="spell-summon" data-visibility="owner">
+                                <span>{{localize "PF2E.Item.Spell.Summon.Label"}}</span>
+                                <span class="detail">{{data.summon.detail}}</span>
                             </button>
                         </div>
                     {{/if}}

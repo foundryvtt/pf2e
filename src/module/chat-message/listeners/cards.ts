@@ -136,6 +136,9 @@ class ChatCards {
                 case "spell-template":
                     spell?.placeTemplate(message);
                     return;
+                case "spell-summon":
+                    await spell?.placeSummon(message);
+                    return;
                 case "spell-template-clear": {
                     const regionIds = canvas.scene?.regions.filter((t) => t.message === message).map((t) => t.id) ?? [];
                     button.disabled = true;

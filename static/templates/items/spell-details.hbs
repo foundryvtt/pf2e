@@ -228,6 +228,43 @@
     {{/unless}}
 </fieldset>
 
+{{#unless isVariant}}
+    <fieldset class="summon">
+        <legend>{{localize "PF2E.Item.Spell.Summon.Label"}}</legend>
+
+        <div class="form-group" data-drop-zone="summon-creature">
+            <label>{{localize "PF2E.Item.Spell.Summon.Creatures"}}</label>
+            <div class="drop-zones">
+                {{#each summonCreatures as |creature|}}
+                    <div class="drop-zone" data-can-drop="true">
+                        <a class="content-link" data-tooltip="CONTROLS.CommonOpenSheet" data-link data-uuid="{{creature.uuid}}">
+                            <img src="{{creature.img}}" />
+                            <span class="name">{{creature.name}}</span>
+                        </a>
+                        <a class="delete" data-action="delete-summon-creature" data-uuid="{{creature.uuid}}" data-tooltip="PF2E.Item.Spell.Summon.Remove"><i class="fa-solid fa-trash"></i></a>
+                    </div>
+                {{/each}}
+                <div class="drop-zone empty" data-can-drop="true">
+                    <picture class="icon-placeholder"></picture>
+                    <span class="name">{{localize "PF2E.Item.Spell.Summon.Drop"}}</span>
+                </div>
+            </div>
+        </div>
+
+        {{#unless summonCreatures}}
+            <div class="form-group">
+                <label>{{localize "PF2E.Item.Spell.Summon.Traits"}}</label>
+                <tagify-tags class="tags paizo-style" name="system.summon.traits" value="{{json data.summon.traits}}" />
+            </div>
+        {{/unless}}
+
+        <div class="form-group">
+            <label for="{{fieldIdPrefix}}summon-count">{{localize "PF2E.Item.Spell.Summon.Count"}}</label>
+            <input id="{{fieldIdPrefix}}summon-count" type="number" name="system.summon.count" value="{{data.summon.count}}" min="1" step="1" placeholder="1" />
+        </div>
+    </fieldset>
+{{/unless}}
+
 {{#if (nor item.isRitual isVariant)}}
     <fieldset class="variants" data-can-drop="true">
         <legend class="form-group">

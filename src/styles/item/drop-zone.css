@@ -1,16 +1,22 @@
-.app.pf2e.item.sheet.action form .drop-zone,
-.app.pf2e.item.sheet.feat form .drop-zone {
+/* A field that takes a dropped document and shows it as a link */
+.app.pf2e.item.sheet form [data-drop-zone] .drop-zones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacer-4);
+}
+
+.app.pf2e.item.sheet form [data-drop-zone] .drop-zone {
     align-items: center;
     border: 1px solid var(--color-border-light-tertiary);
     display: flex;
-    gap: 0.25rem;
+    gap: var(--spacer-4);
     max-width: fit-content;
-    padding: 0 4px 0 0;
+    padding: 0 var(--spacer-4) 0 0;
 
     &.empty {
         font-weight: normal;
         min-width: 12rem;
-        padding: 4px;
+        padding: var(--spacer-4);
 
         .name {
             font-style: italic;
@@ -21,13 +27,13 @@
 
     picture,
     img {
-        border: 1px solid var(--color-border-dark);
+        border: 1px solid var(--color-border);
         border-radius: 2px;
         box-sizing: border-box;
         display: block;
         float: left;
-        height: 24px;
-        width: 24px;
+        height: var(--spacer-24);
+        width: var(--spacer-24);
     }
 
     a.content-link {
@@ -37,7 +43,7 @@
         display: flex;
         gap: 0.5em;
         min-width: 9rem;
-        padding: 4px;
+        padding: var(--spacer-4);
     }
 
     a.delete {

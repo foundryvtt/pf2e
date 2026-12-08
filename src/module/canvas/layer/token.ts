@@ -1,5 +1,6 @@
 import type { PlaceablesLayerPointerEvent } from "@client/canvas/layers/base/placeables-layer.d.mts";
 import type { Point } from "@common/_types.d.mts";
+import { deleteSpawnedTokens } from "@scene/spawn.ts";
 import type { TokenPF2e } from "../index.ts";
 
 class TokenLayerPF2e<TObject extends TokenPF2e> extends fc.layers.TokenLayer<TObject> {
@@ -23,6 +24,24 @@ class TokenLayerPF2e<TObject extends TokenPF2e> extends fc.layers.TokenLayer<TOb
             return;
         }
         return super._onClickLeft(event);
+    }
+
+    /** Let owners delete spawned tokens without core's delete permission */
+    protected override _onDeleteKey(event: KeyboardEvent): boolean {
+        // As in core, a token being dragged is left alone
+        const dragging = fc.interaction.MouseInteractionManager.INTERACTION_STATES.DRAG;
+        const spawned = this.controlled
+            .filter((t) => t.interactionState !== dragging)
+            .map((t) => t.document)
+            .filter(
+                (t) => t.flags[SYSTEM_ID].spawned && t.isOwner && !t.locked && !t.canUserModify(game.user, "delete"),
+            );
+        const handled = super._onDeleteKey(event);
+        if (spawned.length === 0 || (game.paused && !game.user.isGM)) return handled;
+        this._confirmDeleteKey(spawned).then((confirmed) => {
+            if (confirmed) deleteSpawnedTokens(spawned);
+        });
+        return true;
     }
 
     /** Reimplementation to avoid warning for troop tokens unless it is the last segment of the troop  */
