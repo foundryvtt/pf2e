@@ -56,6 +56,7 @@ import * as subsist from "./general/subsist.ts";
 import * as coerce from "./intimidation/coerce.ts";
 import * as demoralize from "./intimidation/demoralize.ts";
 import * as administerFirstAid from "./medicine/administer-first-aid.ts";
+import { battleMedicine } from "./medicine/battle-medicine.ts";
 import * as treatDisease from "./medicine/treat-disease.ts";
 import * as treatPoison from "./medicine/treat-poison.ts";
 import * as treatWounds from "./medicine/treat-wounds.ts";
@@ -184,6 +185,7 @@ const SystemActions: Action[] = [
     avertGaze,
     avoidNotice.action,
     balance.action,
+    battleMedicine,
     burrow,
     climb.action,
     coerce.action,
