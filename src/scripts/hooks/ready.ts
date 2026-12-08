@@ -5,6 +5,7 @@ import { MigrationSummary } from "@module/apps/migration-summary/app.ts";
 import { SceneDarknessAdjuster } from "@module/apps/scene-darkness-adjuster.ts";
 import { MigrationList } from "@module/migration/index.ts";
 import { MigrationRunner } from "@module/migration/runner/index.ts";
+import { createSpawnHost } from "@scene/spawn.ts";
 import { SetGamePF2e } from "@scripts/set-game-pf2e.ts";
 import { activateSocketListener } from "@scripts/socket.ts";
 import { storeInitialWorldVersions } from "@scripts/store-versions.ts";
@@ -48,6 +49,8 @@ export const Ready = {
 
                 // 🎉
                 await createFirstParty();
+                // 🪄🎩🐰
+                await createSpawnHost();
 
                 // Perform migrations, if any
                 const migrationRunner = new MigrationRunner(MigrationList.constructFromVersion(currentVersion));

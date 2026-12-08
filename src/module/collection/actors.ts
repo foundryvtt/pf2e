@@ -26,14 +26,15 @@ export class ActorsPF2e<TActor extends ActorPF2e<null>> extends fd.collections.A
         }
     }
 
-    /** Overrwriten to omit actors in visible parties, which are rendered separately */
+    /** Overridden to omit the spawn host and actors in visible parties, which are rendered separately */
     override _getVisibleTreeContents(): TActor[] {
         return super
             ._getVisibleTreeContents()
             .filter(
                 (a) =>
-                    (a.isOfType("creature") && !a.parties.values().some((p) => p.visible)) ||
-                    !a.isOfType("party", "creature"),
+                    a.id !== CONFIG.PF2E.spawnHostId &&
+                    ((a.isOfType("creature") && !a.parties.values().some((p) => p.visible)) ||
+                        !a.isOfType("party", "creature")),
             );
     }
 }

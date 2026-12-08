@@ -1,5 +1,14 @@
 import type { AbilityItemPF2e } from "@item/ability/document.ts";
+import type { TimeUnit } from "@item/abstract-effect/types.ts";
+import { EFFECT_TIME_UNITS } from "@item/abstract-effect/values.ts";
 import { ItemSheetDataPF2e, ItemSheetOptions, ItemSheetPF2e } from "@item/base/sheet/sheet.ts";
+import {
+    activateSummonListeners,
+    createSummonSheetData,
+    handleSummonDrop,
+    processSummonFormData,
+    type SummonCreatureSheetData,
+} from "@item/base/sheet/summon.ts";
 import { getItemFromDragEvent } from "@module/sheet/helpers.ts";
 import { ErrorPF2e } from "@util";
 import * as R from "remeda";
@@ -43,6 +52,8 @@ class AbilitySheetPF2e extends ItemSheetPF2e<AbilityItemPF2e> {
             frequencies: CONFIG.PF2E.frequencies,
             proficiencies: CONFIG.PF2E.proficiencyLevels,
             selfEffect: createSelfEffectSheetData(sheetData.data.selfEffect),
+            summonCreatures: createSummonSheetData(this.item),
+            summonTimeUnits: R.pick(CONFIG.PF2E.timeUnits, EFFECT_TIME_UNITS),
         };
     }
 
@@ -56,9 +67,16 @@ class AbilitySheetPF2e extends ItemSheetPF2e<AbilityItemPF2e> {
 
         const html = $html[0];
         activateActionSheetListeners(this.item, html);
+        activateSummonListeners(this.item, html);
+    }
+
+    protected override async _updateObject(event: Event, formData: Record<string, unknown>): Promise<void> {
+        processSummonFormData(this.item, formData);
+        return super._updateObject(event, formData);
     }
 
     override async _onDrop(event: DragEvent): Promise<void> {
+        if (await handleSummonDrop(this.item, event)) return;
         const item = await getItemFromDragEvent(event);
         if (!item) return;
 
@@ -76,6 +94,8 @@ interface ActionSheetData extends ItemSheetDataPF2e<AbilityItemPF2e> {
     frequencies: typeof CONFIG.PF2E.frequencies;
     proficiencies: typeof CONFIG.PF2E.proficiencyLevels;
     selfEffect: SelfEffectReference | null;
+    summonCreatures: SummonCreatureSheetData[];
+    summonTimeUnits: Record<TimeUnit, string>;
 }
 
 export { AbilitySheetPF2e };

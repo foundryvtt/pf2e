@@ -10,6 +10,7 @@ import { placeRegionFromItem } from "@item/helpers.ts";
 import { Coins } from "@item/physical/helpers.ts";
 import { CAST_A_SPELL_OPTION } from "@item/spell/values.ts";
 import { eventToRollParams } from "@module/sheet/helpers.ts";
+import { placeSummon } from "@scene/summon.ts";
 import { effectTraits } from "@scripts/config/traits.ts";
 import { onRepairChatCardEvent } from "@system/action-macros/crafting/repair.ts";
 import { CheckRoll } from "@system/check/index.ts";
@@ -136,6 +137,11 @@ class ChatCards {
                 case "spell-template":
                     await spell?.placeTemplate(message);
                     return;
+                case "summon": {
+                    const summoner = item.isOfType("action", "feat") ? item : spell;
+                    if (summoner) await placeSummon(summoner, message);
+                    return;
+                }
                 case "spell-template-clear": {
                     const regionIds = canvas.scene?.regions.filter((t) => t.message === message).map((t) => t.id) ?? [];
                     button.disabled = true;

@@ -6,8 +6,17 @@ import {
     handleSelfEffectDrop,
 } from "@item/ability/helpers.ts";
 import { SelfEffectReference } from "@item/ability/index.ts";
+import type { TimeUnit } from "@item/abstract-effect/types.ts";
+import { EFFECT_TIME_UNITS } from "@item/abstract-effect/values.ts";
 import { ARMOR_CATEGORIES } from "@item/armor/values.ts";
 import { ItemSheetDataPF2e, ItemSheetOptions, ItemSheetPF2e } from "@item/base/sheet/sheet.ts";
+import {
+    activateSummonListeners,
+    createSummonSheetData,
+    handleSummonDrop,
+    processSummonFormData,
+    type SummonCreatureSheetData,
+} from "@item/base/sheet/summon.ts";
 import type { FeatPF2e } from "@item/feat/document.ts";
 import { WEAPON_CATEGORIES } from "@item/weapon/values.ts";
 import { OneToFour } from "@module/data.ts";
@@ -83,6 +92,8 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
             selfEffect: createSelfEffectSheetData(sheetData.data.selfEffect),
             senses: this.#getSenseOptions(),
             showPrerequisites,
+            summonCreatures: createSummonSheetData(feat),
+            summonTimeUnits: R.pick(CONFIG.PF2E.timeUnits, EFFECT_TIME_UNITS),
             suppressedFeatures: (await UUIDUtils.fromUUIDs(this.item.system.subfeatures.suppressedFeatures)).map((f) =>
                 R.pick(f, ["uuid", "name", "img"]),
             ),
@@ -218,6 +229,7 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
         const html = $html[0];
         const feat = this.item;
         activateActionSheetListeners(feat, html);
+        activateSummonListeners(this.item, html);
 
         const getInput = (name: string): HTMLTagifyTagsElement | null =>
             htmlQuery<HTMLTagifyTagsElement>(html, `tagify-tags[name="${name}"]`);
@@ -371,7 +383,7 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
     }
 
     override async _onDrop(event: DragEvent): Promise<void> {
-        if (!this.isEditable) return;
+        if (!this.isEditable || (await handleSummonDrop(this.item, event))) return;
 
         const item = await getItemFromDragEvent(event);
         if (!item) return;
@@ -400,6 +412,7 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
             formData["system.prerequisites.value"] = formData["system.prerequisites.value"].map((value) => ({ value }));
         }
 
+        processSummonFormData(this.item, formData);
         if (formData["system.maxTakable"] === Infinity) formData["system.maxTakable"] = null;
 
         // Keep feat data tidy
@@ -437,6 +450,8 @@ interface FeatSheetData extends ItemSheetDataPF2e<FeatPF2e> {
     selfEffect: SelfEffectReference | null;
     senses: SenseOption[];
     showPrerequisites: boolean;
+    summonCreatures: SummonCreatureSheetData[];
+    summonTimeUnits: Record<TimeUnit, string>;
     suppressedFeatures: { uuid: string; name: string; img: string }[];
 }
 

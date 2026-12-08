@@ -118,6 +118,7 @@ export function registerTemplates(): void {
         "items/partials/modular.hbs",
         "items/partials/other-tags.hbs",
         "items/partials/self-applied-effect.hbs",
+        "items/partials/summon.hbs",
 
         // Loot partials
         "actors/loot/inventory.hbs",
@@ -139,6 +140,7 @@ export function registerTemplates(): void {
 
         // Action Partial
         "chat/action/header.hbs",
+        "chat/action/summon-button.hbs",
         "system/actions/repair/chat-button-partial.hbs",
         "system/actions/repair/repair-result-partial.hbs",
         "system/actions/repair/item-heading-partial.hbs",

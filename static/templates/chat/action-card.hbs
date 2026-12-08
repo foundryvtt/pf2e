@@ -17,6 +17,12 @@
         </div>
     {{/if}}
 
+    {{#if data.summonDetail}}
+        <section class="card-buttons">
+            {{> (resolvePath "templates/chat/action/summon-button.hbs") detail=data.summonDetail}}
+        </section>
+    {{/if}}
+
     {{#if data.properties}}
         <footer class="card-footer">
             {{#each data.properties}}

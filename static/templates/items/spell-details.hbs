@@ -228,6 +228,10 @@
     {{/unless}}
 </fieldset>
 
+{{#unless isVariant}}
+    {{> (resolvePath "templates/items/partials/summon.hbs")}}
+{{/unless}}
+
 {{#if (nor item.isRitual isVariant)}}
     <fieldset class="variants" data-can-drop="true">
         <legend class="form-group">

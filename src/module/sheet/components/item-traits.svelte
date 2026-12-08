@@ -1,18 +1,19 @@
 <script lang="ts">
     import type { TraitChatData } from "@item/base/data/index.ts";
-    import type { Rarity } from "@module/data.ts";
+    import type { Rarity, Size } from "@module/data.ts";
 
     interface ItemTraitsProps {
         rarity?: Rarity | null;
+        size?: Size | null;
         traits?: TraitChatData[];
         properties?: string[];
     }
 
-    const { rarity, traits = [], properties = [] }: ItemTraitsProps = $props();
+    const { rarity, size, traits = [], properties = [] }: ItemTraitsProps = $props();
     const shownRarity = $derived(rarity && rarity !== "common" ? rarity : null);
     const shownTraits = $derived(traits.filter((t) => !t.mystified));
     // An empty tag row would still take its margins
-    const empty = $derived(!shownRarity && shownTraits.length === 0 && properties.length === 0);
+    const empty = $derived(!shownRarity && !size && shownTraits.length === 0 && properties.length === 0);
 </script>
 
 {#if !empty}
@@ -21,6 +22,9 @@
             <span class={`tag rarity ${shownRarity}`} data-tooltip={CONFIG.PF2E.traitsDescriptions[shownRarity]}>
                 {_loc(CONFIG.PF2E.rarityTraits[shownRarity])}
             </span>
+        {/if}
+        {#if size}
+            <span class="tag size">{_loc(CONFIG.PF2E.actorSizes[size])}</span>
         {/if}
         {#each shownTraits as trait (trait.value)}
             <span class="tag" data-trait={trait.value} data-tooltip={trait.description}>{trait.label}</span>

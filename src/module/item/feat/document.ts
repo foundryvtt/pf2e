@@ -10,6 +10,7 @@ import { getActionCostRollOptions, normalizeActionChangeData, processSanctificat
 import { ActionCost, Frequency, RawItemChatData } from "@item/base/data/index.ts";
 import { Rarity } from "@module/data.ts";
 import { RuleElement, RuleElementOptions, RuleElementSource } from "@module/rules/index.ts";
+import { describeSummon } from "@scene/summon.ts";
 import { EnrichmentOptionsPF2e } from "@system/text-editor.ts";
 import { ErrorPF2e, objectHasKey, ordinalString, setHasElement, sluggify } from "@util";
 import * as R from "remeda";
@@ -108,9 +109,10 @@ class FeatPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
             this.system.maxTakable = 1;
         }
 
-        // Self effects are only usable with actions
+        // Self effects and summoning are only usable with actions
         if (this.system.actionType.value === "passive") {
             this.system.selfEffect = null;
+            this.system.summon = null;
         }
     }
 
@@ -311,6 +313,7 @@ class FeatPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
             levelLabel,
             traits,
             rarity,
+            summonDetail: describeSummon(this),
         });
     }
 

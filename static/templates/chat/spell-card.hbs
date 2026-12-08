@@ -34,7 +34,7 @@
                     {{{data.save.label}}}
                 </button>
             {{/if}}
-            {{#if (or data.check data.hasDamage data.counteraction data.area.type)}}
+            {{#if (or data.check data.hasDamage data.counteraction data.area.type data.summonDetail)}}
                 <section class="owner-buttons">
                     {{#if data.check}}
                         <div class="spell-attack-buttons">
@@ -69,6 +69,9 @@
                                 <i class="fa-solid fa-fw fa-trash"></i>
                             </button>
                         </div>
+                    {{/if}}
+                    {{#if data.summonDetail}}
+                        {{> (resolvePath "templates/chat/action/summon-button.hbs") detail=data.summonDetail}}
                     {{/if}}
                     {{#if (gt item.appliedOverlays.size 0)}}
                         <button type="button" data-action="spell-variant" data-visibility="owner" data-original-id="{{item.original.id}}">{{localize "PF2E.Item.Spell.Variants.SelectOtherVariantLabel"}}</button>

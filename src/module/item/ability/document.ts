@@ -5,6 +5,7 @@ import { ItemPF2e } from "@item";
 import type { ActionCost, Frequency, RawItemChatData } from "@item/base/data/index.ts";
 import type { RangeData } from "@item/types.ts";
 import type { RuleElement, RuleElementOptions } from "@module/rules/index.ts";
+import { describeSummon } from "@scene/summon.ts";
 import { EnrichmentOptionsPF2e } from "@system/text-editor.ts";
 import { sluggify } from "@util";
 import type { AbilitySource, AbilitySystemData } from "./data.ts";
@@ -87,6 +88,7 @@ class AbilityItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> exten
         return this.processChatData(htmlOptions, {
             ...this.system,
             traits: this.traitChatData(),
+            summonDetail: describeSummon(this),
         });
     }
 

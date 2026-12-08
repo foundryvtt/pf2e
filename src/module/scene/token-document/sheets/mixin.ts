@@ -73,6 +73,15 @@ function TokenConfigMixinPF2e<TBase extends ReturnType<typeof TokenApplicationMi
             });
         }
 
+        /** Omit the spawn host from the actor choices unless it backs this token */
+        protected override _prepareIdentityTab(): object {
+            const context: { actors?: { value: string }[] } = super._prepareIdentityTab();
+            const hostId = CONFIG.PF2E.spawnHostId;
+            const isSpawned = "actorId" in this.token && this.token.actorId === hostId;
+            if (!isSpawned) context.actors = context.actors?.filter((a) => a.value !== hostId);
+            return context;
+        }
+
         /** Hide token-sight settings when rules-based vision is enabled */
         protected override async _onRender(
             context: ApplicationRenderContext,
