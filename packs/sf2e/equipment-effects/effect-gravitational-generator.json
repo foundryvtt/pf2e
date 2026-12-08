@@ -1,0 +1,53 @@
+{
+    "_id": "nLDcJcNdkmUQATRr",
+    "img": "systems/sf2e/icons/abilities/pink-portal.webp",
+    "name": "Effect: Gravitational Generator",
+    "system": {
+        "badge": {
+            "labels": null,
+            "loop": false,
+            "max": null,
+            "min": null,
+            "type": "counter",
+            "value": 1
+        },
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.equipment.Item.Gravitational Generator]</p>\n<p>Your fly Speed is reduced.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 10
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": [
+                    "fly-speed"
+                ],
+                "value": "-@item.badge.value * 5"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

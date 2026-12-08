@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>This generator increases the mass of creatures struck by the weapon, causing gravity to affect them more heavily. When you critically hit a flying creature with a Strike with the installed weapon and deal damage, the target immediately falls up to 20 feet to the nearest surface and reduces its fly Speed by 5 feet for 1 minute. Subsequent successful Strikes against the same creature further reduce its fly Speed each time. This upgrade has no effect in zero gravity.</p>"
+            "value": "<p>This generator increases the mass of creatures struck by the weapon, causing gravity to affect them more heavily. When you critically hit a flying creature with a Strike with the installed weapon and deal damage, the target immediately falls up to 20 feet to the nearest surface and reduces its fly Speed by 5 feet for 1 minute. Subsequent successful Strikes against the same creature further reduce its fly Speed each time. This upgrade has no effect in zero gravity.</p>\n<p>@UUID[Compendium.sf2e.equipment-effects.Item.Effect: Gravitational Generator]</p>"
         },
         "hardness": 0,
         "hp": {
@@ -35,7 +35,19 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "selector": [
+                    "{item|parentItem.id}-attack"
+                ],
+                "text": "SF2E.SpecificRule.Equipment.Upgrades.Weapon.GravitationalGenerator.CriticalNote",
+                "title": "SF2E.SpecificRule.Equipment.Upgrades.Weapon.GravitationalGenerator.Label"
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

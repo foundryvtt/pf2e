@@ -35,7 +35,44 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "alwaysActive": true,
+                "key": "RollOption",
+                "option": "suspended-fire-modulator",
+                "suboptions": [
+                    {
+                        "label": "SF2E.SpecificRule.Equipment.Upgrades.Weapon.SuspendedFireModulator.NotDelayed",
+                        "value": "not-delayed"
+                    },
+                    {
+                        "label": "PF2E.TraitDelayed",
+                        "value": "delayed"
+                    }
+                ],
+                "toggleable": true
+            },
+            {
+                "itemId": "{item|parentItem.id}",
+                "key": "ItemAlteration",
+                "mode": "remove",
+                "predicate": [
+                    "suspended-fire-modulator:not-delayed"
+                ],
+                "property": "traits",
+                "value": "delayed"
+            },
+            {
+                "itemId": "{item|parentItem.id}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "suspended-fire-modulator:delayed"
+                ],
+                "property": "traits",
+                "value": "delayed"
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",
