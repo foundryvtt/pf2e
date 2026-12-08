@@ -1,4 +1,9 @@
 <script lang="ts">
+    import type { ActorUUID, ItemUUID } from "@common/documents/_module.mjs";
+    import ItemTraits from "@module/sheet/components/item-traits.svelte";
+    import ListHeader from "@module/sheet/components/list/list-header.svelte";
+    import RowControls from "@module/sheet/components/row-controls.svelte";
+    import SearchInput from "@module/sheet/components/search-input.svelte";
     import SvelectePf2e from "@module/sheet/components/svelecte-pf2e.svelte";
     import { dropTarget, type DropData } from "@module/sheet/drop-target.ts";
     import type { SvelteAppProps } from "@module/sheet/mixin.svelte.ts";
@@ -6,12 +11,17 @@
     import { htmlQuery } from "@util";
     import { UUIDUtils } from "@util/uuid.ts";
     import { ItemPF2e } from "@item";
+    import { rowNameNav } from "@module/sheet/components/list/row-nav.ts";
     import { sluggify } from "@util/misc.ts";
     import * as R from "remeda";
+    import type { Attachment } from "svelte/attachments";
+    import { on } from "svelte/events";
 
-    const { getState, updateSelection, resolve, testAllowedDrop }: SvelteAppProps<PickAThingRenderContext> = $props();
+    const { getState, search, updateSelection, resolve, testAllowedDrop }: SvelteAppProps<PickAThingRenderContext> =
+        $props();
     const data = $derived(getState());
-    const { containsItems, selectMenu, allowNoSelection, includeDropZone, allowCustom } = $derived(data);
+    const { containsItems, selectMenu, list, allowNoSelection, includeDropZone, allowCustom } = $derived(data);
+    const uid = $props.id();
     let droppedOption: PickableThing | null = $state(null);
 
     // Select specific options, unused for buttons
@@ -71,6 +81,21 @@
         resolve(selectedChoice);
     }
 
+    // Ungrouped choices first, then each group in the order it first appears
+    const listGroups = $derived.by(() => {
+        if (!list) return [];
+        const matches = search.matches;
+        const groups = new Map<string, { index: number; choice: PickableThing }[]>([["", []]]);
+        for (const [index, choice] of data.choices.entries()) {
+            const key = choice.group ?? "";
+            const rows = groups.get(key) ?? [];
+            groups.set(key, rows);
+            if (!matches || matches.has(String(index))) rows.push({ index, choice });
+        }
+        return [...groups].filter(([, rows]) => rows.length > 0).map(([label, rows]) => ({ label, rows }));
+    });
+    const matchCount = $derived(search.matches?.size ?? data.choices.length);
+
     // Reflect selection to main window in case its closed early
     $effect(() => updateSelection(selectedChoice));
 
@@ -79,6 +104,41 @@
         const item = await fromUuid(selection);
         item?.sheet.render(true);
     }
+
+    function isSheetUUID(value: unknown): value is ActorUUID | ItemUUID {
+        if (typeof value !== "string") return false;
+        try {
+            const type = fu.parseUuid(value)?.type;
+            return type === "Actor" || type === "Item";
+        } catch {
+            return false;
+        }
+    }
+
+    async function viewSheet(uuid: ActorUUID | ItemUUID) {
+        const doc = await fromUuid<Actor | Item>(uuid);
+        doc?.sheet?.render(true);
+    }
+
+    const arrowNav: Attachment<HTMLElement> = (node) =>
+        on(node, "keydown", (event) => {
+            const field = node.querySelector<HTMLElement>("search input");
+            const first = node.querySelector<HTMLElement>("[data-row-name]");
+            const [from, to] =
+                event.key === "ArrowDown" ? [field, first] : event.key === "ArrowUp" ? [first, field] : [];
+            if (from && to && event.target === from) {
+                event.preventDefault();
+                to.focus();
+            } else {
+                rowNameNav(event);
+            }
+        });
+
+    // Mounting runs before the app inserts its element into the page, so focus a frame later
+    const focusSearch: Attachment<HTMLElement> = (node) => {
+        const frame = requestAnimationFrame(() => node.querySelector("input")?.focus());
+        return () => cancelAnimationFrame(frame);
+    };
 
     async function handleDrop(dropped: DropData) {
         if (dropped.type !== "Item") {
@@ -99,10 +159,54 @@
     }
 </script>
 
-<div class="standard-form" {@attach dropTarget({ onDrop: handleDrop, disabled: !includeDropZone })} role="form">
+<div
+    class={["standard-form", { "list-layout": list }]}
+    {@attach dropTarget({ onDrop: handleDrop, disabled: !includeDropZone })}
+    {@attach list ? arrowNav : undefined}
+    role="form"
+    data-tooltip-class={list ? "pf2e" : undefined}
+>
     <header>{data.prompt}</header>
+    {#if list}
+        <hr />
+        <search {@attach focusSearch}>
+            <SearchInput
+                {search}
+                label={_loc("PF2E.UI.RuleElements.ChoiceSet.Search")}
+                resultsLabel={_loc("PF2E.UI.RuleElements.ChoiceSet.SearchResults", { count: matchCount })}
+            />
+        </search>
+    {/if}
     <section class="contents">
-        {#if selectMenu}
+        {#if list}
+            {#if search.active && matchCount === 0}
+                <p class="no-matches">{_loc("PF2E.UI.RuleElements.ChoiceSet.NoMatches")}</p>
+            {/if}
+            <ul class="choice-list">
+                {#each listGroups as group, groupIndex (group.label)}
+                    {#if group.label}
+                        <li class="choice-group">
+                            <ListHeader>
+                                <!-- A heading so screen readers can jump between groups -->
+                                <h3 id="{uid}-group-{groupIndex}">{group.label}</h3>
+                            </ListHeader>
+                            <ul aria-labelledby="{uid}-group-{groupIndex}">
+                                {#each group.rows as row (row.index)}
+                                    {@render choiceRow(row.choice)}
+                                {/each}
+                            </ul>
+                        </li>
+                    {:else}
+                        {#each group.rows as row (row.index)}
+                            {@render choiceRow(row.choice)}
+                        {/each}
+                    {/if}
+                {/each}
+                {#if droppedOption}
+                    {@render choiceRow(droppedOption)}
+                {/if}
+            </ul>
+        {:else if selectMenu}
             <div class="choice choice-select" bind:this={selectWrapper}>
                 <SvelectePf2e options={selectChoices} labelField="label" bind:value={selectedIndex} {...customProps} />
                 {#if containsItems}
@@ -120,7 +224,7 @@
             </div>
         {:else}
             <section class="choice-buttons">
-                {#each data.choices as choice}
+                {#each data.choices as choice, index (index)}
                     {@render choiceButton(choice)}
                 {/each}
                 {#if droppedOption}
@@ -171,6 +275,40 @@
     </div>
 {/snippet}
 
+{#snippet choiceRow(choice: PickableThing)}
+    {const value = $derived(choice.value)}
+    <li class="choice-row">
+        <button
+            class="flat choice-button"
+            type="button"
+            data-row-name
+            data-keyboard-focus="true"
+            onclick={() => resolve(choice)}
+        >
+            {#if choice.img}<img src={choice.img} alt="" loading="lazy" />{/if}
+            <span class="choice-text">
+                <span class="choice-heading">
+                    <span class="choice-label">{choice.label}</span>
+                    {#if choice.detail}<span class="choice-detail">{choice.detail}</span>{/if}
+                </span>
+                <ItemTraits rarity={choice.rarity} size={choice.size} traits={choice.traits} />
+            </span>
+        </button>
+        {#if isSheetUUID(value)}
+            <RowControls
+                controls={[
+                    {
+                        icon: "fa-solid fa-info-circle",
+                        label: "PF2E.UI.RuleElements.ChoiceSet.ViewSheet",
+                        onClick: () => viewSheet(value),
+                    },
+                ]}
+                subject={choice.label}
+            />
+        {/if}
+    </li>
+{/snippet}
+
 <style>
     .standard-form {
         --border-color: var(--sub);
@@ -183,6 +321,179 @@
 
         .choice-select {
             min-width: 16rem;
+        }
+
+        &.list-layout {
+            flex: 1;
+            gap: var(--spacer-8);
+            min-height: 0;
+            padding-block-start: var(--spacer-8);
+
+            > :not(.contents),
+            .contents > :not(.choice-list) {
+                margin-inline: var(--spacer-8);
+            }
+
+            > :last-child:not(.contents),
+            .contents:last-child > .drop-zone {
+                margin-block-end: var(--spacer-8);
+            }
+
+            header {
+                border-bottom: none;
+                text-wrap: balance;
+            }
+
+            hr {
+                margin-block: 0;
+            }
+
+            .contents {
+                flex: 1;
+                min-height: 0;
+            }
+        }
+
+        search {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacer-4);
+        }
+
+        .no-matches {
+            color: var(--color-text-secondary);
+            font-style: italic;
+            margin-block: 0;
+            padding-block: var(--spacer-4);
+        }
+
+        /* ListHeader typography */
+        .choice-list {
+            --list-header-font-family: var(--sans-serif);
+            --list-header-font-weight: 500;
+            --list-header-line-height: 1.75;
+            --list-header-padding-block: var(--spacer-4);
+            --list-header-padding-inline: var(--spacer-8);
+            flex: 1;
+            list-style: none;
+            margin: 0;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 0;
+            scrollbar-gutter: stable;
+            /* Rows focused from below scroll in under the sticky group heading rather than behind it */
+            scroll-padding-block-start: calc(
+                var(--font-size-12) * var(--list-header-line-height) + 2 * var(--list-header-padding-block) + 1px
+            );
+
+            ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        /* Semantic only, ListHeader supplies the typography */
+        .choice-group h3 {
+            border: none;
+            font: inherit;
+            font-weight: 700;
+            margin: 0;
+            padding: 0;
+            text-wrap: balance;
+        }
+
+        /* Off-screen rows skip layout and keep their measured height */
+        .choice-row {
+            align-items: center;
+            contain-intrinsic-size: auto calc(2rem + 2 * var(--spacer-4));
+            content-visibility: auto;
+            display: flex;
+            gap: var(--spacer-4);
+            padding-inline-end: var(--spacer-8);
+
+            /* Zero specificity so the hover highlight overrides the stripe */
+            &:where(:nth-child(even of .choice-row)) {
+                background-color: var(--table-row-color-even);
+            }
+
+            &:hover,
+            &:has(:global(:focus-visible)) {
+                background-color: var(--table-row-color-highlight);
+            }
+
+            /* Drawn inside the row, as content-visibility clips anything outside it */
+            &:has(> .choice-button:focus-visible) {
+                outline: 2px solid var(--color-warm-2);
+                outline-offset: -2px;
+            }
+        }
+
+        .choice-button {
+            align-items: center;
+            display: flex;
+            flex: 1;
+            gap: var(--spacer-8);
+            min-height: calc(2rem + 2 * var(--spacer-4));
+            min-width: 0;
+            padding-block: var(--spacer-4);
+            padding-inline: var(--spacer-8);
+            text-align: start;
+            transition-property: color, text-shadow, box-shadow, outline;
+
+            &:hover,
+            &:focus,
+            &:active {
+                background: none;
+            }
+
+            &:focus-visible {
+                box-shadow: none;
+                outline: none;
+            }
+
+            img {
+                flex-shrink: 0;
+                height: auto;
+                width: 2rem;
+            }
+        }
+
+        .choice-text {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacer-2);
+            min-width: 0;
+
+            /* Core turns off pointer events inside buttons, which the tag tooltips need */
+            :global {
+                .tags {
+                    margin: 0;
+                    row-gap: var(--spacer-2);
+                }
+
+                .tag {
+                    height: var(--spacer-17);
+                    line-height: 95%;
+                    pointer-events: auto;
+                }
+            }
+        }
+
+        .choice-heading {
+            align-items: baseline;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 var(--spacer-4);
+        }
+
+        .choice-label {
+            overflow-wrap: anywhere;
+        }
+
+        .choice-detail {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-12);
         }
 
         .contents {

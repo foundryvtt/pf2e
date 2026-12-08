@@ -152,7 +152,11 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
 
     /** The UUID of the actor from which this one was copied (or is identical to if a compendium actor) **/
     get sourceId(): ActorUUID | null {
-        return this._id && this.pack ? this.uuid : (this._stats.duplicateSource ?? this._stats.compendiumSource);
+        if (this._id && this.pack) return this.uuid;
+        // A spawned token's delta cannot hold `_stats`, so its token records the source
+        return (
+            this._stats.duplicateSource ?? this._stats.compendiumSource ?? this.token?.flags[SYSTEM_ID]?.spawned ?? null
+        );
     }
 
     /** The recorded schema version of this actor, updated after each data migration */
@@ -1908,6 +1912,18 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
 
         this.#prepareDamageBroadcast(changed, options);
         return result;
+    }
+
+    /** Disallow deletion of the spawn host */
+    protected override async _preDelete(
+        options: DatabaseDeleteCallbackOptions,
+        user: fd.BaseUser,
+    ): Promise<boolean | void> {
+        if (this.id === CONFIG.PF2E.spawnHostId && !this.isToken) {
+            ui.notifications.warn(_loc("PF2E.Token.Spawn.HostUndeletable", { name: this.name }));
+            return false;
+        }
+        return super._preDelete(options, user);
     }
 
     /** Store certain data to be checked in _onUpdateDescendantDocuments */
