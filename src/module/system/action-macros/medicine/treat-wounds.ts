@@ -6,7 +6,6 @@ import {
     type SingleCheckActionVariantData,
 } from "@actor/actions/index.ts";
 import type { ProficiencyRank } from "@item/base/data/index.ts";
-import type { ChatMessagePF2e } from "@module/chat-message/index.ts";
 import { PROFICIENCY_RANKS } from "@module/data.ts";
 import { calculateSimpleDC } from "@module/dc.ts";
 import type { RollOptionRuleElement } from "@module/rules/rule-element/roll-option/rule-element.ts";
@@ -15,7 +14,7 @@ import { DEGREE_ADJUSTMENT_AMOUNTS, type DegreeOfSuccessAdjustment } from "@syst
 import { localizer, objectHasKey } from "@util";
 import { getSelectedActors } from "@util/token-actor-utils.ts";
 import { skillActionPrompt, type SkillActionPromptResult } from "../skill-action-dialog.ts";
-import { CheckFeat, treatWoundsMacroCallback } from "./treat-wounds-callback.ts";
+import { CheckFeat, postHealingResults } from "./treat-wounds-callback.ts";
 
 const localize = localizer("PF2E.Actions.TreatWounds");
 
@@ -100,7 +99,7 @@ class TreatWoundsActionVariant extends SingleCheckActionVariant {
               ? [options.actors]
               : getSelectedActors({ exclude: ["loot", "party"], assignedFallback: true });
         const actor = actors[0];
-        if (!actor || !actor.isOfType("creature")) {
+        if (!actor?.isOfType("creature")) {
             ui.notifications.error("PF2E.ErrorMessage.NoPCTokenSelected", { localize: true });
             return [];
         }
@@ -160,21 +159,7 @@ class TreatWoundsActionVariant extends SingleCheckActionVariant {
                 rollOptions: rollOptions.concat(options.rollOptions ?? []),
                 statistic: skillSlug,
             });
-            for (const result of results) {
-                if (!result.message) continue;
-                const message = result.message as ChatMessagePF2e;
-                // Ensure the message is fully rendered in the chat log before updating the flag
-                Hooks.once("renderChatMessageHTML", (m) => {
-                    if (m.id !== message.id) return;
-                    const flags = fu.mergeObject(
-                        m._source.flags,
-                        { [SYSTEM_ID]: { treatWoundsMacroFlag: { bonus } } },
-                        { inplace: false },
-                    );
-                    m.update({ flags }, { render: false });
-                });
-                await treatWoundsMacroCallback({ actor, bonus, message, outcome: result.outcome });
-            }
+            await postHealingResults(actor, bonus, results);
             return results;
         } finally {
             const index = mortalHealingAdjustment ? adjustments.indexOf(mortalHealingAdjustment) : -1;
@@ -208,4 +193,4 @@ async function treatWounds(options: ActionDefaultOptions): Promise<void> {
     await action.use({ ...options, event: options.event ?? undefined });
 }
 
-export { action, treatWounds as legacy };
+export { action, BONUS_HEALING, treatWounds as legacy };

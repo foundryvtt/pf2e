@@ -5,6 +5,7 @@ import { createDamageFormula } from "@system/damage/formula.ts";
 import { extractBaseDamage } from "@system/damage/helpers.ts";
 import { DamageRoll } from "@system/damage/roll.ts";
 import type { DegreeOfSuccessString } from "@system/degree-of-success.ts";
+import type { CheckResultCallback } from "../types.ts";
 
 function CheckFeat(actor: ActorPF2e, slug: string): boolean {
     if (actor.items.find((i) => i.slug === slug && i.type === "feat")) {
@@ -13,10 +14,9 @@ function CheckFeat(actor: ActorPF2e, slug: string): boolean {
     return false;
 }
 
-function createHealingRoll(actor: ActorPF2e, message: ChatMessagePF2e, formula: string): DamageRoll {
+function createHealingRoll(actor: ActorPF2e, message: ChatMessagePF2e, formula: string, domains: string[]): DamageRoll {
     const baseRoll = new DamageRoll(`{(${formula})[healing]}`);
     const base = extractBaseDamage(baseRoll);
-    const domains = ["healing", "treat-wounds-healing"];
     const test = new Set([...actor.getRollOptions(domains), ...(message.flags[SYSTEM_ID].context?.options ?? [])]);
     const { modifiers, dice } = processDamageCategoryStacking(base, {
         modifiers: extractModifiers(actor.synthetics, domains, { test }),
@@ -42,8 +42,10 @@ async function treatWoundsMacroCallback({
     outcome?: DegreeOfSuccessString | null;
 }): Promise<void> {
     const successLabel = outcome ? _loc(`PF2E.Check.Result.Degree.Check.${outcome}`) : "";
-    const magicHands = CheckFeat(actor, "magic-hands");
-    const riskySurgery = !!message.flags[SYSTEM_ID].context?.options?.includes("risky-surgery");
+    const contextOptions = message.flags[SYSTEM_ID].context?.options ?? [];
+    const battleMedicine = contextOptions.includes("action:battle-medicine");
+    const magicHands = !battleMedicine && CheckFeat(actor, "magic-hands");
+    const riskySurgery = !battleMedicine && contextOptions.includes("risky-surgery");
     const bonusString = bonus > 0 ? `+ ${bonus}` : "";
 
     const healFormula = (() => {
@@ -84,15 +86,16 @@ async function treatWoundsMacroCallback({
     }
 
     if (healFormula) {
+        const domains = ["healing", battleMedicine ? "battle-medicine-healing" : "treat-wounds-healing"];
         const healRoll = await (
             outcome === "criticalFailure"
                 ? new DamageRoll(`{(${healFormula})}`)
-                : createHealingRoll(actor, message, healFormula)
+                : createHealingRoll(actor, message, healFormula, domains)
         ).roll();
-        const rollType =
-            outcome !== "criticalFailure"
-                ? _loc("PF2E.Actions.TreatWounds.Rolls.TreatWounds")
-                : _loc("PF2E.Actions.TreatWounds.Rolls.TreatWoundsCriticalFailure");
+        const rollLabel = battleMedicine
+            ? "PF2E.Actions.BattleMedicine.Rolls.BattleMedicine"
+            : "PF2E.Actions.TreatWounds.Rolls.TreatWounds";
+        const rollType = outcome !== "criticalFailure" ? _loc(rollLabel) : _loc(`${rollLabel}CriticalFailure`);
         ChatMessagePF2e.create({
             flags,
             flavor: `<strong>${rollType}</strong> (${successLabel})`,
@@ -102,4 +105,22 @@ async function treatWoundsMacroCallback({
     }
 }
 
-export { CheckFeat, treatWoundsMacroCallback };
+async function postHealingResults(actor: ActorPF2e, bonus: number, results: CheckResultCallback[]): Promise<void> {
+    for (const result of results) {
+        if (!result.message) continue;
+        const message = result.message as ChatMessagePF2e;
+        // Ensure the message is fully rendered in the chat log before updating the flag
+        Hooks.once("renderChatMessageHTML", (m) => {
+            if (m.id !== message.id) return;
+            const flags = fu.mergeObject(
+                m._source.flags,
+                { [SYSTEM_ID]: { treatWoundsMacroFlag: { bonus } } },
+                { inplace: false },
+            );
+            m.update({ flags }, { render: false });
+        });
+        await treatWoundsMacroCallback({ actor, bonus, message, outcome: result.outcome });
+    }
+}
+
+export { CheckFeat, postHealingResults, treatWoundsMacroCallback };
