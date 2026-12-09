@@ -1,6 +1,7 @@
 import { DEFAULT_COMMON_LANGUAGE, LANGUAGES_BY_RARITY } from "@actor/creature/values.ts";
 import { resetActors } from "@actor/helpers.ts";
 import { ItemSheetPF2e } from "@item/base/sheet/sheet.ts";
+import { sluggifyLoreName } from "@item/lore.ts";
 import { MigrationBase } from "@module/migration/base.ts";
 import { MigrationRunner } from "@module/migration/runner/index.ts";
 import { LanguageSelector } from "@system/tag-selector/languages.ts";
@@ -171,12 +172,14 @@ class HomebrewElements extends SettingsMenuPF2e {
             const input = htmlQuery<HTMLInputElement>(html, `input[name="${key}"]`);
             if (!input) throw ErrorPF2e("Unexpected error preparing form");
             const localize = localizer("PF2E.SETTINGS.Homebrew");
+            const tagId = (value: string): string =>
+                key === "specificLore" ? sluggifyLoreName(value) : sluggify(value);
 
             const tagify = new Tagify(input, {
                 editTags: 1,
                 hooks: {
                     beforeRemoveTag: (tags): Promise<void> => {
-                        if (tags.some((t) => reservedTerms.has(sluggifyHomebrewLore(key, t.data.value)))) {
+                        if (tags.some((t) => reservedTerms.has(tagId(t.data.value)))) {
                             return Promise.resolve();
                         }
 
@@ -190,9 +193,9 @@ class HomebrewElements extends SettingsMenuPF2e {
                         return (async () => ((await response) ? Promise.resolve() : Promise.reject()))();
                     },
                 },
-                validate: (data) => !reservedTerms.has(sluggifyHomebrewLore(key, data.value)),
+                validate: (data) => !reservedTerms.has(tagId(data.value)),
                 transformTag: (data) => {
-                    if (reservedTerms.has(sluggifyHomebrewLore(key, data.value))) {
+                    if (reservedTerms.has(tagId(data.value))) {
                         ui.notifications.error(localize("ReservedTerm", { term: data.value }));
                     }
                 },
@@ -276,7 +279,9 @@ class HomebrewElements extends SettingsMenuPF2e {
     protected override async _updateObject(event: Event, data: Record<HomebrewTraitKey, HomebrewTag[]>): Promise<void> {
         for (const key of HOMEBREW_ELEMENT_KEYS) {
             for (const tag of data[key]) {
-                tag.id ??= sluggifyHomebrewLore(key, tag.value) as HomebrewTag<typeof key>["id"];
+                tag.id ??= (key === "specificLore" ? sluggifyLoreName(tag.value) : sluggify(tag.value)) as HomebrewTag<
+                    typeof key
+                >["id"];
             }
         }
 
@@ -407,12 +412,6 @@ type HomebrewSubmitData = {
 interface HomebrewElements extends SettingsMenuPF2e {
     constructor: typeof HomebrewElements;
     cache: HomebrewSubmitData;
-}
-
-function sluggifyHomebrewLore(key: HomebrewTraitKey, value: string): string {
-    const raw = sluggify(value);
-    if (key !== "specificLore" || /\blore\b/.test(raw)) return raw;
-    return `${raw}-lore`;
 }
 
 export { HomebrewElements };
