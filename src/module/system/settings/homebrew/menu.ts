@@ -89,11 +89,14 @@ class HomebrewElements extends SettingsMenuPF2e {
         return HOMEBREW_ELEMENT_KEYS.reduce(
             (result, key) => {
                 const sluggified = sluggify(key);
-                const tab = sluggified.endsWith("traits")
-                    ? "traits"
-                    : sluggified.includes("languages")
-                      ? "languages"
-                      : "taxonomies";
+                const tab =
+                    key === "specificLore"
+                        ? "campaign"
+                        : sluggified.endsWith("traits")
+                          ? "traits"
+                          : sluggified.includes("languages")
+                            ? "languages"
+                            : "taxonomies";
                 result[key] = {
                     prefix: "homebrew.",
                     tab,
@@ -173,7 +176,7 @@ class HomebrewElements extends SettingsMenuPF2e {
                 editTags: 1,
                 hooks: {
                     beforeRemoveTag: (tags): Promise<void> => {
-                        if (tags.some((t) => reservedTerms.has(sluggify(t.data.value)))) {
+                        if (tags.some((t) => reservedTerms.has(sluggifyHomebrewLore(key, t.data.value)))) {
                             return Promise.resolve();
                         }
 
@@ -187,9 +190,9 @@ class HomebrewElements extends SettingsMenuPF2e {
                         return (async () => ((await response) ? Promise.resolve() : Promise.reject()))();
                     },
                 },
-                validate: (data) => !reservedTerms.has(sluggify(data.value)),
+                validate: (data) => !reservedTerms.has(sluggifyHomebrewLore(key, data.value)),
                 transformTag: (data) => {
-                    if (reservedTerms.has(sluggify(data.value))) {
+                    if (reservedTerms.has(sluggifyHomebrewLore(key, data.value))) {
                         ui.notifications.error(localize("ReservedTerm", { term: data.value }));
                     }
                 },
@@ -273,7 +276,7 @@ class HomebrewElements extends SettingsMenuPF2e {
     protected override async _updateObject(event: Event, data: Record<HomebrewTraitKey, HomebrewTag[]>): Promise<void> {
         for (const key of HOMEBREW_ELEMENT_KEYS) {
             for (const tag of data[key]) {
-                tag.id ??= sluggify(tag.value) as HomebrewTag<typeof key>["id"];
+                tag.id ??= sluggifyHomebrewLore(key, tag.value) as HomebrewTag<typeof key>["id"];
             }
         }
 
@@ -404,6 +407,12 @@ type HomebrewSubmitData = {
 interface HomebrewElements extends SettingsMenuPF2e {
     constructor: typeof HomebrewElements;
     cache: HomebrewSubmitData;
+}
+
+function sluggifyHomebrewLore(key: HomebrewTraitKey, value: string): string {
+    const raw = sluggify(value);
+    if (key !== "specificLore" || /\blore\b/.test(raw)) return raw;
+    return `${raw}-lore`;
 }
 
 export { HomebrewElements };
