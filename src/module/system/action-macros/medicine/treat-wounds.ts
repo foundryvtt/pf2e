@@ -131,6 +131,7 @@ class TreatWoundsActionVariant extends SingleCheckActionVariant {
 
         // Medicine roll options apply even when rolling one of the substitute skills
         const rollOptions = actor.getRollOptions(["all", "skill-check", "medicine"]);
+        rollOptions.push(`action:treat-wounds:dc-rank:${usedProf}`);
         if (riskySurgery) rollOptions.push("risky-surgery");
 
         // Risky Surgery carries its own AdjustDegreeOfSuccess rule element, so it needs nothing here.

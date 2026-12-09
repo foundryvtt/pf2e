@@ -56,6 +56,10 @@ class DisarmActionVariant extends SingleCheckActionVariant {
     ): CheckMacroContext<ItemType> | undefined {
         return disarmCheckContext(opts, data);
     }
+
+    protected override getWeapon(actor: ActorPF2e, statistic: string): WeaponPF2e<ActorPF2e> | null {
+        return ActionMacroHelpers.getManeuverWeapon(actor, ["disarm"], statistic);
+    }
 }
 
 class DisarmAction extends SingleCheckAction {

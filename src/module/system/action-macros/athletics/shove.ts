@@ -56,6 +56,10 @@ class ShoveActionVariant extends SingleCheckActionVariant {
     ): CheckMacroContext<ItemType> | undefined {
         return shoveCheckContext(opts, data);
     }
+
+    protected override getWeapon(actor: ActorPF2e, statistic: string): WeaponPF2e<ActorPF2e> | null {
+        return ActionMacroHelpers.getManeuverWeapon(actor, ["shove"], statistic);
+    }
 }
 
 class ShoveAction extends SingleCheckAction {

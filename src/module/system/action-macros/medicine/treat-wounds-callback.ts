@@ -1,5 +1,8 @@
 import type { ActorPF2e } from "@actor";
 import { ChatMessagePF2e } from "@module/chat-message/index.ts";
+import { extractDamageDice, extractModifiers, processDamageCategoryStacking } from "@module/rules/helpers.ts";
+import { createDamageFormula } from "@system/damage/formula.ts";
+import { extractBaseDamage } from "@system/damage/helpers.ts";
 import { DamageRoll } from "@system/damage/roll.ts";
 import type { DegreeOfSuccessString } from "@system/degree-of-success.ts";
 
@@ -8,6 +11,21 @@ function CheckFeat(actor: ActorPF2e, slug: string): boolean {
         return true;
     }
     return false;
+}
+
+function createHealingRoll(actor: ActorPF2e, message: ChatMessagePF2e, formula: string): DamageRoll {
+    const baseRoll = new DamageRoll(`{(${formula})[healing]}`);
+    const base = extractBaseDamage(baseRoll);
+    const domains = ["healing", "treat-wounds-healing"];
+    const test = new Set([...actor.getRollOptions(domains), ...(message.flags[SYSTEM_ID].context?.options ?? [])]);
+    const { modifiers, dice } = processDamageCategoryStacking(base, {
+        modifiers: extractModifiers(actor.synthetics, domains, { test }),
+        dice: extractDamageDice(actor.synthetics.damageDice, { selectors: domains, test }),
+        test,
+    });
+    // A critical success is already in the base formula, don't roll as critical healing
+    const { formula: finalFormula } = createDamageFormula({ base, modifiers, dice, kinds: baseRoll.kinds });
+    return new DamageRoll(finalFormula);
 }
 
 async function treatWoundsMacroCallback({
@@ -25,7 +43,7 @@ async function treatWoundsMacroCallback({
 }): Promise<void> {
     const successLabel = outcome ? _loc(`PF2E.Check.Result.Degree.Check.${outcome}`) : "";
     const magicHands = CheckFeat(actor, "magic-hands");
-    const riskySurgery = !!message.flags[SYSTEM_ID].modifiers?.some((m) => m.slug === "risky-surgery" && m.enabled);
+    const riskySurgery = !!message.flags[SYSTEM_ID].context?.options?.includes("risky-surgery");
     const bonusString = bonus > 0 ? `+ ${bonus}` : "";
 
     const healFormula = (() => {
@@ -66,8 +84,11 @@ async function treatWoundsMacroCallback({
     }
 
     if (healFormula) {
-        const formulaModifier = outcome === "criticalFailure" ? "" : "[healing]";
-        const healRoll = await new DamageRoll(`{(${healFormula})${formulaModifier}}`).roll();
+        const healRoll = await (
+            outcome === "criticalFailure"
+                ? new DamageRoll(`{(${healFormula})}`)
+                : createHealingRoll(actor, message, healFormula)
+        ).roll();
         const rollType =
             outcome !== "criticalFailure"
                 ? _loc("PF2E.Actions.TreatWounds.Rolls.TreatWounds")
