@@ -1,6 +1,5 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import type { Action } from "svelte/action";
     import { SvelteSet } from "svelte/reactivity";
     import TraitsSelect from "./partials/traits-select.svelte";
     import type { TraitData } from "../../tabs/data.ts";
@@ -79,7 +78,7 @@
     </label>
 </div>
 
-{#snippet traitSelection(options: TraitOption[], itemAction: Action<HTMLElement, TraitOption>)}
+{#snippet traitSelection(options: TraitOption[])}
     {#each options as opt, index (opt.value)}
         <div class="sv-item--container">
             <div class="sv-item--wrap in-selection is-multi">
@@ -101,7 +100,7 @@
                 type="button"
                 aria-label={_loc("PF2E.CompendiumBrowser.Filter.Aria.RemoveTrait", { trait: opt.label })}
                 data-action="deselect"
-                use:itemAction={opt}
+                data-id={opt.value}
                 onclick={() => exclude.delete(opt.value)}
             >
                 <svg height="16" width="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false">

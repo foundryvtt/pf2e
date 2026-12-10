@@ -117,7 +117,7 @@
 </div>
 
 {#snippet choiceButton(choice: PickableThing)}
-    {@const value = choice.value}
+    {const value = $derived(choice.value)}
     <div class="choice">
         <button class="select-button" type="button" onclick={() => resolve(choice)}>
             {#if choice.img}<img src={choice.img} alt="" />{/if}
