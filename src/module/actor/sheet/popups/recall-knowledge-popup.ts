@@ -1,5 +1,5 @@
 import type { NPCPF2e } from "@actor";
-import { localizeList } from "@util";
+import { localizeSkillList } from "../helpers.ts";
 
 interface RecallKnowledgePopupRenderOptions extends fa.api.HandlebarsRenderOptions {
     /** An NPC to which this application should switch its focus */
@@ -65,7 +65,7 @@ class RecallKnowledgePopup extends fa.api.HandlebarsApplicationMixin<
         return {
             ...(await super._prepareContext(options)),
             standard: {
-                label: localizeList(skills.map((s) => _loc(CONFIG.PF2E.skills[s]?.label ?? s))),
+                label: localizeSkillList(skills),
                 attempts: this.#padAttempts(standard.progression),
             },
             loreEasy: this.#padAttempts(lore[0].progression),
