@@ -1,0 +1,1054 @@
+{
+    "_id": "jmT8XeHmoUhTK09Z",
+    "img": "systems/sf2e/icons/abilities/blue-hand-holding-wrench.webp",
+    "name": "Effect: Modify",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.actions.Item.Modify]</p>\n<p>A mod is applied to one of your items.</p>"
+        },
+        "duration": {
+            "expiry": "turn-end",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.BigBoom",
+                        "value": "big-boom"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.BunkerBuster",
+                        "value": "bunker-buster"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.DebilitatingExocortex",
+                        "value": "debilitating-exocortex"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.DesperateRepair",
+                        "predicate": [
+                            "parent:origin:item:tag:drone",
+                            "self:trait:construct",
+                            "self:trait:minion",
+                            "self:trait:robot",
+                            "self:trait:tech"
+                        ],
+                        "value": "desperate-repair"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.EnergyNeutralizer",
+                        "predicate": [
+                            "parent:origin:item:tag:energy-neutralizer"
+                        ],
+                        "value": "energy-neutralizer"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.EnergyVersatility",
+                        "predicate": [
+                            "parent:origin:item:tag:damage-customizations"
+                        ],
+                        "value": "energy-versatility"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.ExploitiveAssault",
+                        "predicate": [
+                            "parent:origin:item:tag:exploitive-assault"
+                        ],
+                        "value": "exploitive-assault"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.ExplosiveShot",
+                        "predicate": [
+                            "parent:origin:item:tag:explosive-shot"
+                        ],
+                        "value": "explosive-shot"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.GlitchPulse",
+                        "predicate": [
+                            "parent:origin:item:tag:glitch-pulse"
+                        ],
+                        "value": "glitch-pulse"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.HealingMines",
+                        "predicate": [
+                            "parent:origin:item:tag:healing-mines"
+                        ],
+                        "value": "healing-mines"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.Incapacitant",
+                        "value": "incapacitant"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.Killbot",
+                        "predicate": [
+                            "parent:origin:item:tag:drone",
+                            "self:trait:construct",
+                            "self:trait:minion",
+                            "self:trait:robot",
+                            "self:trait:tech"
+                        ],
+                        "value": "killbot"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.LongRangePropulsors",
+                        "value": "long-range-propulsors"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.NumbingAnalgesic",
+                        "predicate": [
+                            "parent:origin:item:tag:high-tech-medic"
+                        ],
+                        "value": "numbing-analgesic"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.PinpointShot",
+                        "predicate": [
+                            "parent:origin:item:tag:turret"
+                        ],
+                        "value": "pinpoint-shot"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.PhysicalVersatility",
+                        "predicate": [
+                            "parent:origin:item:tag:damage-customizations"
+                        ],
+                        "value": "physical-versatility"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.PowerfulStimulant",
+                        "predicate": [
+                            "parent:origin:item:tag:high-tech-medic"
+                        ],
+                        "value": "powerful-stimulant"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.ProtectiveExcretions",
+                        "predicate": [
+                            "parent:origin:item:tag:high-tech-medic"
+                        ],
+                        "value": "protective-excretions"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.RestorativeBoost",
+                        "predicate": [
+                            "parent:origin:item:tag:high-tech-medic"
+                        ],
+                        "value": "restorative-boost"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.TargetingMine",
+                        "predicate": [
+                            "parent:origin:item:tag:mine"
+                        ],
+                        "value": "targeting-mine"
+                    },
+                    {
+                        "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.TransmutativeCasing",
+                        "predicate": [
+                            "parent:origin:item:tag:transmutative-casing"
+                        ],
+                        "value": "transmutative-casing"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Mod",
+                "rollOption": "mod"
+            },
+            {
+                "choices": {
+                    "ownedItems": true,
+                    "types": [
+                        "weapon"
+                    ]
+                },
+                "flag": "modifiedGrenadeOrWeapon",
+                "key": "ChoiceSet",
+                "predicate": [
+                    {
+                        "or": [
+                            "mod:bunker-buster",
+                            "mod:exploitive-assault",
+                            "mod:incapacitant",
+                            "mod:transmutative-casing"
+                        ]
+                    }
+                ],
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Item"
+            },
+            {
+                "itemId": "{item|flags.system.rulesSelections.modifiedGrenadeOrWeapon}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:incapacitant"
+                ],
+                "property": "traits",
+                "value": "nonlethal"
+            },
+            {
+                "choices": {
+                    "ownedItems": true,
+                    "predicate": [
+                        {
+                            "or": [
+                                "item:ranged",
+                                "item:grenade"
+                            ]
+                        }
+                    ],
+                    "types": [
+                        "weapon"
+                    ]
+                },
+                "flag": "modifiedGrenadeOrRangedWeapon",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:long-range-propulsors"
+                ],
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Item"
+            },
+            {
+                "itemId": "{item|flags.system.rulesSelections.modifiedGrenadeOrRangedWeapon}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:long-range-propulsors"
+                ],
+                "property": "range-increment",
+                "value": 30
+            },
+            {
+                "key": "Note",
+                "predicate": [
+                    "mod:bunker-buster"
+                ],
+                "selector": [
+                    "{item|flags.system.rulesSelections.modifiedGrenadeOrWeapon}-damage"
+                ],
+                "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.BunkerBuster",
+                "title": "SF2E.SpecificRule.Mechanic.Modify.ModNames.BunkerBuster"
+            },
+            {
+                "key": "TempHP",
+                "predicate": [
+                    "mod:desperate-repair"
+                ],
+                "value": "@item.origin.level+@item.origin.abilities.int.mod"
+            },
+            {
+                "hideIfDisabled": true,
+                "key": "FlatModifier",
+                "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.Killbot",
+                "predicate": [
+                    "mod:killbot"
+                ],
+                "selector": [
+                    "strike-damage"
+                ],
+                "type": "status",
+                "value": "2*@weapon.system.damage.dice"
+            },
+            {
+                "choices": {
+                    "ownedItems": true,
+                    "predicate": [
+                        {
+                            "or": [
+                                "item:damage:type:acid",
+                                "item:damage:type:cold",
+                                "item:damage:type:electricity",
+                                "item:damage:type:fire",
+                                "item:damage:type:sonic",
+                                "item:damage:type:vitality",
+                                "item:damage:type:void",
+                                "item:damage:type:force"
+                            ]
+                        }
+                    ],
+                    "types": [
+                        "weapon"
+                    ]
+                },
+                "flag": "modifiedEnergyWeapon",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:energy-versatility"
+                ],
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Item"
+            },
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.TraitAcid",
+                        "value": "acid"
+                    },
+                    {
+                        "label": "PF2E.TraitCold",
+                        "value": "cold"
+                    },
+                    {
+                        "label": "PF2E.TraitElectricity",
+                        "value": "electricity"
+                    },
+                    {
+                        "label": "PF2E.TraitFire",
+                        "value": "fire"
+                    },
+                    {
+                        "label": "PF2E.TraitForce",
+                        "value": "force"
+                    },
+                    {
+                        "label": "PF2E.TraitSonic",
+                        "value": "sonic"
+                    },
+                    {
+                        "label": "PF2E.TraitVitality",
+                        "value": "vitality"
+                    },
+                    {
+                        "label": "PF2E.TraitVoid",
+                        "value": "void"
+                    }
+                ],
+                "flag": "energyType",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:energy-versatility"
+                ]
+            },
+            {
+                "key": "DamageAlteration",
+                "mode": "override",
+                "predicate": [
+                    "mod:energy-versatility"
+                ],
+                "property": "damage-type",
+                "selectors": [
+                    "{item|flags.system.rulesSelections.modifiedEnergyWeapon}-damage"
+                ],
+                "value": "{item|flags.system.rulesSelections.energyType}"
+            },
+            {
+                "choices": {
+                    "ownedItems": true,
+                    "predicate": [
+                        {
+                            "or": [
+                                "item:damage:type:piercing",
+                                "item:damage:type:bludgeoning",
+                                "item:damage:type:slashing"
+                            ]
+                        }
+                    ],
+                    "types": [
+                        "weapon"
+                    ]
+                },
+                "flag": "modifiedPhysicalWeapon",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:physical-versatility"
+                ],
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Item"
+            },
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.TraitBludgeoning",
+                        "value": "bludgeoning"
+                    },
+                    {
+                        "label": "PF2E.TraitPiercing",
+                        "value": "piercing"
+                    },
+                    {
+                        "label": "PF2E.TraitSlashing",
+                        "value": "slashing"
+                    }
+                ],
+                "flag": "physicalType",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:physical-versatility"
+                ]
+            },
+            {
+                "key": "DamageAlteration",
+                "mode": "override",
+                "predicate": [
+                    "mod:physical-versatility"
+                ],
+                "property": "damage-type",
+                "selectors": [
+                    "{item|flags.system.rulesSelections.modifiedPhysicalWeapon}-damage"
+                ],
+                "value": "{item|flags.system.rulesSelections.physicalType}"
+            },
+            {
+                "adjustName": false,
+                "choices": {
+                    "ownedItems": true,
+                    "predicate": [
+                        "mod:big-boom",
+                        {
+                            "or": [
+                                "item:trait:area",
+                                "item:trait:grenade"
+                            ]
+                        }
+                    ],
+                    "types": [
+                        "weapon"
+                    ]
+                },
+                "flag": "modifiedGrenadeOrAreaWeapon",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:big-boom"
+                ],
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Item"
+            },
+            {
+                "itemId": "{item|flags.system.rulesSelections.modifiedGrenadeOrAreaWeapon}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:big-boom"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.BigBoom"
+                    }
+                ]
+            },
+            {
+                "key": "GrantItem",
+                "predicate": [
+                    "mod:magnetic-levitators"
+                ],
+                "uuid": "Compendium.sf2e.bestiary-ability-glossary-srd.Item.Hover"
+            },
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.TraitAcid",
+                        "value": "acid"
+                    },
+                    {
+                        "label": "PF2E.TraitCold",
+                        "value": "cold"
+                    },
+                    {
+                        "label": "PF2E.TraitElectricity",
+                        "value": "electricity"
+                    },
+                    {
+                        "label": "PF2E.TraitFire",
+                        "value": "fire"
+                    },
+                    {
+                        "label": "PF2E.TraitSonic",
+                        "value": "sonic"
+                    }
+                ],
+                "flag": "energyResistanceOne",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:energy-neutralizer"
+                ],
+                "rollOption": "resistance-one"
+            },
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.TraitAcid",
+                        "predicate": [
+                            {
+                                "not": "resistance-one:acid"
+                            }
+                        ],
+                        "value": "acid"
+                    },
+                    {
+                        "label": "PF2E.TraitCold",
+                        "predicate": [
+                            {
+                                "not": "resistance-one:cold"
+                            }
+                        ],
+                        "value": "cold"
+                    },
+                    {
+                        "label": "PF2E.TraitElectricity",
+                        "predicate": [
+                            {
+                                "not": "resistance-one:electricity"
+                            }
+                        ],
+                        "value": "electricity"
+                    },
+                    {
+                        "label": "PF2E.TraitFire",
+                        "predicate": [
+                            {
+                                "not": "resistance-one:fire"
+                            }
+                        ],
+                        "value": "fire"
+                    },
+                    {
+                        "label": "PF2E.TraitSonic",
+                        "predicate": [
+                            {
+                                "not": "resistance-one:sonic"
+                            }
+                        ],
+                        "value": "sonic"
+                    }
+                ],
+                "flag": "energyResistanceTwo",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:energy-neutralizer",
+                    {
+                        "gte": [
+                            "parent:origin:level",
+                            10
+                        ]
+                    }
+                ],
+                "rollOption": "resistance-two"
+            },
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.TraitAcid",
+                        "predicate": [
+                            {
+                                "nor": [
+                                    "resistance-one:acid",
+                                    "resistance-two:acid"
+                                ]
+                            }
+                        ],
+                        "value": "acid"
+                    },
+                    {
+                        "label": "PF2E.TraitCold",
+                        "predicate": [
+                            {
+                                "nor": [
+                                    "resistance-one:cold",
+                                    "resistance-two:cold"
+                                ]
+                            }
+                        ],
+                        "value": "cold"
+                    },
+                    {
+                        "label": "PF2E.TraitElectricity",
+                        "predicate": [
+                            {
+                                "nor": [
+                                    "resistance-one:electricity",
+                                    "resistance-two:electricity"
+                                ]
+                            }
+                        ],
+                        "value": "electricity"
+                    },
+                    {
+                        "label": "PF2E.TraitFire",
+                        "predicate": [
+                            {
+                                "nor": [
+                                    "resistance-one:fire",
+                                    "resistance-two:fire"
+                                ]
+                            }
+                        ],
+                        "value": "fire"
+                    },
+                    {
+                        "label": "PF2E.TraitSonic",
+                        "predicate": [
+                            {
+                                "nor": [
+                                    "resistance-one:sonic",
+                                    "resistance-two:sonic"
+                                ]
+                            }
+                        ],
+                        "value": "sonic"
+                    }
+                ],
+                "flag": "energyResistanceThree",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:energy-neutralizer",
+                    {
+                        "gte": [
+                            "parent:origin:level",
+                            15
+                        ]
+                    }
+                ],
+                "rollOption": "resistance-three"
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "mod:energy-neutralizer",
+                    {
+                        "or": [
+                            "resistance-one:acid",
+                            "resistance-one:cold",
+                            "resistance-one:electricity",
+                            "resistance-one:fire",
+                            "resistance-one:sonic"
+                        ]
+                    }
+                ],
+                "type": [
+                    "{item|flags.system.rulesSelections.energyResistanceOne}"
+                ],
+                "value": "@actor.flags.system.energyNeutralizer.resistanceValue"
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "mod:energy-neutralizer",
+                    {
+                        "or": [
+                            "resistance-two:acid",
+                            "resistance-two:cold",
+                            "resistance-two:electricity",
+                            "resistance-two:fire",
+                            "resistance-two:sonic"
+                        ]
+                    }
+                ],
+                "type": [
+                    "{item|flags.system.rulesSelections.energyResistanceTwo}"
+                ],
+                "value": "@actor.flags.system.energyNeutralizer.resistanceValue"
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "mod:energy-neutralizer",
+                    {
+                        "or": [
+                            "resistance-three:acid",
+                            "resistance-three:cold",
+                            "resistance-three:electricity",
+                            "resistance-three:fire",
+                            "resistance-three:sonic"
+                        ]
+                    }
+                ],
+                "type": [
+                    "{item|flags.system.rulesSelections.energyResistanceThree}"
+                ],
+                "value": "@actor.flags.system.energyNeutralizer.resistanceValue"
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "flags.system.energyNeutralizer.resistanceValue",
+                "predicate": [
+                    {
+                        "not": "parent:origin:item:tag:enhanced-energy-neutralizer"
+                    }
+                ],
+                "value": "@item.origin.abilities.int.mod"
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "flags.system.energyNeutralizer.resistanceValue",
+                "predicate": [
+                    "parent:origin:item:tag:enhanced-energy-neutralizer"
+                ],
+                "value": "@item.origin.level"
+            },
+            {
+                "key": "Note",
+                "predicate": [
+                    "mod:exploitive-assault"
+                ],
+                "selector": [
+                    "{item|flags.system.rulesSelections.modifiedGrenadeOrWeapon}-damage"
+                ],
+                "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.ExploitiveAssault",
+                "title": "SF2E.SpecificRule.Mechanic.Modify.ModNames.ExploitiveAssault"
+            },
+            {
+                "choices": {
+                    "ownedItems": true,
+                    "types": [
+                        "weapon"
+                    ]
+                },
+                "flag": "modifiedWeapon",
+                "key": "ChoiceSet",
+                "predicate": [
+                    {
+                        "or": [
+                            "mod:explosive-shot",
+                            "mod:glitch-pulse"
+                        ]
+                    }
+                ],
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Item"
+            },
+            {
+                "damageCategory": "splash",
+                "key": "FlatModifier",
+                "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.ExplosiveShot",
+                "predicate": [
+                    "mod:explosive-shot"
+                ],
+                "selector": [
+                    "{item|flags.system.rulesSelections.modifiedWeapon}-damage"
+                ],
+                "value": "@weapon.system.damage.dice"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "success",
+                    "criticalSuccess"
+                ],
+                "selector": [
+                    "{item|flags.system.rulesSelections.modifiedWeapon}-attack"
+                ],
+                "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.GlitchPulse",
+                "title": "SF2E.SpecificRule.Mechanic.Modify.ModNames.GlitchPulse"
+            },
+            {
+                "itemId": "action",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:big-boom"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.BigBoom"
+                    }
+                ]
+            },
+            {
+                "choices": {
+                    "ownedItems": true,
+                    "predicate": [
+                        {
+                            "or": [
+                                "item:slug:medpatch-commercial",
+                                "item:slug:medpatch-tactical",
+                                "item:slug:medpatch-advanced",
+                                "item:slug:medpatch-superior",
+                                "item:slug:medpatch-elite",
+                                "item:slug:medpatch-ultimate",
+                                "item:trait:serum"
+                            ]
+                        }
+                    ],
+                    "types": [
+                        "consumable"
+                    ]
+                },
+                "flag": "modifiedMedpatchOrSerum",
+                "key": "ChoiceSet",
+                "predicate": [
+                    {
+                        "or": [
+                            "mod:numbing-analgesic",
+                            "mod:powerful-stimulant",
+                            "mod:protective-excretions",
+                            "mod:restorative-boost"
+                        ]
+                    }
+                ],
+                "prompt": "SF2E.SpecificRule.Mechanic.Modify.Prompts.Item"
+            },
+            {
+                "itemId": "{item|flags.system.rulesSelections.modifiedMedpatchOrSerum}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:numbing-analgesic"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.NumbingAnalgesic"
+                    }
+                ]
+            },
+            {
+                "itemId": "{item|flags.system.rulesSelections.modifiedMedpatchOrSerum}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:powerful-stimulant"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.PowerfulStimulant"
+                    }
+                ]
+            },
+            {
+                "itemId": "{item|flags.system.rulesSelections.modifiedMedpatchOrSerum}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:protective-excretions"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.ProtectiveExcretions"
+                    }
+                ]
+            },
+            {
+                "itemId": "{item|flags.system.rulesSelections.modifiedMedpatchOrSerum}",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:restorative-boost"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.RestorativeBoost"
+                    }
+                ]
+            },
+            {
+                "itemType": "action",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:healing-mines",
+                    {
+                        "lt": [
+                            "parent:origin:level",
+                            8
+                        ]
+                    },
+                    "item:slug:detonate-mine",
+                    {
+                        "not": "parent:origin:item:tag:impressive-healing-mines"
+                    }
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.HealingMines"
+                    }
+                ]
+            },
+            {
+                "itemType": "action",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:healing-mines",
+                    {
+                        "gte": [
+                            "parent:origin:level",
+                            8
+                        ]
+                    },
+                    "item:slug:detonate-mine",
+                    {
+                        "not": "parent:origin:item:tag:impressive-healing-mines"
+                    }
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.HealingMinesInt"
+                    }
+                ]
+            },
+            {
+                "itemType": "action",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:healing-mines",
+                    "item:slug:detonate-mine",
+                    "parent:origin:item:tag:impressive-healing-mines"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.ImpressiveHealingMines"
+                    }
+                ]
+            },
+            {
+                "key": "FlatModifier",
+                "label": "SF2E.SpecificRule.Mechanic.Modify.ModNames.PinpointShot",
+                "predicate": [
+                    "mod:pinpoint-shot"
+                ],
+                "selector": [
+                    "strike-damage"
+                ],
+                "value": "@item.origin.abilities.int.mod"
+            },
+            {
+                "itemType": "action",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "mod:targeting-mine",
+                    "item:slug:detonate-mine"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.TargetingMine"
+                    }
+                ]
+            },
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PreciousMaterialAbysium",
+                        "predicate": [
+                            "parent:origin:item:tag:superior-transmutative-casing"
+                        ],
+                        "value": "abysium"
+                    },
+                    {
+                        "label": "PreciousMaterialAdamantine",
+                        "predicate": [
+                            "parent:origin:item:tag:advanced-transmutative-casing"
+                        ],
+                        "value": "adamantine"
+                    },
+                    {
+                        "label": "PreciousMaterialAucturnite",
+                        "predicate": [
+                            "parent:origin:item:tag:advanced-transmutative-casing"
+                        ],
+                        "value": "aucturnite"
+                    },
+                    {
+                        "label": "PF2E.PreciousMaterialColdIron",
+                        "value": "cold-iron"
+                    },
+                    {
+                        "label": "PF2E.PreciousMaterialDjezet",
+                        "predicate": [
+                            "parent:origin:item:tag:superior-transmutative-casing"
+                        ],
+                        "value": "djezet"
+                    },
+                    {
+                        "label": "PF2E.PreciousMaterialNoqual",
+                        "predicate": [
+                            "parent:origin:item:tag:advanced-transmutative-casing"
+                        ],
+                        "value": "noqual"
+                    },
+                    {
+                        "label": "PF2E.PreciousMaterialSiccatite",
+                        "predicate": [
+                            "parent:origin:item:tag:superior-transmutative-casing"
+                        ],
+                        "value": "siccatite"
+                    },
+                    {
+                        "label": "PF2E.PreciousMaterialSilver",
+                        "value": "silver"
+                    }
+                ],
+                "flag": "transmutativeCasingMaterial",
+                "key": "ChoiceSet",
+                "predicate": [
+                    "mod:transmutative-casing"
+                ]
+            },
+            {
+                "definition": [
+                    "item:id:{item|flags.system.rulesSelections.modifiedGrenadeOrWeapon}"
+                ],
+                "key": "AdjustStrike",
+                "mode": "add",
+                "property": "materials",
+                "value": "{item|flags.system.rulesSelections.transmutativeCasingMaterial}"
+            },
+            {
+                "key": "Note",
+                "predicate": [
+                    "item:slug:detonate-mine",
+                    "mod:debilitating-exocortex"
+                ],
+                "selector": [
+                    "inline-damage"
+                ],
+                "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.DebilitatingExocortex",
+                "title": "SF2E.SpecificRule.Mechanic.Modify.ModNames.DebilitatingExocortex"
+            },
+            {
+                "key": "Note",
+                "predicate": [
+                    {
+                        "not": "feature:mine"
+                    },
+                    "mod:debilitating-exocortex"
+                ],
+                "selector": [
+                    "damage"
+                ],
+                "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.DebilitatingExocortex",
+                "title": "SF2E.SpecificRule.Mechanic.Modify.ModNames.DebilitatingExocortex"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

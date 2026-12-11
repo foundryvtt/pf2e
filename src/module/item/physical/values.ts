@@ -15,6 +15,7 @@ const PHYSICAL_ITEM_TYPES = new Set([
 const PRECIOUS_MATERIAL_TYPES = new Set([
     "abysium",
     "adamantine",
+    "aucturnite",
     "cold-iron",
     "duskwood",
     "djezet",
