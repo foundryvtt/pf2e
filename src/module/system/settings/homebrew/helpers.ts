@@ -94,6 +94,7 @@ function prepareReservedTerms(): ReservedTermsRecord {
         ]),
         featTraits: new Set([...Object.keys(CONFIG.PF2E.actionTraits), ...universalReservedTerms]),
         languages: new Set([...Object.keys(CONFIG.PF2E.languages), ...universalReservedTerms]),
+        specificLore: new Set([...Object.keys(CONFIG.PF2E.specificLore), ...universalReservedTerms]),
         shieldTraits: new Set([...Object.keys(CONFIG.PF2E.shieldTraits), ...universalReservedTerms]),
         spellTraits: new Set([...Object.keys(CONFIG.PF2E.spellTraits), ...universalReservedTerms]),
         skills: universalReservedTerms,

@@ -105,14 +105,19 @@
         {/if}
     </section>
 
-    {#if selectMenu}
-        <button type="button" onclick={() => resolve(selectedChoice)}>
-            {_loc("PF2E.UI.RuleElements.ChoiceSet.SaveLabel")}
-        </button>
-    {:else if allowNoSelection}
-        <button type="button" data-action="close">
-            <span>{_loc("PF2E.UI.RuleElements.ChoiceSet.Decline")}</span>
-        </button>
+    {#if selectMenu || allowNoSelection}
+        <div class="form-footer">
+            {#if selectMenu}
+                <button type="button" onclick={() => resolve(selectedChoice)}>
+                    {_loc("PF2E.UI.RuleElements.ChoiceSet.SaveLabel")}
+                </button>
+            {/if}
+            {#if allowNoSelection}
+                <button type="button" data-action="close">
+                    <span>{_loc("PF2E.UI.RuleElements.ChoiceSet.Decline")}</span>
+                </button>
+            {/if}
+        </div>
     {/if}
 </div>
 
@@ -153,6 +158,15 @@
             display: flex;
             flex-direction: column;
             gap: var(--spacer-8);
+        }
+
+        .form-footer {
+            display: flex;
+            gap: var(--spacer-8);
+
+            button {
+                flex: 1;
+            }
         }
 
         .choice {

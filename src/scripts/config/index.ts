@@ -195,6 +195,11 @@ const weaponCategories: Record<WeaponCategory, string> = {
     unarmed: "PF2E.WeaponTypeUnarmed",
 };
 
+const specificLore: Record<string, string> = R.mapToObj(Object.keys(SPECIFIC_LORE), (key) => [
+    `${sluggify(key)}-lore`,
+    `PF2E.SpecificLore.${key}`,
+]);
+
 const baseArmorTypes = R.mapValues(EN_JSON.PF2E.Item.Armor.Base, (_v, slug) => `PF2E.Item.Armor.Base.${slug}`);
 const baseShieldTypes = R.mapValues(EN_JSON.PF2E.Item.Shield.Base, (_v, slug) => `PF2E.Item.Shield.Base.${slug}`);
 const baseWeaponTypes = R.mapValues(EN_JSON.PF2E.Weapon.Base, (_v, slug) => `PF2E.Weapon.Base.${slug}`);
@@ -849,6 +854,8 @@ export const PF2ECONFIG = {
     ammoTypes,
 
     skills: Object.freeze(skills),
+
+    specificLore,
 
     featCategories,
 

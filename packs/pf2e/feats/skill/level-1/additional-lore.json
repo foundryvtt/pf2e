@@ -26,7 +26,24 @@
             "remaster": true,
             "title": "Pathfinder Player Core"
         },
-        "rules": [],
+        "rules": [
+            {
+                "allowNoSelection": true,
+                "choices": "specificLore",
+                "flag": "lore",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.AdditionalLore.Prompt"
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "system.skills.{item|flags.system.rulesSelections.lore}",
+                "value": {
+                    "attribute": "int",
+                    "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
+                }
+            }
+        ],
         "traits": {
             "rarity": "common",
             "value": [
