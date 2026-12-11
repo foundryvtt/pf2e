@@ -4,7 +4,7 @@ import { SvelteApplicationMixin, SvelteApplicationRenderContext } from "@module/
 import { Predicate } from "@system/predication.ts";
 import Root from "./app.svelte";
 
-class PickAThingPrompt<TThing extends string | number | object> extends SvelteApplicationMixin<
+class PickAThingPrompt<TThing extends ThingValue> extends SvelteApplicationMixin<
     AbstractConstructorOf<ApplicationV2> & { DEFAULT_OPTIONS: DeepPartial<PickAThingPromptConfiguration> }
 >(fa.api.ApplicationV2) {
     constructor(data: PickAThingPromptConfiguration<TThing>) {
@@ -15,6 +15,7 @@ class PickAThingPrompt<TThing extends string | number | object> extends SvelteAp
         this.containsItems = !!data.containsItems;
         this.allowedDrops = this.containsItems ? (data.allowedDrops ?? null) : null;
         this.allowNoSelection = !!data.allowNoSelection;
+        this.allowCustom = !!data.allowCustom;
         this.options.window.title = data.title;
     }
 
@@ -26,7 +27,7 @@ class PickAThingPrompt<TThing extends string | number | object> extends SvelteAp
 
     protected root = Root;
 
-    #resolve?: (value: PickableThing<TThing> | null) => void;
+    #resolve?: SelectionCallback<TThing>;
 
     item: ItemPF2e;
 
@@ -39,20 +40,23 @@ class PickAThingPrompt<TThing extends string | number | object> extends SvelteAp
     containsItems: boolean;
 
     /** A predicate validating a dragged & dropped item selection */
-    allowedDrops: { label: string | null; predicate: Predicate } | null;
+    allowedDrops: AllowedDrops | null;
 
     allowNoSelection: boolean;
 
+    /** Whether the user can type in their own choice */
+    allowCustom: boolean;
+
     /** The current value, which is used in the resolve when it closes */
-    selection: PickableThing<TThing> | null = null;
+    selection: PickedThing<TThing> | null = null;
 
     protected override async _prepareContext(): Promise<PickAThingRenderContext<TThing>> {
         return {
             foundryApp: this,
-            updateSelection: (result: PickableThing<TThing> | null) => {
+            updateSelection: (result) => {
                 this.selection = result;
             },
-            resolve: (result: PickableThing<TThing> | null) => {
+            resolve: (result) => {
                 this.selection = result;
                 this.close();
             },
@@ -75,7 +79,8 @@ class PickAThingPrompt<TThing extends string | number | object> extends SvelteAp
                 prompt: this.prompt,
                 includeDropZone: !!this.allowedDrops,
                 allowNoSelection: this.allowNoSelection,
-                selectMenu: this.choices.length > 9,
+                allowCustom: this.allowCustom,
+                selectMenu: this.allowCustom || this.choices.length > 9,
                 containsItems: this.containsItems,
                 choices: this.choices,
             },
@@ -83,9 +88,9 @@ class PickAThingPrompt<TThing extends string | number | object> extends SvelteAp
     }
 
     /** Return early if there is only one choice */
-    async resolveSelection(): Promise<PickableThing<TThing> | null> {
+    async resolveSelection(): Promise<PickedThing<TThing> | null> {
         const firstChoice = this.choices.at(0);
-        if (!this.allowedDrops && firstChoice && this.choices.length === 1) {
+        if (!this.allowedDrops && !this.allowCustom && firstChoice && this.choices.length === 1) {
             return firstChoice;
         }
 
@@ -101,19 +106,28 @@ class PickAThingPrompt<TThing extends string | number | object> extends SvelteAp
     }
 }
 
+type ThingValue = string | number | object;
+
+/** A predicate validating a dragged & dropped item selection, with a label naming what is allowed */
+interface AllowedDrops {
+    label: string | null;
+    predicate: Predicate;
+}
+
 interface PickAThingPromptConfiguration<
-    TThing extends string | number | object = string | number | object,
+    TThing extends ThingValue = ThingValue,
 > extends DeepPartial<fa.ApplicationConfiguration> {
     prompt: string;
     item: ItemPF2e;
     title: string;
     containsItems?: boolean;
     choices: PickableThing<TThing>[];
-    allowedDrops?: { label: string | null; predicate: Predicate } | null;
+    allowedDrops?: AllowedDrops | null;
     allowNoSelection?: boolean;
+    allowCustom?: boolean;
 }
 
-interface PickableThing<T extends string | number | object = string | number | object> {
+interface PickableThing<T extends ThingValue = ThingValue> {
     value: T;
     label: string;
     img?: string;
@@ -122,24 +136,30 @@ interface PickableThing<T extends string | number | object = string | number | o
     group?: string;
 }
 
-interface PickAThingState<T extends string | number | object = string | number | object> {
+/** A resolved selection, which may be an entry the user typed in */
+type PickedThing<T extends ThingValue = ThingValue> = PickableThing<T> & {
+    custom?: boolean;
+};
+
+type SelectionCallback<T extends ThingValue> = (selection: PickedThing<T> | null) => void;
+
+interface PickAThingState<T extends ThingValue = ThingValue> {
     prompt: string;
     includeDropZone: boolean;
     allowNoSelection: boolean;
+    allowCustom: boolean;
     selectMenu: boolean;
     containsItems: boolean;
     choices: PickableThing<T>[];
 }
 
-interface PickAThingRenderContext<
-    T extends string | number | object = string | number | object,
-> extends SvelteApplicationRenderContext {
+interface PickAThingRenderContext<T extends ThingValue = ThingValue> extends SvelteApplicationRenderContext {
     foundryApp: PickAThingPrompt<T>;
-    updateSelection: (option: PickableThing<T> | null) => void;
-    resolve: (option: PickableThing<T> | null) => void;
+    updateSelection: SelectionCallback<T>;
+    resolve: SelectionCallback<T>;
     testAllowedDrop: (option: ItemPF2e) => boolean;
     state: PickAThingState<T>;
 }
 
 export { PickAThingPrompt };
-export type { PickableThing, PickAThingRenderContext, PickAThingState };
+export type { PickableThing, PickAThingRenderContext, PickAThingState, PickedThing };

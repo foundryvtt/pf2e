@@ -2,7 +2,8 @@
     import SvelectePf2e from "@module/sheet/components/svelecte-pf2e.svelte";
     import { dropTarget, type DropData } from "@module/sheet/drop-target.ts";
     import type { SvelteAppProps } from "@module/sheet/mixin.svelte.ts";
-    import type { PickableThing, PickAThingRenderContext } from "./app.ts";
+    import type { PickableThing, PickAThingRenderContext, PickedThing } from "./app.ts";
+    import { htmlQuery } from "@util";
     import { UUIDUtils } from "@util/uuid.ts";
     import { ItemPF2e } from "@item";
     import { sluggify } from "@util/misc.ts";
@@ -10,13 +11,39 @@
 
     const { getState, updateSelection, resolve, testAllowedDrop }: SvelteAppProps<PickAThingRenderContext> = $props();
     const data = $derived(getState());
-    const { containsItems, selectMenu, allowNoSelection, includeDropZone } = $derived(data);
+    const { containsItems, selectMenu, allowNoSelection, includeDropZone, allowCustom } = $derived(data);
     let droppedOption: PickableThing | null = $state(null);
 
     // Select specific options, unused for buttons
     let selectedIndex: string | number | null = $state(null);
-    const selectedChoice = $derived(
-        selectedIndex === null ? null : selectedIndex === "bonus" ? droppedOption : data.choices[Number(selectedIndex)],
+    let selectWrapper: HTMLElement | null = $state(null);
+    const selectedChoice: PickedThing | null = $derived.by(() => {
+        if (selectedIndex === null) return null;
+        if (selectedIndex === "bonus") return droppedOption;
+        if (typeof selectedIndex === "string" && selectedIndex.startsWith("custom:")) {
+            const label = selectedIndex.slice("custom:".length);
+            return { value: label, label, custom: true };
+        }
+        return data.choices[Number(selectedIndex)];
+    });
+
+    const customProps = $derived(
+        allowCustom
+            ? {
+                  creatable: true,
+                  // Default "," delimiter would commit the entry mid-typing
+                  delimiter: "",
+                  // Keep typed text in the input when focus moves to Save
+                  resetOnBlur: false,
+                  createHandler: ({ inputValue }: { inputValue: string }) => {
+                      const text = inputValue.trim();
+                      return { value: `custom:${text}`, label: text };
+                  },
+                  i18n: {
+                      createRowLabel: (value: string) => _loc("PF2E.UI.RuleElements.ChoiceSet.AddCustom", { value }),
+                  },
+              }
+            : {},
     );
 
     // The select cannot handle complex value objects, so we use index or bonus instead
@@ -34,6 +61,15 @@
         if (droppedOption) options.push({ value: "bonus", label: droppedOption.label });
         return options;
     });
+
+    function save(): void {
+        if (allowCustom && !selectedChoice) {
+            const input = selectWrapper ? htmlQuery<HTMLInputElement>(selectWrapper, "input.sv-input--text") : null;
+            const text = input?.value.trim().replace(/\s+/g, " ");
+            if (text) return resolve({ value: text, label: text, custom: true });
+        }
+        resolve(selectedChoice);
+    }
 
     // Reflect selection to main window in case its closed early
     $effect(() => updateSelection(selectedChoice));
@@ -67,8 +103,8 @@
     <header>{data.prompt}</header>
     <section class="contents">
         {#if selectMenu}
-            <div class="choice choice-select">
-                <SvelectePf2e options={selectChoices} labelField="label" bind:value={selectedIndex} />
+            <div class="choice choice-select" bind:this={selectWrapper}>
+                <SvelectePf2e options={selectChoices} labelField="label" bind:value={selectedIndex} {...customProps} />
                 {#if containsItems}
                     <button
                         type="button"
@@ -106,7 +142,7 @@
     </section>
 
     {#if selectMenu}
-        <button type="button" onclick={() => resolve(selectedChoice)}>
+        <button type="button" onclick={save}>
             {_loc("PF2E.UI.RuleElements.ChoiceSet.SaveLabel")}
         </button>
     {:else if allowNoSelection}

@@ -70,6 +70,8 @@ interface OtherTagsOnly {
 type ItemFlagsPF2e = DocumentFlags & {
     [SYSTEM_ID]: {
         rulesSelections: Record<string, string | number | object | null>;
+        /** Labels of choice set selections, for choice sets that allow custom entries */
+        rulesSelectionLabels: Record<string, string | null>;
         itemGrants: Record<string, ItemGranterData>;
         grantedBy: ItemGrantData | null;
         [key: string]: unknown;
