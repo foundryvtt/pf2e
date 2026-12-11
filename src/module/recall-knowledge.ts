@@ -63,9 +63,7 @@ function creatureIdentificationDCs(creature: NPCPF2e, { pwol = false }: DCOption
 
     const traits = creature.system.traits.value;
 
-    const skills = Array.from(new Set(traits.flatMap((t) => identifySkills.get(t) ?? []))).filter(
-        (s) => CONFIG.PF2E.skills[s],
-    );
+    const skills = Array.from(new Set(traits.flatMap((t) => identifySkills.get(t) ?? [])));
 
     return {
         skills,
