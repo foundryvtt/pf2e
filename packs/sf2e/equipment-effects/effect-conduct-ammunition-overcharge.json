@@ -1,0 +1,70 @@
+{
+    "_id": "KIYKfDn9QUqGLmUF",
+    "img": "systems/sf2e/icons/abilities/green-dotted-hex.webp",
+    "name": "Effect: Conduct Ammunition (Overcharge)",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.equipment.Item.Residual Energy Conductor (Commercial)], @UUID[Compendium.sf2e.equipment.Item.Residual Energy Conductor (Tactical)], @UUID[Compendium.sf2e.equipment.Item.Residual Energy Conductor (Advanced)], @UUID[Compendium.sf2e.equipment.Item.Residual Energy Conductor (Superior)], @UUID[Compendium.sf2e.equipment.Item.Residual Energy Conductor (Elite)]</p>\n<p>Your weapon deals additional damage of the triggering type.</p>"
+        },
+        "duration": {
+            "expiry": "turn-end",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "actorFlag": true,
+                "choices": [
+                    {
+                        "label": "PF2E.TraitAcid",
+                        "value": "acid"
+                    },
+                    {
+                        "label": "PF2E.TraitCold",
+                        "value": "cold"
+                    },
+                    {
+                        "label": "PF2E.TraitElectricity",
+                        "value": "electricity"
+                    },
+                    {
+                        "label": "PF2E.TraitFire",
+                        "value": "fire"
+                    },
+                    {
+                        "label": "PF2E.TraitPoison",
+                        "value": "poison"
+                    },
+                    {
+                        "label": "PF2E.TraitSonic",
+                        "value": "sonic"
+                    }
+                ],
+                "flag": "conductType",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.DamageType"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
