@@ -4,6 +4,7 @@
     import Header from "./header.svelte";
     import type { VehicleSheetContext } from "./sheet.ts";
     import Sidebar from "./sidebar.svelte";
+    import Actions from "./tabs/actions.svelte";
     import Description from "./tabs/description.svelte";
     import Details from "./tabs/details.svelte";
 
@@ -24,6 +25,8 @@
     {/snippet}
     {#if activeTab === "details"}
         <Details sheet={foundryApp} {data} />
+    {:else if activeTab === "actions"}
+        <Actions sheet={foundryApp} {data} />
     {:else if activeTab === "description"}
         <Description sheet={foundryApp} {data} />
     {/if}
