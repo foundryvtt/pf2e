@@ -4,7 +4,7 @@ import { applyActorGroupUpdate } from "@actor/helpers.ts";
 import { Modifier } from "@actor/modifiers.ts";
 import { NPCSkillsEditor } from "@actor/npc/skills-editor/app.ts";
 import { SheetClickActionHandlers } from "@actor/sheet/base.ts";
-import { createAbilityViewData } from "@actor/sheet/helpers.ts";
+import { createAbilityViewData, localizeSkillList } from "@actor/sheet/helpers.ts";
 import { RecallKnowledgePopup } from "@actor/sheet/popups/recall-knowledge-popup.ts";
 import { SAVE_TYPES } from "@actor/values.ts";
 import type { ActorSheetOptions } from "@client/appv1/sheets/actor-sheet.d.mts";
@@ -14,7 +14,7 @@ import type { UserPF2e } from "@module/user/document.ts";
 import type { HTMLTagifyTagsElement } from "@system/html-elements/tagify-tags.ts";
 import type { StatisticRollParameters } from "@system/statistic/index.ts";
 import { TextEditorPF2e } from "@system/text-editor.ts";
-import { htmlClosest, htmlQuery, htmlQueryAll, localizeList, sortLabeledRecord } from "@util";
+import { htmlClosest, htmlQuery, htmlQueryAll, sortLabeledRecord } from "@util";
 import { tagify } from "@util/tags.ts";
 import * as R from "remeda";
 import { NPCConfig } from "./config.ts";
@@ -195,10 +195,7 @@ class NPCSheetPF2e extends AbstractNPCSheet {
         // Identification DCs
         sheetData.identificationDCs = ((): NPCIdentificationSheetData => {
             const data = actor.identificationDCs;
-            const skills =
-                data.skills.length > 0
-                    ? localizeList(data.skills.map((s) => _loc(CONFIG.PF2E.skills[s]?.label ?? s)))
-                    : null;
+            const skills = data.skills.length > 0 ? localizeSkillList(data.skills) : null;
             return {
                 standard: skills
                     ? _loc("PF2E.Actor.NPC.Identification.Skills.Label", {

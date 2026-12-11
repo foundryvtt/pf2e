@@ -4,10 +4,11 @@ import { AbilityItemPF2e, FeatPF2e, PhysicalItemPF2e } from "@item";
 import { Bulk } from "@item/physical/bulk.ts";
 import { SpellSource } from "@item/spell/index.ts";
 import { coerceToSpellGroupId } from "@item/spellcasting-entry/helpers.ts";
-import { ErrorPF2e, getActionGlyph, ordinalString } from "@util";
+import { ErrorPF2e, getActionGlyph, localizeList, ordinalString } from "@util";
 import { traitSlugToObject } from "@util/tags.ts";
 import * as R from "remeda";
 import { AbilityViewData } from "./data-types.ts";
+import { SkillSlug } from "@actor/types.ts";
 
 function onClickCreateSpell(actor: ActorPF2e, data: Record<string, string | undefined>): void {
     if (!data.location) {
@@ -78,4 +79,15 @@ function createAbilityViewData(item: AbilityItemPF2e | FeatPF2e): AbilityViewDat
     };
 }
 
-export { condenseSenses, createAbilityViewData, createBulkPerLabel, onClickCreateSpell };
+/** Localizes registered skill labels while pruning invalid ones from the list and returns them sorted alphabetically in a localized list format */
+function localizeSkillList(skills: SkillSlug[]): string {
+    return R.pipe(
+        skills,
+        R.map((s) => CONFIG.PF2E.skills[s]),
+        R.filter(R.isNonNullish),
+        R.map((s) => _loc(s.label)),
+        localizeList,
+    );
+}
+
+export { condenseSenses, createAbilityViewData, createBulkPerLabel, localizeSkillList, onClickCreateSpell };

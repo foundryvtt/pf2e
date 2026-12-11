@@ -38,8 +38,9 @@ const identifySkills = new Map<CreatureTrait, SkillSlug[]>([
     ["humanoid", ["society"]],
     ["monitor", ["religion"]],
     ["ooze", ["occultism"]],
-    ["shade", ["religion"]],
     ["plant", ["nature"]],
+    ["robot", ["computers", "crafting"]],
+    ["shade", ["religion"]],
     ["spirit", ["occultism"]],
     ["time", ["occultism"]],
     ["undead", ["religion"]],
@@ -62,9 +63,6 @@ function creatureIdentificationDCs(creature: NPCPF2e, { pwol = false }: DCOption
 
     const traits = creature.system.traits.value;
 
-    if ("computers" in CONFIG.PF2E.skills && !identifySkills.has("robot")) {
-        identifySkills.set("robot", ["computers", "crafting"]);
-    }
     const skills = Array.from(new Set(traits.flatMap((t) => identifySkills.get(t) ?? [])));
 
     return {
