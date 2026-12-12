@@ -454,14 +454,29 @@
                 },
                 "category": "offensive",
                 "description": {
-                    "value": "<p>When a vexgit succeeds at a check to @UUID[Compendium.pf2e.actionspf2e.Item.Disable a Device], they gain an additional success toward disabling a complex device.</p>"
+                    "value": "<p>When a vexgit succeeds at a check to [[/act disable-device]], they gain an additional success toward disabling a complex device.</p>"
                 },
                 "publication": {
                     "license": "OGL",
                     "remaster": false,
                     "title": ""
                 },
-                "rules": [],
+                "rules": [
+                    {
+                        "key": "Note",
+                        "outcome": [
+                            "success",
+                            "criticalSuccess"
+                        ],
+                        "predicate": [
+                            "action:disable-a-device"
+                        ],
+                        "selector": "skill-check",
+                        "text": "{item|description}",
+                        "title": "{item|name}",
+                        "visibility": "owner"
+                    }
+                ],
                 "slug": null,
                 "traits": {
                     "value": []
@@ -496,18 +511,12 @@
                 },
                 "rules": [
                     {
+                        "baseModifier": {
+                            "check": 9
+                        },
                         "key": "SpecialStatistic",
                         "slug": "touch-of-rust",
                         "type": "attack-roll"
-                    },
-                    {
-                        "key": "FlatModifier",
-                        "selector": "touch-of-rust",
-                        "value": 9
-                    },
-                    {
-                        "key": "RollOption",
-                        "option": "touch-of-rust"
                     }
                 ],
                 "slug": null,
