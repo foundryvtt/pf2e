@@ -335,7 +335,11 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         },
         resolve: { tsconfigPaths: true },
         // Pre-bundle dependencies before the first hot request since we don't have HTML for vite to scan
-        optimizeDeps: { entries: ["src/pf2e.ts"] },
+        optimizeDeps: {
+            entries: ["src/pf2e.ts"],
+            // Prebundling compiles a Svelte library's styles into an unlayered <style>, outranking all system CSS
+            exclude: ["svelecte"],
+        },
         build: {
             outDir,
             emptyOutDir: false, // Fails if world is running due to compendium locks: handled with `npm run clean`
