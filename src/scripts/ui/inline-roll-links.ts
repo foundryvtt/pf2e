@@ -237,12 +237,12 @@ export class InlineRollLinks {
 
             // Retrieve the item if:
             // (2) The item is an action or,
-            // (1) The check is a saving throw and the item is not a weapon.
+            // (1) The check is a saving throw or rolled by the item's target, and the item is not a weapon.
             // Exclude weapons so that roll notes on strikes from incapacitation abilities continue to work.
             const item =
                 itemFromDoc?.actor &&
                 (itemFromDoc.isOfType("action", "feat", "campaignFeature") ||
-                    (isSavingThrow && !itemFromDoc?.isOfType("weapon")))
+                    ((isSavingThrow || rollerRole === "target") && !itemFromDoc?.isOfType("weapon")))
                     ? (itemFromDoc as ItemPF2e<ActorPF2e>)
                     : null;
 
@@ -254,7 +254,7 @@ export class InlineRollLinks {
                 if (Number.isInteger(dcValue)) {
                     return { label: pf2Label, value: dcValue + adjustment };
                 } else if (against) {
-                    const defenseStat = opposingActor?.getStatistic(against);
+                    const defenseStat = opposingActor?.getStatistic(against, { item });
                     if (!defenseStat) return null;
                     return {
                         slug: against,
@@ -322,7 +322,9 @@ export class InlineRollLinks {
         }
         const { actor: actorFromHTML, item, message } = resolveActorAndItemFromHTML(link);
         const actor = actorFromHTML ?? game.user.character;
-        const area = { type: dataset.type, value: Number(dataset.distance) || 5 };
+        // Links enriched before this was read carry a placeholder width of 1
+        const width = Math.max(Number(dataset.width) || 5, 5);
+        const area = { type: dataset.type, value: Number(dataset.distance) || 5, width };
         const shape = shapeDataFromEffectArea(area, actor);
         if (!shape) return;
         const data: DeepPartial<fd.RegionSource> = {

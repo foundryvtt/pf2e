@@ -4,16 +4,16 @@
     import type { ReloadWeaponContext } from "./app.ts";
     import ItemSummary from "@module/sheet/components/item-summary.svelte";
     import HeavyBullets from "../../../../../../static/assets/icons/heavy-bullets.svg?raw";
-    const { foundryApp, getState }: ReloadWeaponContext & SvelteAppProps<ReloadWeaponContext> = $props();
+    const { foundryApp, getState }: SvelteAppProps<ReloadWeaponContext> = $props();
     const data = $derived(getState());
-    const openStates: Record<string, boolean> = $state({});
 </script>
 
 <div class="choices flexcol" class:empty={!data.compatible.length}>
     {#if !data.compatible.length}
         {_loc("PF2E.Item.Weapon.Reloader.EmptyMessage")}
     {/if}
-    {#each data.compatible as ammo}
+    {#each data.compatible as ammo (ammo.uuid)}
+        {let open = $state(false)}
         <div class="choice" class:depleted={ammo.depleted}>
             <button
                 type="button"
@@ -34,12 +34,7 @@
                 </button>
             {/if}
             <img src={ammo.img} alt="Item" class:svg={ammo.img.endsWith(".svg")} />
-            <button
-                type="button"
-                class="name flat"
-                data-rarity={ammo.rarity}
-                onclick={() => (openStates[ammo.uuid] = !openStates[ammo.uuid])}
-            >
+            <button type="button" class="name flat" data-rarity={ammo.rarity} onclick={() => (open = !open)}>
                 <span>
                     {ammo.name}
                     {#if ammo.isTemporary}
@@ -57,20 +52,15 @@
                     <ItemTraits traits={ammo.traits} rarity={ammo.rarity} />
                 {/if}
             </button>
-            <ItemSummary
-                uuid={ammo.uuid}
-                version={ammo.updatedAt}
-                open={!!openStates[ammo.uuid]}
-                exclude={["traits"]}
-            />
+            <ItemSummary uuid={ammo.uuid} version={ammo.updatedAt} {open} exclude={["traits"]} />
         </div>
     {/each}
 </div>
 
 <style>
     .choices {
-        gap: var(--space-8);
-        padding: var(--space-8);
+        gap: var(--spacer-8);
+        padding: var(--spacer-8);
         &.empty {
             align-items: center;
             display: flex;
@@ -85,7 +75,7 @@
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
-        gap: var(--space-8);
+        gap: var(--spacer-8);
         width: 100%;
 
         :global(svg.heavy-bullets) {
@@ -126,7 +116,7 @@
             .uses,
             .quantity {
                 color: var(--color-text-tertiary);
-                margin-left: var(--space-4);
+                margin-left: var(--spacer-4);
             }
 
             :global {
@@ -134,7 +124,7 @@
                     padding: 0;
                     margin: 0;
                     .tag {
-                        height: var(--space-17);
+                        height: var(--spacer-17);
                         line-height: 95%;
                     }
                 }

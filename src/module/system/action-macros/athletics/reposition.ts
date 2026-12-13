@@ -1,7 +1,7 @@
 import { ActorPF2e } from "@actor";
 import { WeaponPF2e } from "@item";
 import { ActionMacroHelpers, SkillActionOptions } from "../index.ts";
-import { SingleCheckAction } from "@actor/actions/index.ts";
+import { SingleCheckAction, SingleCheckActionVariant, SingleCheckActionVariantData } from "@actor/actions/index.ts";
 
 const PREFIX = "PF2E.Actions.Reposition";
 
@@ -29,22 +29,38 @@ function reposition(options: SkillActionOptions): void {
     });
 }
 
-const action = new SingleCheckAction({
-    cost: 1,
-    description: `${PREFIX}.Description`,
-    difficultyClass: "fortitude",
-    img: "icons/skills/movement/figure-running-gray.webp",
-    name: `${PREFIX}.Title`,
-    notes: [
-        { outcome: ["criticalSuccess"], text: `${PREFIX}.Notes.criticalSuccess` },
-        { outcome: ["success"], text: `${PREFIX}.Notes.success` },
-        { outcome: ["criticalFailure"], text: `${PREFIX}.Notes.criticalFailure` },
-    ],
-    rollOptions: ["forced-movement"],
-    section: "skill",
-    slug: "reposition",
-    statistic: "athletics",
-    traits: ["attack"],
-});
+class RepositionActionVariant extends SingleCheckActionVariant {
+    protected override getWeapon(actor: ActorPF2e, statistic: string): WeaponPF2e<ActorPF2e> | null {
+        return ActionMacroHelpers.getManeuverWeapon(actor, [], statistic);
+    }
+}
+
+class RepositionAction extends SingleCheckAction {
+    constructor() {
+        super({
+            cost: 1,
+            description: `${PREFIX}.Description`,
+            difficultyClass: "fortitude",
+            img: "icons/skills/movement/figure-running-gray.webp",
+            name: `${PREFIX}.Title`,
+            notes: [
+                { outcome: ["criticalSuccess"], text: `${PREFIX}.Notes.criticalSuccess` },
+                { outcome: ["success"], text: `${PREFIX}.Notes.success` },
+                { outcome: ["criticalFailure"], text: `${PREFIX}.Notes.criticalFailure` },
+            ],
+            rollOptions: ["forced-movement"],
+            section: "skill",
+            slug: "reposition",
+            statistic: "athletics",
+            traits: ["attack"],
+        });
+    }
+
+    protected override toActionVariant(data?: SingleCheckActionVariantData): RepositionActionVariant {
+        return new RepositionActionVariant(this, data);
+    }
+}
+
+const action = new RepositionAction();
 
 export { reposition as legacy, action };

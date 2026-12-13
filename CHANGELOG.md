@@ -1,3 +1,201 @@
+## 8.7.2
+
+### System Improvements
+
+- (Chromatic Penguin) Resolve injected properties in IWR exceptions
+- (Dire Weasel) Add `area` support to `ItemAlteration`
+- (Tikael) Add critical hit weakness to apply-once list
+- (Tikael) Add support for ABC picker to skip packs based on flags
+
+### Bugfixes
+
+- (Chromatic Penguin) Fix line width on inline templates
+- (Chromatic Penguin) Fix NPC focus points resetting to 0 with multiple focus entries
+- (Chromatic Penguin) Fix scene hearing range not applying on Foundry 14.370
+- (Chromatic Penguin) Fix Trick Magic Item proficiency for casters and counteract checks
+- (Chromatic Penguin) Link scrolls and wands to the spell they were created from
+- (Chromatic Penguin) Use a spell's own spellcasting entry for inline checks against its spell DC
+- (Chromatic Penguin) Use actor image in chat when wildcard token image isn't available
+- (Dantar) Fix capacity weapons' UI showing single empty chamber while fully unloaded
+
+### Data Updates
+
+- (Ambrose) Add area template to Grease
+- (Ambrose) Add inline Fortitude save with spell DC to Vital Seed
+- (Ambrose) Add some missing localizations
+- (Ambrose) Correct Asterid Nymph heritage's light flag
+- (Ambrose) Correct automation in Snare Genius (Gremlin) feat
+- (Ambrose) Correct Mimic's base speed to match printed values
+- (Ambrose) Correct traits on Searing Rain
+- (Ambrose) Update additional Archetype Journal entries to use the new Embed syntax
+- (Chromatic Penguin) Only show half damage save notes on rolled failures
+- (Dantar) Add Willowshore Waldgeist's resistances
+- (Dantar) Fix compendium ids
+- (Dantar) Prevent Energized Spark from overriding non-exemplar spirit damage
+- (Dantar) Remove Concealed condition's mention from Sightless Tincture
+- (Dire Weasel) Add automation for Play the Pipes, Unnerving Prowess, and some Impossible Magic staves
+- (Dire Weasel) Add effects for several abilities, items, and spells
+- (Dire Weasel) Add some inline actions, including Forager
+- (Dire Weasel) Add Spell DC to the inline checks of Phantasmal Killer and Quandary
+- (Dire Weasel) Fix action type of Reweave Fate
+- (Dire Weasel) Fix some missing aura radii and sources
+- (Dire Weasel) Improve automation for Spider Gun
+- (Dire Weasel) Use `ItemAlteration` area for Directed Channel
+- (DocSchlock) Clean up Book 1 of Agents of Edgewatch
+- (kromko) Fix Hellknight dedication localization
+- (kromko) Fix minor whitespace and formatting issues
+- (Longstrider) Brush up Pet feat
+- (Payden-Pringle) Fix Cheery Chime description formatting, weapon effect duration, and Will save type
+- (rectulo) Fix Glimpse the Netherworld description, Greater Tulgey Wood Breastplate level, and Turnip Lantern duration and target
+- (SpartanCPA) Add comparative check to Vexing Tumble
+- (SpartanCPA) Add Spell DC to the save prompt of Shadow Blast
+- (Tikael) Fix action cost of Gloom Mantle
+- (YellowAfterlife) Add Hundred-Moth Caress automation
+- (YellowAfterlife) Fix Waxing Moon Sarangay bonuses
+
+### Under the Hood
+
+- (Chromatic Penguin) Remove NPC attribute rolls
+- (Chromatic Penguin) Replace SASS with plain CSS, add initial system cascade layers
+
+## 8.7.1
+
+### System Improvements
+
+- (Chromatic Penguin) Add shared list components and port the spell list onto them
+- (Dire Weasel) Allow Keen runes to affect NPC Strikes
+- (Dire Weasel) Emit rune attack notes
+
+### Bugfixes
+
+- (Chromatic Penguin) Fix `reevaluateOnUpdate` grants on unlinked tokens
+- (Chromatic Penguin) Fix natural total roll options for substituted check rolls
+- (Chromatic Penguin) Fix Tab in spell preparation and polish the popover menu
+- (Chromatic Penguin) Fix TokenImage scale on tokens without autoscale
+- (Chromatic Penguin) Fix worn-or-held and misread worn usages
+- (Chromatic Penguin) Mark Svelte drops as handled instead of stopping them
+- (stwlam) Fix application of creature size in `BattleFormRuleElement`
+- (stwlam) Fix scrollability of `UserConfigPF2e`'s upstream content tab
+- (stwlam) Guard against non-GMs attempting to set initial world time
+- (Supe) Fix inventory search filter on limited merchants
+
+### Data Updates
+
+- (Ambrose) Add automation for Hedge Mage's skill progression and Hellknight Order Benefits, and add effect to Free the Bound
+- (Ambrose) Add Feybound archetype journal entries and Remaster journal changes
+- (Ambrose) Add missing labels to Gremlin, Nymph, and Sprite Lore feats
+- (Ambrose) Add missing Major variant for Disruption Ammo
+- (Ambrose) Add True Name trait to equipment
+- (Ambrose) Condense Animal Form spell effect
+- (Ambrose) Correct Street Preacher's attribute increases
+- (Ambrose) Correct typos in Whispers of the Dead Goddess spell
+- (Ambrose) Delete legacy actors and redirect to their Feybound reprints
+- (Dantar) Automate many Feybound feats, items, and spells
+- (Dantar) Clean up remaster names
+- (Dantar) Fix Blossoming Gore's scaling
+- (Dantar) Replace empty /act perform with Perform action
+- (Dire Weasel) Add automation for Chimera's Claw, Jin-Hae's Wind-Fire Chariot, Ledalusca's Freeze Shell and Shell Block, and Strength of Thousands aspects' Key Weakness
+- (Dire Weasel) Add damage to Kinetic Ram variant
+- (Dire Weasel) Add description alteration to Lasting Armament for Sanctify Armament
+- (Dire Weasel) Add effects for several consumables, items, and NPC abilities
+- (Dire Weasel) Add GM text to some keys
+- (Dire Weasel) Add some automation for keen runes on NPC Strikes
+- (Dire Weasel) Add spell link to Dread Blindfold
+- (Dire Weasel) Change action cost of To Battle to 1
+- (Dire Weasel) Clean up some Feybound NPCs
+- (Dire Weasel) Fix damage type of Siegebreaker and add defensive effect
+- (Dire Weasel) Fix some missing spell compendium sources
+- (Dire Weasel) Improve automation for Conductive Weapon and Mirror Image spell effects
+- (Dire Weasel) Link Murxie's rapier Strike to weapon and add rune automation to Green Knight's Gallant Axe
+- (Dire Weasel) Refresh Seoni's copies of Ancestral Memories
+- (Dire Weasel) Remove some redundant NPC attack rune notes
+- (kromko) Add missing localization strings
+- (kromko) Fix Gravebane Ammunition REs and One with the Earth prerequisite
+- (kromko) Standardize background description formatting
+- (Payden-Pringle) Fix skill modifier for Element Embodied effects
+- (rectulo) Fix descriptions for Chimera's Claw and Sparking Grimoire (Greater)
+- (Rigo) Add missing data for Thash
+- (Rigo) Add missing shivver variant to Vaultlines compendium
+- (Rigo) Add some missing actions to Echo of Phreygia
+- (Rigo) Correct name of Thirsty Sands hazard
+- (SpartanCPA) Add a prompt for Wizard School to Wizard Dedication
+- (stwlam) Fix ability boosts of Kingmaker's Republic government type
+
+## 8.7.0
+
+### Highlights
+
+- (Ambrose, Tikael) Add Pathfinder Feybound content
+- (Rigo) Add Vaultlines content
+
+### System Improvements
+
+- (Chromatic Penguin) Keep ammunition rules off alternate weapon usages
+- (Dantar) Display confirmation dialog when clicking to remove rule elements
+- (Dantar) Inherit runes and materials from linked weapons for NPC attacks
+- (Dantar) Make Shift a default confirmation skip button
+- (In3luki) Add `defense` filter to Compendium Browser spell tab
+- (stwlam) Add support for applying elite/weak adjustments to non-persisted NPCs
+
+### Bugfixes
+
+- (Cerapter) Fix ammunition crafted with `CraftingAbility.craft()` not getting the infused trait
+- (Chromatic Penguin) Allow 8-digit organized play numbers and brush up level bump toggle styling
+- (Chromatic Penguin) Default troop movement to Stride when combat starts
+- (Chromatic Penguin) Fix hotbar macros for roll option toggles with suboptions
+- (Chromatic Penguin) Fix NPC class DC for critical specialization saves
+- (Chromatic Penguin) Fix token resize errors when no scene is viewed
+- (Chromatic Penguin) Hide parties and party members a user does not have permission to see in the directory
+- (Chromatic Penguin) Place templates exclusively on the currently viewed scene level
+- (Chromatic Penguin) Prevent V1 sheet styles from leaking into V2 sheets
+- (Chromatic Penguin) Refrain from resolving ignored RollOptions
+- (Dantar) Make lore proficiencies adjust to sheet width
+- (stwlam) Fix handling of `syncWeaponFeatures` flag when regenerating NPC attacks
+
+### Data Updates
+
+- (Ambrose) Add automation to Lethal Finisher
+- (Ambrose) Add effects to Ashes of the War God
+- (Ambrose) Add Fetters from Pathfinder NPC Core
+- (Ambrose) Add variants to Ring of Fire
+- (Ambrose) Correct automation on Silver Spear's damage against fiends
+- (Ambrose) Remove inline damage from Phantasmagoria
+- (Dantar) Automate Mark of the Torrent, Night Sky Elixir, Pit's Protection, Reckless Riding Lunge, Tenebrous Freedom, and Unholy Skill
+- (Dantar) Fix reach for some tiny monsters
+- (Dantar) Fix tactician requirement for The Bigger They Are
+- (Dantar) Remove old name of Choke-arm mutagen
+- (Dantar) Update Crown of Witchcraft's bonuses
+- (Dire Weasel) Add automation and journal link to Infernal Pactbreaker Dedication
+- (Dire Weasel) Add automation for Clinging Remnants, Sedacthy Warband's Frenzied Feast, and Virtuous Defender's Shield Ally
+- (Dire Weasel) Add counteract to Eclipse Burst
+- (Dire Weasel) Add effects for several items, spells, and abilities
+- (Dire Weasel) Add emanation to Repulsion and save to Sanctuary
+- (Dire Weasel) Add inline action to Read the Air and inline damage to Mercenary Band
+- (Dire Weasel) Avoid emitting success notes for greater runes that only mention bypassing resistances
+- (Dire Weasel) Brush up Eternal Hero, Heroic Scion Dedication, Immortal Ichor, Sublime Breath, Thresholder Disciple, Timelessness, and Venom Mage
+- (Dire Weasel) Brush up NPC rune automation and clean up NPC Strikes to handle automatic runes and materials
+- (Dire Weasel) Fix automation for Brimstone Blessing, Distortion Lens, Rude Awakening, Silverscrap Bombs, and Urdun Gravelhands' Break Bottle
+- (Dire Weasel) Fix some NPC Strike and ability links
+- (Dire Weasel) Restrict Inextinguishable Aura effect to persistent fire damage
+- (Dire Weasel) Update Rhoka Sword description to remaster
+- (kromko) Add missing compendium sources to embedded physical items
+- (kromko) Fix minor formatting issues and some inline links
+- (kromko) Update Wand of Fey Flames effect and some effects' publication
+- (nobbyfix) Brush up Thrune Contracts
+- (nobbyfix) Update publication source for Fey Magic feat
+- (rectulo) Fix precision damage in Martial Mayhem Mutagen (Major)
+- (rectulo) Fix typos, formatting, and links in several descriptions
+- (Rigo) Add spell effect for Tiny Wings
+- (SpartanCPA) Brush up Fungal Abomination
+- (TroelsL) Remove duplicate Four-Armed actions from two Shobhad NPCs
+- (YellowAfterlife) Fix Drainberry Bush's reach
+
+### Under the Hood
+
+- (Chromatic Penguin) Add AppV2 actor base sheet
+- (Dantar) Make land speed nullable
+- (stwlam) Divert system token management to upstream API
+
 ## 8.6.1
 
 ### Bugfixes

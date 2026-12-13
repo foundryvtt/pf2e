@@ -23,6 +23,8 @@ export default class Level<TParent extends Scene | null = Scene | null> extends 
      */
     index: number;
 
+    elevation: BaseLevel<TParent>["elevation"] & { base: number };
+
     /**
      * Is this level currently viewed?
      */
