@@ -41,11 +41,9 @@ interface FeatGroupData {
 /** Compendium browser filter properties when using the browse features. These do not perform validation */
 interface FeatBrowserFilterProps {
     categories?: FeatOrFeatureCategory[];
-    conjunction?: "or" | "and";
-    omitTags?: string[];
-    omitTraits?: string[];
-    tags?: string[];
     traits?: string[];
+    omitTraits?: string[];
+    conjunction?: "or" | "and";
 }
 
 /** Data used to describe a feat slot when creating a new feat group */

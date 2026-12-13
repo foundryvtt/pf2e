@@ -78,8 +78,8 @@ export abstract class CompendiumBrowserTab {
         // Load the index and populate filter data
         await this.loadData();
 
-        // Remove empty filter options and fill the tag list from the same index pass
-        this.#syncFilterOptions();
+        // Remove checkboxes for empty filters and traits with no associated entries
+        this.#pruneEmptyFilterOptions();
 
         // Initialize MiniSearch
         const wordSegmenter =
@@ -184,8 +184,13 @@ export abstract class CompendiumBrowserTab {
         }
 
         if ("source" in filter && spec.source) this.#selectCheckboxes(filter.source, spec.source);
-        if (spec.tags) this.#selectMultiselect(filter.tags, spec.tags, true);
-        if (spec.traits) this.#selectMultiselect(filter.traits, spec.traits, false);
+        if (spec.traits) {
+            const traits = filter.traits;
+            if (spec.traits.conjunction) traits.conjunction = spec.traits.conjunction;
+            const select = (values: readonly string[] | undefined, not: boolean): TraitData["selected"] =>
+                traits.options.filter((option) => values?.includes(option.value)).map((option) => ({ ...option, not }));
+            traits.selected = [...select(spec.traits.include, false), ...select(spec.traits.omit, true)];
+        }
 
         return filter;
     }
@@ -266,17 +271,14 @@ export abstract class CompendiumBrowserTab {
             }
         }
 
-        for (const [prefix, data] of [
-            ["trait", this.filterData.traits],
-            ["tag", this.filterData.tags],
-        ] as const) {
-            if (data.selected.length === 0) continue;
-            const include = data.selected.filter((t) => !t.not).map((t) => `${prefix}:${t.value}`);
+        const traits = this.filterData.traits;
+        if (traits.selected.length > 0) {
+            const include = traits.selected.filter((t) => !t.not).map((t) => `trait:${t.value}`);
             if (include.length > 0) {
-                const includeStatement = { [data.conjunction]: include } as PredicateStatement;
+                const includeStatement = { [traits.conjunction]: include } as PredicateStatement;
                 statements.push(includeStatement);
             }
-            const exclude = data.selected.filter((t) => t.not).map((t) => `${prefix}:${t.value}`);
+            const exclude = traits.selected.filter((t) => t.not).map((t) => `trait:${t.value}`);
             if (exclude.length > 0) {
                 statements.push({ not: { or: exclude } });
             }
@@ -326,41 +328,10 @@ export abstract class CompendiumBrowserTab {
         if (selected.length > 0) checkbox.isExpanded = true;
     }
 
-    #selectMultiselect(
-        data: TraitData,
-        spec: NonNullable<CompendiumBrowserFilter["traits"]>,
-        keepUnknown: boolean,
-    ): void {
-        if (spec.conjunction) data.conjunction = spec.conjunction;
-        const select = (values: readonly string[] | undefined, not: boolean): TraitData["selected"] =>
-            (values ?? []).flatMap((value) => {
-                const existing = data.options.find((option) => option.value === value);
-                if (!existing && !keepUnknown) return [];
-                const option = existing ?? { label: value, value };
-                if (!existing) data.options.push(option);
-                return [{ label: option.label, value: option.value, not }];
-            });
-        data.selected = [...select(spec.include, false), ...select(spec.omit, true)];
-    }
-
-    /** Removes checkboxes and traits that would provide empty list when toggled, and fills tag options. */
-    #syncFilterOptions(): void {
-        if (
-            !this.filterData ||
-            !("checkboxes" in this.filterData || "traits" in this.filterData || "tags" in this.filterData)
-        ) {
-            return;
-        }
-
+    /** Removes checkboxes and traits that would provide empty list when toggled */
+    #pruneEmptyFilterOptions(): void {
+        if (!this.filterData || !("checkboxes" in this.filterData || "traits" in this.filterData)) return;
         const present = new Set(this.indexData.flatMap((e) => [...(e.options ?? [])]));
-
-        if ("tags" in this.filterData) {
-            const tagPrefix = "tag:";
-            this.filterData.tags.options = [...present]
-                .flatMap((option) => (option.startsWith(tagPrefix) ? [option.slice(tagPrefix.length)] : []))
-                .sort((slugA, slugB) => slugA.localeCompare(slugB, game.i18n.lang))
-                .map((value) => ({ label: value, value }));
-        }
 
         if ("checkboxes" in this.filterData) {
             const checkboxes: Record<string, CheckboxData> = this.filterData.checkboxes;
@@ -447,7 +418,7 @@ export abstract class CompendiumBrowserTab {
     /** Ensure all index fields are present in the index data */
     protected hasAllIndexFields(data: CompendiumIndexData, indexFields: string[]): boolean {
         for (const field of indexFields) {
-            if (fu.getProperty(data, field) === undefined && !/\.(?:source|publication|otherTags)/.test(field)) {
+            if (fu.getProperty(data, field) === undefined && !/\.(?:source|publication)/.test(field)) {
                 return false;
             }
         }

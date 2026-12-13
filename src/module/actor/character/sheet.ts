@@ -1330,18 +1330,12 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             return { featFilters: slot?.filter ?? featGroup.filter, maxLevel: dataSetLevel || featGroup.level };
         })();
 
-        const conjunction = featFilters?.conjunction ?? "or";
         return game.pf2e.compendiumBrowser.openTab("feat", {
             filter: {
                 checkboxes: { category: featFilters?.categories ?? [] },
                 ...(typeof maxLevel === "number" ? { level: { to: maxLevel } } : {}),
-                tags: {
-                    conjunction,
-                    include: featFilters?.tags ?? [],
-                    omit: featFilters?.omitTags ?? [],
-                },
                 traits: {
-                    conjunction,
+                    conjunction: featFilters?.conjunction ?? "or",
                     include: featFilters?.traits ?? [],
                     omit: featFilters?.omitTraits ?? [],
                 },

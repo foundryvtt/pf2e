@@ -87,15 +87,7 @@ interface BaseFilterData {
     search: {
         text: string;
     };
-    tags: TraitData;
     traits: TraitData;
-}
-
-/** Declarative multiselect applied on top of a tab's default traits or tags filter. */
-interface CompendiumBrowserMultiselectFilter {
-    conjunction?: "and" | "or";
-    include?: readonly string[];
-    omit?: readonly string[];
 }
 
 /** Declarative filters applied on top of a tab's default filter state. */
@@ -119,8 +111,11 @@ interface CompendiumBrowserFilter {
     search?: string;
     selects?: Record<string, string>;
     source?: readonly string[];
-    tags?: CompendiumBrowserMultiselectFilter;
-    traits?: CompendiumBrowserMultiselectFilter;
+    traits?: {
+        conjunction?: "and" | "or";
+        include?: readonly string[];
+        omit?: readonly string[];
+    };
 }
 
 interface ActionFilters extends BaseFilterData {
