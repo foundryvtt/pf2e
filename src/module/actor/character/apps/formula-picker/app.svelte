@@ -10,7 +10,6 @@
     const { actor, ability, mode, search, onSelect, onDeselect, getState }: SvelteAppProps<FormulaPickerContext> =
         $props();
     const data = $derived(getState());
-    const openStates: Record<string, boolean> = $state({});
 
     const filteredSections = $derived.by(() => {
         const matches = search.matches;
@@ -43,6 +42,7 @@
         <header>{_loc("PF2E.LevelN", { level: section.level })}</header>
         <ol class="items-list">
             {#each section.formulas as formula (formula.item.id)}
+                {let open = $state(false)}
                 <li
                     class="item"
                     class:selected={formula.selected}
@@ -54,11 +54,7 @@
                         icon="fa-solid fa-message"
                         onclick={(event) => sendItemToChat(formula.item.uuid, { event, actor })}
                     />
-                    <button
-                        class="name flat"
-                        data-rarity={formula.item.rarity}
-                        onclick={() => (openStates[formula.item.uuid] = !openStates[formula.item.uuid])}
-                    >
+                    <button class="name flat" data-rarity={formula.item.rarity} onclick={() => (open = !open)}>
                         <span>{formula.item.name}</span>
                         <ItemTraits traits={formula.item.traits} rarity={formula.item.rarity} />
                     </button>
@@ -113,7 +109,7 @@
                     <ItemSummary
                         uuid={formula.item.uuid}
                         version={formula.item.updatedAt}
-                        open={!!openStates[formula.item.uuid]}
+                        {open}
                         exclude={["traits", "price"]}
                     />
                 </li>

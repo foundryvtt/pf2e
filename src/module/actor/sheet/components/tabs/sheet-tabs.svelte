@@ -51,7 +51,7 @@
     <!-- svelte-ignore a11y_interactive_supports_focus -->
     <div class="tabs" role="tablist" aria-label={label} {onkeydown}>
         {#each tabs as tab (tab.id)}
-            {@const selected = tab.id === current}
+            {const selected = $derived(tab.id === current)}
             <button
                 type="button"
                 class="flat"

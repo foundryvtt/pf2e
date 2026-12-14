@@ -404,7 +404,7 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const buttonState = ancestryBoosts.buttons[attribute]}
+                        {const buttonState = $derived(ancestryBoosts.buttons[attribute])}
                         <div class="row-column">
                             {#if buttonState.flaw}
                                 <AttributeButton
@@ -469,7 +469,7 @@
                 {#if voluntaryFlaws}
                     <div class="attributes">
                         {#each attributeList as attribute}
-                            {@const buttonState = voluntaryFlaws.buttons[attribute]}
+                            {const buttonState = $derived(voluntaryFlaws.buttons[attribute])}
                             <div class="row-column">
                                 {#if buttonState.flaw}
                                     <AttributeButton
@@ -527,7 +527,7 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const buttonState = backgroundBoosts.buttons[attribute]}
+                        {const buttonState = $derived(backgroundBoosts.buttons[attribute])}
                         <div class="row-column">
                             <AttributeButton
                                 type="boost"
@@ -567,8 +567,8 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const isKeyOption = data.build.keyOptions?.includes(attribute)}
-                        {@const isSelected = data.build.boosts.class === attribute}
+                        {const isKeyOption = $derived(data.build.keyOptions?.includes(attribute))}
+                        {const isSelected = $derived(data.build.boosts.class === attribute)}
                         <div class="row-column">
                             {#if isKeyOption && !data.build.manual}
                                 <AttributeButton
@@ -617,7 +617,7 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const buttonState = boosts.buttons[attribute]}
+                        {const buttonState = $derived(boosts.buttons[attribute])}
                         <div class="row-column">
                             <AttributeButton
                                 type={boosts.isApex ? "apex" : "boost"}
@@ -651,7 +651,7 @@
             </div>
             <div class="attributes">
                 {#each attributeList as attribute}
-                    {@const attrData = data.attributeModifiers[attribute]}
+                    {const attrData = $derived(data.attributeModifiers[attribute])}
                     <div class="row-column">
                         {#if data.build.manual}
                             <AttributeButton
