@@ -1497,7 +1497,6 @@ const traitDescriptions = {
     climbing: "PF2E.TraitDescriptionClimbing",
     clockwork: "PF2E.TraitDescriptionClockwork",
     coagulant: "PF2E.TraitDescriptionCoagulant",
-    coatl: "PF2E.TraitDescriptionCoatl",
     couatl: "PF2E.TraitDescriptionCoatl",
     cobbled: "PF2E.TraitDescriptionCobbled",
     coda: "PF2E.TraitDescriptionCoda",
