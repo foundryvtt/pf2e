@@ -137,9 +137,9 @@ interface PickableThing<T extends ThingValue = ThingValue> {
 }
 
 /** A resolved selection, which may be an entry the user typed in */
-type PickedThing<T extends ThingValue = ThingValue> = PickableThing<T> & {
+interface PickedThing<T extends ThingValue = ThingValue> extends PickableThing<T> {
     custom?: boolean;
-};
+}
 
 type SelectionCallback<T extends ThingValue> = (selection: PickedThing<T> | null) => void;
 
