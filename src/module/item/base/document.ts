@@ -285,7 +285,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
 
         // Set item grant default values: pre-migration values will be strings, so temporarily check for objectness
         const flags = this.flags;
-        flags[SYSTEM_ID] = fu.mergeObject(flags[SYSTEM_ID] ?? {}, { rulesSelections: {} });
+        flags[SYSTEM_ID] = fu.mergeObject(flags[SYSTEM_ID] ?? {}, { rulesSelections: {}, rulesSelectionLabels: {} });
         Object.defineProperty(this.flags, "system", { get: () => this.flags[SYSTEM_ID] });
         if (R.isPlainObject(flags[SYSTEM_ID].grantedBy)) {
             flags[SYSTEM_ID].grantedBy.onDelete ??= this.isOfType("physical") ? "detach" : "cascade";

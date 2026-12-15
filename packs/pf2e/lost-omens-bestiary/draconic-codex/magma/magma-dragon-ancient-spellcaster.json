@@ -413,7 +413,7 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p>You become living flame, giving you fire immunity, resistance 10 to precision damage, and weakness 5 to cold and to water. Any creature that touches you or damages you with an unarmed attack or non-reach melee weapon takes @Damage[3d6[fire]] damage.</p>\n<p>Your unarmed attacks deal an additional 1d4 fire damage, and your fire spells deal one additional die of fire damage (of the same damage die the spell uses). You can cast @UUID[Compendium.pf2e.spells-srd.Item.Ignition] as an innate spell; the casting is reduced from 2 actions to 1.</p>\n<p>In fire form, you have a fly Speed of 40 feet and don't need to breathe.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Spell Effect: Fiery Body]</p>\n<hr />\n<p><strong>Heightened (9th)</strong> Creatures touching you take @Damage[4d6[fire]] damage instead of 3d6, your unarmed attacks deal 2d4 additional fire damage, and you have a fly Speed of 60 feet.</p>"
+                    "value": "<p>You become living flame, giving you fire immunity, resistance 10 to precision damage, and weakness 5 to cold and to water. Any creature that touches you or damages you with an unarmed attack or non-reach melee weapon takes @Damage[(ternary(gte(@item.rank,9),4,3))d6[fire]] damage.</p>\n<p>Your unarmed attacks deal an additional 1d4 fire damage, and your fire spells deal one additional die of fire damage (of the same damage die the spell uses). You can cast @UUID[Compendium.pf2e.spells-srd.Item.Ignition] as an innate spell; the casting is reduced from 2 actions to 1.</p>\n<p>In fire form, you have a fly Speed of 40 feet and don't need to breathe.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Spell Effect: Fiery Body]</p><hr /><p><strong>Heightened (9th)</strong> Creatures touching you take 4d6 fire damage instead of 3d6, your unarmed attacks deal an additional 2d4 fire damage, and you have a fly Speed of 60 feet.</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -2323,7 +2323,7 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p>You obscure the tracks you leave behind. The DC of checks to Track you gains a +4 status bonus or is equal to your spell DC, whichever results in a higher DC.</p>\n<hr />\n<p><strong>Heightened (2nd)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (4th)</strong> The duration increases to 8 hours. The spell has a range of 20 feet and an area of a 20-foot-emanation, affecting up to 10 creatures of your choice within that area.</p>"
+                    "value": "<p>You obscure the tracks you leave behind. The DC of checks to @UUID[Compendium.pf2e.actionspf2e.Item.Track] you gains a +4 status bonus or is equal to your spell DC, whichever results in a higher DC.</p><hr /><p><strong>Heightened (2nd)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (4th)</strong> The duration increases to 8 hours. The spell has a range of 20 feet and targets up to 10 creatures.</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -2332,13 +2332,11 @@
                 "heightening": {
                     "levels": {
                         "4": {
-                            "area": {
-                                "areaType": "emanation",
-                                "type": "burst",
-                                "value": 20
-                            },
                             "range": {
                                 "value": "20 feet"
+                            },
+                            "target": {
+                                "value": "up to 10 creatures"
                             }
                         }
                     },

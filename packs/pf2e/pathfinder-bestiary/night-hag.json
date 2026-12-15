@@ -370,7 +370,7 @@
                     }
                 },
                 "description": {
-                    "value": "<p>You transform the target creature into a harmless animal appropriate to the area, with effects based on its Fortitude save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target's body gains minor features of the harmless animal. Its insides churn as they partially transform, causing it to be @UUID[Compendium.pf2e.conditionitems.Item.Sickened]{Sickened 1}. When it recovers from the Sickened condition, its features revert to normal.</p>\n<p><strong>Failure</strong> The target transforms for 1 minute but keeps its mind. If it spends all its actions on its turn concentrating on its original form, it can attempt a Will save to end the effect immediately.</p>\n<p><strong>Critical Failure</strong> The target is transformed into the chosen harmless animal, body and mind, for an unlimited duration.</p>"
+                    "value": "<p>You transform the target creature into a harmless animal appropriate to the area, with effects based on its Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target's body gains minor features of the harmless animal. Its insides churn as they partially transform, causing it to be @UUID[Compendium.pf2e.conditionitems.Item.Sickened]{Sickened 1}. When it recovers from the sickened condition, its features revert to normal.</p>\n<p><strong>Failure</strong> The target transforms for 1 minute but keeps its mind. If it spends all its actions on its turn concentrating on its original form, it can attempt a @Check[will|against:spell] save to end the effect immediately.</p>\n<p><strong>Critical Failure</strong> The target is transformed into the chosen harmless animal, body and mind, for an unlimited duration.</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -573,7 +573,7 @@
                     }
                 },
                 "description": {
-                    "value": "<p>You cause any spells cast on the target to spill out their energy in harmful surges. The target must attempt a Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> Whenever the target becomes affected by a spell with a duration, the target takes @Damage[2d12[persistent,force]] damage. Each time it takes persistent force damage from spellwrack, it reduces the remaining duration of spells affecting it by 1 round. Only a successful Arcana check against your spell DC can help the target recover from the @UUID[Compendium.pf2e.conditionitems.Item.Persistent Damage]; the curse and the Persistent Damage end after 1 minute.</p>\n<p><strong>Failure</strong> As success, but the curse and Persistent Damage do not end on their own.</p>\n<p><strong>Critical Failure</strong> As failure, but the persistent force damage is @Damage[4d12[persistent,force]] damage.</p>"
+                    "value": "<p>You cause any spells cast on the target to spill out their energy in harmful surges. The target must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> Whenever the target becomes affected by a spell with a duration, the target takes @Damage[2d12[persistent,force]] damage. Each time it takes persistent force damage from <em>spellwrack</em>, it reduces the remaining duration of spells affecting it by 1 round. Only a successful @Check[arcana|against:spell|rollerRole:target] check against your spell DC can help the target recover from the persistent damage; the curse and the persistent damage end after 1 minute.</p>\n<p><strong>Failure</strong> As success, but the curse and persistent damage do not end on their own.</p>\n<p><strong>Critical Failure</strong> As failure, but the persistent force damage is @Damage[4d12[persistent,force]|shortLabel].</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -587,9 +587,9 @@
                     "value": "DOoR2SsbZF96IxlF"
                 },
                 "publication": {
-                    "license": "OGL",
-                    "remaster": false,
-                    "title": "Pathfinder Core Rulebook"
+                    "license": "ORC",
+                    "remaster": true,
+                    "title": "Pathfinder Player Core"
                 },
                 "range": {
                     "value": "30 feet"
@@ -1916,7 +1916,7 @@
                 },
                 "containerId": null,
                 "description": {
-                    "value": "<p>This gemstone grants its wearer a +2 item bonus to saving throws.</p>\n<p>Each <em>heartstone</em> is powered by the spirit of a specific night hag. If it's separated from her for 24 hours (or she's been dead for 24 hours), it becomes a nonmagical gemstone. A heartstone allows the hag to use additional occult innate spells: @UUID[Compendium.pf2e.spells-srd.Item.Ethereal Jaunt] (9th level) and @UUID[Compendium.pf2e.spells-srd.Item.Seize Soul] at will, and @UUID[Compendium.pf2e.spells-srd.Item.Shadow Blast] twice per day.</p>\n<hr />\n<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> command</p>\n<p><strong>Requirements</strong> You must be touching the <em>heartstone</em>.</p>\n<hr />\n<p><strong>Effect</strong> The <em>heartstone</em> attempts to counteract one disease affecting you (counteract rank 5, counteract modifier [[/r {1d20+18} #Counteract Modifier]]{+18}).</p>\n<hr />\n<p><strong>Craft Requirements</strong> You must be a night hag.</p>"
+                    "value": "<p>This gemstone grants its wearer a +2 item bonus to saving throws.</p>\n<p>Each <em>heartstone</em> is powered by the spirit of a specific night hag. If it's separated from her for 24 hours (or she's been dead for 24 hours), it becomes a nonmagical gemstone. A <em>heartstone</em> allows the hag to use additional occult innate spells: @UUID[Compendium.pf2e.spells-srd.Item.Ethereal Jaunt] (9th level) and @UUID[Compendium.pf2e.spells-srd.Item.Seize Soul] at will, and @UUID[Compendium.pf2e.spells-srd.Item.Shadow Blast] twice per day.</p>\n<hr />\n<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> command</p>\n<p><strong>Requirements</strong> You must be touching the <em>heartstone</em>.</p>\n<hr />\n<p><strong>Effect</strong> The <em>heartstone</em> attempts to counteract one disease affecting you (counteract rank 5, counteract modifier [[/r 1d20+18 #Counteract]]{+18}).</p>\n<hr />\n<p><strong>Craft Requirements</strong> You must be a night hag.</p>"
                 },
                 "equipped": {
                     "carryType": "worn",

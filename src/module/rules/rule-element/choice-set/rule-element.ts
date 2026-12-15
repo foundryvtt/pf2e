@@ -7,7 +7,7 @@ import type { CompendiumIndexData } from "@client/documents/collections/compendi
 import type { DocumentUUID } from "@client/utils/_module.d.mts";
 import { ItemPF2e, ItemProxyPF2e } from "@item";
 import { ItemSourcePF2e } from "@item/base/data/index.ts";
-import { PickableThing, PickAThingPrompt } from "@module/apps/pick-a-thing-prompt/app.ts";
+import { PickableThing, PickAThingPrompt, PickedThing } from "@module/apps/pick-a-thing-prompt/app.ts";
 import { processChoicesFromData } from "@module/rules/helpers.ts";
 import { Predicate } from "@system/predication.ts";
 import {
@@ -43,6 +43,7 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
     declare flag: string;
     declare allowedDrops: AllowedDropsData | null;
     declare allowNoSelection: boolean;
+    declare allowCustom: boolean;
 
     /** Whether this choice set consists of items */
     containsItems = false;
@@ -55,8 +56,13 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
 
         this.allowedDrops ??= null;
         this.allowNoSelection ??= false;
+        this.allowCustom ??= false;
         this.rollOption ??= this.slug;
         if (this.invalid) return;
+        if (this.allowCustom && this.#hasItemChoices()) {
+            this.failValidation("`allowCustom` can't be combined with item choices or `allowedDrops`");
+            return;
+        }
 
         this.flag = this.#setDefaultFlag(this);
         this.selection =
@@ -87,6 +93,9 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
             this.item.flags[SYSTEM_ID].rulesSelections[this.flag] = this.selection;
             if (this.actorFlag) {
                 this.actor.flags[SYSTEM_ID][this.flag] = this.selection;
+            }
+            if (this.allowCustom) {
+                this.item.flags[SYSTEM_ID].rulesSelectionLabels[this.flag] = this.#getSelectionLabel();
             }
         }
     }
@@ -170,6 +179,14 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
             actorFlag: new fields.BooleanField({ required: false }),
             rollOption: new fields.StringField({ required: false, blank: false, nullable: true, initial: null }),
             allowNoSelection: new StrictBooleanField({ required: false, nullable: false, initial: undefined }),
+            allowCustom: new StrictBooleanField({ required: false, nullable: false, initial: undefined }),
+            customSuffix: new fields.StringField({
+                required: false,
+                blank: false,
+                nullable: false,
+                initial: undefined,
+            }),
+            customLabel: new fields.StringField({ required: false, blank: false, nullable: false, initial: undefined }),
         };
     }
 
@@ -192,6 +209,10 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
 
         // If this choice set is on a suppressed item, skip
         if (this.item.isOfType("feat") && this.item.suppressed) return;
+        if (this.allowCustom && this.#hasItemChoices()) {
+            ruleSource.ignored = true;
+            return;
+        }
 
         const rollOptions = new Set([this.actor.getRollOptions(), this.item.getRollOptions("parent")].flat());
         const predicate = this.resolveInjectedProperties(this.predicate);
@@ -212,7 +233,7 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
 
         this.choices = await this.inflateChoices(rollOptions, tempItems);
 
-        const selection =
+        const picked =
             this.#getPreselection(this.choices) ??
             (await new PickAThingPrompt({
                 prompt: _loc(this.prompt),
@@ -222,16 +243,28 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
                 containsItems: this.containsItems,
                 allowedDrops: this.allowedDrops,
                 allowNoSelection: this.allowNoSelection,
+                allowCustom: this.allowCustom,
             }).resolveSelection());
+        const selection = this.#resolveCustomSelection(picked, this.choices);
 
         if (selection) {
             this.selection = ruleSource.selection = selection.value;
+            if (selection.custom) {
+                ruleSource.customLabel = selection.label;
+            } else {
+                delete ruleSource.customLabel;
+            }
             itemSource.name = this.#adjustName(itemSource.name, selection);
 
             // Set the item flag in case other preCreate REs need it
             this.item.flags[SYSTEM_ID].rulesSelections[this.flag] = selection.value;
             if (this.actorFlag) {
                 this.actor.flags[SYSTEM_ID][this.flag] = selection.value;
+            }
+            if (this.allowCustom) {
+                this.item.flags[SYSTEM_ID].rulesSelectionLabels[this.flag] = this.#getSelectionLabel(
+                    selection.custom ? selection.label : null,
+                );
             }
 
             // If the selection is an item UUID, retrieve the item's slug and use that for the roll option instead
@@ -249,7 +282,8 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
                 rule.ignored = false;
             }
         } else {
-            if (this.choices.length > 0 && !this.allowNoSelection) {
+            // A rejected typed entry has already warned
+            if (this.choices.length > 0 && !this.allowNoSelection && !picked?.custom) {
                 ui.notifications.warn("PF2E.UI.RuleElements.Prompt.NoSelectionMade", {
                     format: { item: this.item.name },
                 });
@@ -351,11 +385,7 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
         actorRollOptions: Set<string>,
         validate: boolean,
     ): PickableThing<string>[] {
-        const data =
-            typeof pathOrConfig === "string"
-                ? (fu.getProperty(CONFIG.PF2E, pathOrConfig) ?? fu.getProperty(this.actor, pathOrConfig) ?? {})
-                : (fu.getProperty(CONFIG.PF2E, pathOrConfig.config) ?? {});
-        const choices = processChoicesFromData(data);
+        const choices = processChoicesFromData(this.#getPathData(pathOrConfig));
 
         const predicate = !validate || typeof pathOrConfig === "string" ? null : pathOrConfig.predicate;
         return validate
@@ -531,11 +561,76 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
             }));
     }
 
+    /** Whether the choices are items, which a typed slug can't stand in for */
+    #hasItemChoices(): boolean {
+        const choices = this.choices;
+        if (this.allowedDrops) return true;
+        if (Array.isArray(choices)) return choices.some((c) => UUIDUtils.isItemUUID(c.value));
+        return R.isObjectType(choices) && !choices.config;
+    }
+
+    /** Array or config choices before predicate filtering and localization */
+    #getUnfilteredChoices(): PickableThing[] {
+        const choices = this._source.choices;
+        return Array.isArray(choices)
+            ? choices
+            : typeof choices === "string" || (R.isObjectType(choices) && choices.config)
+              ? processChoicesFromData(this.#getPathData(choices))
+              : [];
+    }
+
+    /** Slug a typed entry, appending `customSuffix` unless the slug already contains it as a word */
+    #slugCustom(text: string): string {
+        const slug = sluggify(text);
+        const suffix = this.customSuffix ? sluggify(this.customSuffix) : "";
+        if (!slug || !suffix || new RegExp(`(?:^|-)${RegExp.escape(suffix)}(?:-|$)`).test(slug)) return slug;
+        return `${slug}-${suffix}`;
+    }
+
+    /** Turn a typed entry into a slug, or into the listed choice whose slug or label it matches */
+    #resolveCustomSelection(selection: PickedThing | null, choices: PickableThing[]): PickedThing | null {
+        if (!selection?.custom) return selection;
+        const { label } = selection;
+        const value = this.#slugCustom(String(selection.value));
+        if (!value) return null;
+
+        const matches = (c: PickableThing) =>
+            c.value === value || _loc(c.label).localeCompare(label, undefined, { sensitivity: "base" }) === 0;
+        const listed = choices.find(matches);
+        if (listed) return listed;
+
+        // A choice filtered out by its predicate can't be typed in instead
+        if (this.#getUnfilteredChoices().some(matches)) {
+            ui.notifications.warn("PF2E.UI.RuleElements.ChoiceSet.CustomUnavailable", { format: { choice: label } });
+            return null;
+        }
+        return { value, label, custom: true };
+    }
+
+    #getPathData(pathOrConfig: string | ChoiceSetConfig): unknown {
+        return typeof pathOrConfig === "string"
+            ? (fu.getProperty(CONFIG.PF2E, pathOrConfig) ?? fu.getProperty(this.actor, pathOrConfig) ?? {})
+            : (fu.getProperty(CONFIG.PF2E, pathOrConfig.config) ?? {});
+    }
+
+    /** The localized label of the current selection, from its listed choice or else the typed label */
+    #getSelectionLabel(customLabel: string | null = this.customLabel ?? null): string | null {
+        if (this.selection === null) return null;
+        const label =
+            this.#getUnfilteredChoices().find((c) => R.isDeepEqual(c.value, this.selection))?.label ?? customLabel;
+        return label ? _loc(label) : null;
+    }
+
     /** If this rule element's parent item was granted with a pre-selected choice, the prompt is to be skipped */
-    #getPreselection(inflatedChoices: PickableThing[]): PickableThing | null {
+    #getPreselection(inflatedChoices: PickableThing[]): PickedThing | null {
         if (this.selection === null) return null;
         const choice = inflatedChoices.find((c) => R.isDeepEqual(this.selection, c.value));
-        return choice ?? null;
+        if (choice) return choice;
+
+        // A stored typed entry, such as on an item copied from another actor
+        return this.allowCustom && this.customLabel && typeof this.selection === "string"
+            ? { value: this.selection, label: this.customLabel, custom: true }
+            : null;
     }
 
     #setRollOption(selection: unknown): void {
