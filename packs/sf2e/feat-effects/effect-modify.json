@@ -477,7 +477,7 @@
                 "predicate": [
                     "mod:energy-neutralizer"
                 ],
-                "rollOption": "resistance-one"
+                "rollOption": "modify-resistance-one"
             },
             {
                 "adjustName": false,
@@ -486,7 +486,7 @@
                         "label": "PF2E.TraitAcid",
                         "predicate": [
                             {
-                                "not": "resistance-one:acid"
+                                "not": "modify-resistance-one:acid"
                             }
                         ],
                         "value": "acid"
@@ -495,7 +495,7 @@
                         "label": "PF2E.TraitCold",
                         "predicate": [
                             {
-                                "not": "resistance-one:cold"
+                                "not": "modify-resistance-one:cold"
                             }
                         ],
                         "value": "cold"
@@ -504,7 +504,7 @@
                         "label": "PF2E.TraitElectricity",
                         "predicate": [
                             {
-                                "not": "resistance-one:electricity"
+                                "not": "modify-resistance-one:electricity"
                             }
                         ],
                         "value": "electricity"
@@ -513,7 +513,7 @@
                         "label": "PF2E.TraitFire",
                         "predicate": [
                             {
-                                "not": "resistance-one:fire"
+                                "not": "modify-resistance-one:fire"
                             }
                         ],
                         "value": "fire"
@@ -522,7 +522,7 @@
                         "label": "PF2E.TraitSonic",
                         "predicate": [
                             {
-                                "not": "resistance-one:sonic"
+                                "not": "modify-resistance-one:sonic"
                             }
                         ],
                         "value": "sonic"
@@ -539,7 +539,7 @@
                         ]
                     }
                 ],
-                "rollOption": "resistance-two"
+                "rollOption": "modify-resistance-two"
             },
             {
                 "adjustName": false,
@@ -549,8 +549,8 @@
                         "predicate": [
                             {
                                 "nor": [
-                                    "resistance-one:acid",
-                                    "resistance-two:acid"
+                                    "modify-resistance-one:acid",
+                                    "modify-resistance-two:acid"
                                 ]
                             }
                         ],
@@ -561,8 +561,8 @@
                         "predicate": [
                             {
                                 "nor": [
-                                    "resistance-one:cold",
-                                    "resistance-two:cold"
+                                    "modify-resistance-one:cold",
+                                    "modify-resistance-two:cold"
                                 ]
                             }
                         ],
@@ -573,8 +573,8 @@
                         "predicate": [
                             {
                                 "nor": [
-                                    "resistance-one:electricity",
-                                    "resistance-two:electricity"
+                                    "modify-resistance-one:electricity",
+                                    "modify-resistance-two:electricity"
                                 ]
                             }
                         ],
@@ -585,8 +585,8 @@
                         "predicate": [
                             {
                                 "nor": [
-                                    "resistance-one:fire",
-                                    "resistance-two:fire"
+                                    "modify-resistance-one:fire",
+                                    "modify-resistance-two:fire"
                                 ]
                             }
                         ],
@@ -597,8 +597,8 @@
                         "predicate": [
                             {
                                 "nor": [
-                                    "resistance-one:sonic",
-                                    "resistance-two:sonic"
+                                    "modify-resistance-one:sonic",
+                                    "modify-resistance-two:sonic"
                                 ]
                             }
                         ],
@@ -616,7 +616,7 @@
                         ]
                     }
                 ],
-                "rollOption": "resistance-three"
+                "rollOption": "modify-resistance-three"
             },
             {
                 "key": "Resistance",
@@ -624,11 +624,11 @@
                     "mod:energy-neutralizer",
                     {
                         "or": [
-                            "resistance-one:acid",
-                            "resistance-one:cold",
-                            "resistance-one:electricity",
-                            "resistance-one:fire",
-                            "resistance-one:sonic"
+                            "modify-resistance-one:acid",
+                            "modify-resistance-one:cold",
+                            "modify-resistance-one:electricity",
+                            "modify-resistance-one:fire",
+                            "modify-resistance-one:sonic"
                         ]
                     }
                 ],
@@ -643,11 +643,11 @@
                     "mod:energy-neutralizer",
                     {
                         "or": [
-                            "resistance-two:acid",
-                            "resistance-two:cold",
-                            "resistance-two:electricity",
-                            "resistance-two:fire",
-                            "resistance-two:sonic"
+                            "modify-resistance-two:acid",
+                            "modify-resistance-two:cold",
+                            "modify-resistance-two:electricity",
+                            "modify-resistance-two:fire",
+                            "modify-resistance-two:sonic"
                         ]
                     }
                 ],
@@ -662,11 +662,11 @@
                     "mod:energy-neutralizer",
                     {
                         "or": [
-                            "resistance-three:acid",
-                            "resistance-three:cold",
-                            "resistance-three:electricity",
-                            "resistance-three:fire",
-                            "resistance-three:sonic"
+                            "modify-resistance-three:acid",
+                            "modify-resistance-three:cold",
+                            "modify-resistance-three:electricity",
+                            "modify-resistance-three:fire",
+                            "modify-resistance-three:sonic"
                         ]
                     }
                 ],
@@ -745,6 +745,9 @@
                 ],
                 "selector": [
                     "{item|flags.system.rulesSelections.modifiedWeapon}-attack"
+                ],
+                "predicate": [
+                    "mod:glitch-pulse"
                 ],
                 "text": "SF2E.SpecificRule.Mechanic.Modify.ModNotes.GlitchPulse",
                 "title": "SF2E.SpecificRule.Mechanic.Modify.ModNames.GlitchPulse"
