@@ -13,20 +13,23 @@ import type { Statistic } from "@system/statistic/index.ts";
 import { CheckContextError } from "../helpers.ts";
 import { ActionMacroHelpers, SkillActionOptions } from "../index.ts";
 
-const toHighestModifier = (highest: StrikeData | null, current: StrikeData): StrikeData | null => {
-    return current.totalModifier > (highest?.totalModifier ?? Number.MIN_SAFE_INTEGER) ? current : highest;
-};
+interface EscapeCandidate {
+    rollOptions: string[];
+    statistic: Statistic | StrikeData;
+    /** The check modifier with the action's roll options and modifiers applied */
+    total: number;
+}
 
 function unarmedStrikeWithHighestModifier<ItemType extends ItemPF2e<ActorPF2e>>(
     opts: CheckContextOptions<ItemType>,
     data: CheckContextData<ItemType>,
-) {
-    const { rollOptions } = opts.buildContext({
-        actor: opts.actor,
+): EscapeCandidate | null {
+    const actor = opts.actor;
+    const actionOptions = opts.buildContext({
+        actor,
         rollOptions: ["action:escape:unarmed", ...data.rollOptions],
         target: opts.target,
-    });
-    const actor = opts.actor;
+    }).rollOptions;
     const strikes = (() => {
         if (actor instanceof CharacterPF2e) {
             return actor.system.actions.filter((strike) =>
@@ -37,15 +40,20 @@ function unarmedStrikeWithHighestModifier<ItemType extends ItemPF2e<ActorPF2e>>(
         }
         return [] as StrikeData[];
     })();
-    const statistic = strikes
-        .map((strike) => {
+    return strikes
+        .map((strike): EscapeCandidate => {
+            const domains = "domains" in strike ? strike.domains : [];
+            const rollOptions = [...actionOptions, ...actor.getRollOptions(domains)];
             const modifiers = (strike.modifiers ?? []).concat(data.modifiers ?? []);
-            const newStatistic = new StatisticModifier("unarmed", modifiers, rollOptions) as StrikeData;
-            if ("domains" in strike) newStatistic.domains = strike.domains;
-            return newStatistic;
+            const statistic = new StatisticModifier("unarmed", modifiers, rollOptions) as StrikeData;
+            if ("domains" in strike) statistic.domains = domains;
+            return { rollOptions, statistic, total: statistic.totalModifier };
         })
-        .reduce(toHighestModifier, null);
-    return statistic ? { actor, rollOptions, statistic } : null;
+        .reduce(
+            (highest: EscapeCandidate | null, current) =>
+                current.total > (highest?.total ?? -Infinity) ? current : highest,
+            null,
+        );
 }
 
 function escapeCheckContext<ItemType extends ItemPF2e<ActorPF2e>>(
@@ -61,29 +69,19 @@ function escapeCheckContext<ItemType extends ItemPF2e<ActorPF2e>>(
         .filter((slug) => slug !== "unarmed")
         .map((slug) => opts.actor.getStatistic(slug))
         .filter((statistic): statistic is Statistic => !!statistic)
-        .map((statistic) => {
+        .map((statistic): EscapeCandidate => {
             const rollOptions = opts.buildContext({
                 actor: opts.actor,
                 rollOptions: [`action:escape:${statistic.slug}`, ...data.rollOptions],
                 target: opts.target,
             }).rollOptions;
-            const newStatistic = new StatisticModifier(
-                statistic.slug,
-                statistic.modifiers.concat(data.modifiers ?? []),
-                rollOptions,
-            ) as StrikeData;
-            newStatistic.domains = statistic.domains;
-            return {
-                actor: opts.actor,
-                rollOptions,
-                statistic: newStatistic,
-            };
+            const total = statistic.clone({ modifiers: data.modifiers, rollOptions }).check.mod;
+            return { rollOptions, statistic, total };
         });
 
     // find the highest modifier of unarmed, acrobatics, and athletics
     const highest = alternatives.reduce(
-        (highest, current) =>
-            !highest || current.statistic.totalModifier > (highest?.statistic.totalModifier ?? 0) ? current : highest,
+        (highest, current) => (!highest || current.total > highest.total ? current : highest),
         unarmed,
     );
 
@@ -150,11 +148,11 @@ class EscapeActionVariant extends SingleCheckActionVariant {
             if (args.actor) {
                 const options = { actor: args.actor, buildContext: () => ({ rollOptions: args.rollOptions }) };
                 const data = { rollOptions: args.rollOptions, slug: args.slug };
-                const statistic = unarmedStrikeWithHighestModifier(options, data)?.statistic;
-                if (statistic) {
+                const unarmed = unarmedStrikeWithHighestModifier(options, data);
+                if (unarmed) {
                     return {
                         label: _loc("PF2E.TraitUnarmed"),
-                        modifier: statistic.totalModifier,
+                        modifier: unarmed.total,
                         slug: args.slug,
                     };
                 }

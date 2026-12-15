@@ -914,13 +914,14 @@
                     }
                 },
                 "description": {
-                    "value": "<p>You utter a potent litany from your faith, a mandate that harms those who oppose your ideals. You deal 7d10 spirit damage to your enemies in the area; each enemy must attempt a Fortitude save.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.Enfeebled]{Enfeebled 2} for 1 minute.</p>\n<p><strong>Critical Failure</strong> The creature takes double damage and is enfeebled 2 for 1 minute. If you're on your home plane and the creature is not, the creature is sent back to its home plane. A creature of 10th level or lower must also succeed at a Will save or be @UUID[Compendium.pf2e.conditionitems.Item.Paralyzed] for 1 minute; if it critically fails, it dies (this is a death effect).</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d10, and the level of creatures that must attempt a second save on a critical failure increases by 2.</p>"
+                    "value": "<p>You utter a potent litany from your faith, a mandate that harms those who oppose your ideals. You deal 7d10 spirit damage to your enemies in the area; each enemy must attempt a Fortitude save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.Enfeebled]{Enfeebled 2} for 1 minute.</p>\n<p><strong>Critical Failure</strong> The creature takes double damage and is enfeebled 2 for 1 minute. If you're on your home plane and the creature is not, the creature is sent back to its home plane. A creature of 10th level or lower must also succeed at a @Check[will|against:spell|options:inflicts:paralyzed] save or be @UUID[Compendium.pf2e.conditionitems.Item.Paralyzed] for 1 minute; if it critically fails, it dies (this is a death effect).</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d10, and the level of creatures that must attempt a second save on a critical failure increases by 2.</p>"
                 },
                 "duration": {
                     "sustained": false,
                     "value": "varies"
                 },
                 "heightening": {
+                    "area": 0,
                     "damage": {
                         "0": "1d10"
                     },
@@ -939,7 +940,7 @@
                     "title": "Pathfinder Player Core"
                 },
                 "range": {
-                    "value": "40 feet"
+                    "value": ""
                 },
                 "requirements": "",
                 "rules": [],
@@ -958,7 +959,8 @@
                     "value": [
                         "concentrate",
                         "manipulate",
-                        "sanctified"
+                        "sanctified",
+                        "spirit"
                     ]
                 }
             },
@@ -1911,7 +1913,7 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p><strong>Trigger</strong> A creature within range is hit by an attack from an enemy.</p>\n<hr />\n<p>The target appears to fall down dead, though it actually turns @UUID[Compendium.pf2e.conditionitems.Item.Invisible]. Its illusory corpse remains where it fell, complete with a believable fatal wound. This illusion looks and feels like a dead body. If the target's death seems absurd-for instance, a barbarian at full health appears to be slain by 2 damage-the GM can grant the attacker an immediate Perception check to disbelieve the illusion. If the target uses hostile actions, the spell ends. This ends the entire spell, so the illusory corpse disappears too.</p>\n<hr />\n<p><strong>Heightened (7th)</strong> The spell doesn't end if the target uses hostile actions.</p>"
+                    "value": "<p><strong>Trigger</strong> A creature within range is hit by an attack from an enemy.</p>\n<hr />\n<p>The target appears to fall down dead, though it actually turns @UUID[Compendium.pf2e.conditionitems.Item.Invisible]. Its illusory corpse remains where it fell, complete with a believable fatal wound. This illusion looks and feels like a dead body. If the target's death seems absurd—for instance, a barbarian at full health appears to be slain by 2 damage—the GM can grant the attacker an immediate @Check[perception|against:spell|rollerRole:target] check to disbelieve the illusion. If the target uses hostile actions, the spell ends. This ends the entire spell, so the illusory corpse disappears too.</p><hr /><p><strong>Heightened (7th)</strong> The spell doesn't end if the target uses a hostile action.</p>"
                 },
                 "duration": {
                     "sustained": true,
@@ -1924,9 +1926,9 @@
                     "value": "mJhd5iLsmLx74Qjo"
                 },
                 "publication": {
-                    "license": "OGL",
-                    "remaster": false,
-                    "title": "Pathfinder Core Rulebook"
+                    "license": "ORC",
+                    "remaster": true,
+                    "title": "Pathfinder Player Core 2"
                 },
                 "range": {
                     "value": "120 feet"
@@ -1944,11 +1946,13 @@
                     "rarity": "uncommon",
                     "traditions": [
                         "arcane",
-                        "divine"
+                        "divine",
+                        "occult"
                     ],
                     "value": [
                         "illusion",
                         "manipulate",
+                        "subtle",
                         "visual"
                     ]
                 }

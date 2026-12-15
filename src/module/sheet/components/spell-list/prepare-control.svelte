@@ -68,12 +68,14 @@
 </script>
 
 {#if spell.slots}
-    {@const plusLabel = _loc("PF2E.Actor.Creature.SpellPreparation.Prepare")}
-    {@const minusLabel = _loc("PF2E.Actor.Creature.SpellPreparation.RemovePreparation")}
-    {@const plusDisabledLabel = _loc(
-        spell.isCantrip && count > 0
-            ? "PF2E.Actor.Creature.SpellPreparation.CantripPrepared"
-            : "PF2E.Actor.Creature.SpellPreparation.NoFreeSlots",
+    {const plusLabel = _loc("PF2E.Actor.Creature.SpellPreparation.Prepare")}
+    {const minusLabel = _loc("PF2E.Actor.Creature.SpellPreparation.RemovePreparation")}
+    {const plusDisabledLabel = $derived(
+        _loc(
+            spell.isCantrip && count > 0
+                ? "PF2E.Actor.Creature.SpellPreparation.CantripPrepared"
+                : "PF2E.Actor.Creature.SpellPreparation.NoFreeSlots",
+        ),
     )}
     <div class="prepare" bind:this={prepareEl}>
         {#if actions.prepare}
@@ -94,8 +96,8 @@
         {/if}
         {#if spell.isCantrip}
             <!-- Cantrips prepare at most once, so show a check (or nothing) instead of a count -->
-            {@const label = _loc(
-                count > 0 ? "PF2E.SpellPreparedLabel" : "PF2E.Actor.Creature.SpellPreparation.NotPrepared",
+            {const label = $derived(
+                _loc(count > 0 ? "PF2E.SpellPreparedLabel" : "PF2E.Actor.Creature.SpellPreparation.NotPrepared"),
             )}
             <span
                 class="prepared-count"
@@ -152,14 +154,14 @@
         align-items: center;
         anchor-scope: --pf2e-popover-menu;
         display: flex;
-        gap: var(--space-2);
+        gap: var(--spacer-2);
         position: relative;
 
         button {
             font-size: var(--font-size-10);
             height: auto;
             min-height: 0;
-            padding: var(--space-2);
+            padding: var(--spacer-2);
 
             &.unavailable {
                 --button-hover-background-color: transparent;

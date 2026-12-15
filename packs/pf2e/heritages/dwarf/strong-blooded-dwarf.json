@@ -19,22 +19,65 @@
         },
         "rules": [
             {
-                "key": "Note",
-                "outcome": [
-                    "success",
-                    "criticalSuccess"
-                ],
-                "predicate": [
-                    "poison"
-                ],
-                "selector": "saving-throw",
-                "text": "PF2E.SpecificRule.Dwarf.StrongBloodedDwarf.Note",
-                "title": "{item|name}"
-            },
-            {
                 "key": "Resistance",
                 "type": "poison",
                 "value": "max(1,floor(@actor.level/2))"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "success"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    {
+                        "not": "item:trait:virulent"
+                    }
+                ],
+                "selector": "saving-throw",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.SuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    {
+                        "not": "item:trait:virulent"
+                    }
+                ],
+                "selector": "saving-throw",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.CriticalSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "success"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    "item:trait:virulent"
+                ],
+                "selector": "saving-throw",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.VirulentSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    "item:trait:poison",
+                    "item:trait:virulent"
+                ],
+                "selector": "saving-throw",
+                "text": "PF2E.SpecificRule.Merfolk.ReefMerfolk.VirulentCriticalSuccessNote",
+                "title": "{item|name}"
             }
         ],
         "traits": {

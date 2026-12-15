@@ -37,19 +37,18 @@
                 ],
                 "predicate": [
                     {
+                        "not": "item:trait:virulent"
+                    },
+                    {
                         "or": [
-                            "drug",
-                            "addiction",
+                            "item:trait:drug",
                             {
                                 "and": [
-                                    "alchemical",
-                                    "poison"
+                                    "item:trait:alchemical",
+                                    "item:trait:poison"
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "not": "virulent"
                     }
                 ],
                 "selector": "saving-throw",
@@ -59,18 +58,42 @@
             {
                 "key": "Note",
                 "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    {
+                        "not": "item:trait:virulent"
+                    },
+                    {
+                        "or": [
+                            "item:trait:drug",
+                            {
+                                "and": [
+                                    "item:trait:alchemical",
+                                    "item:trait:poison"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "selector": "saving-throw",
+                "text": "PF2E.SpecificRule.Barbarian.InuredToAlchemy.CriticalSuccess",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
                     "success"
                 ],
                 "predicate": [
-                    "virulent",
+                    "item:trait:virulent",
                     {
                         "or": [
-                            "drug",
-                            "addiction",
+                            "item:trait:drug",
                             {
                                 "and": [
-                                    "alchemical",
-                                    "poison"
+                                    "item:trait:alchemical",
+                                    "item:trait:poison"
                                 ]
                             }
                         ]
@@ -86,41 +109,14 @@
                     "criticalSuccess"
                 ],
                 "predicate": [
+                    "item:trait:virulent",
                     {
                         "or": [
-                            "drug",
-                            "addiction",
+                            "item:trait:drug",
                             {
                                 "and": [
-                                    "alchemical",
-                                    "poison"
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "not": "virulent"
-                    }
-                ],
-                "selector": "saving-throw",
-                "text": "PF2E.SpecificRule.Barbarian.InuredToAlchemy.CriticalSuccess",
-                "title": "{item|name}"
-            },
-            {
-                "key": "Note",
-                "outcome": [
-                    "criticalSuccess"
-                ],
-                "predicate": [
-                    "virulent",
-                    {
-                        "or": [
-                            "drug",
-                            "addiction",
-                            {
-                                "and": [
-                                    "alchemical",
-                                    "poison"
+                                    "item:trait:alchemical",
+                                    "item:trait:poison"
                                 ]
                             }
                         ]

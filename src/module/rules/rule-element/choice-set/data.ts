@@ -67,6 +67,12 @@ type ChoiceSetSchema = RuleElementSchema & {
     >;
     /** Allow the user to make no selection without suppressing all other rule elements on the parent item */
     allowNoSelection: StrictBooleanField<false, false, false>;
+    /** Allow the user to type in their own choice, which is stored as a slug of the typed label */
+    allowCustom: StrictBooleanField<false, false, false>;
+    /** A word appended to the slug of a typed entry unless already present, such as "lore" */
+    customSuffix: fields.StringField<string, string, false, false, false>;
+    /** The typed label of a custom selection */
+    customLabel: fields.StringField<string, string, false, false, false>;
 };
 
 type AllowedDropsSchema = {
@@ -87,6 +93,9 @@ interface ChoiceSetSource extends RuleElementSource {
     recordSlug?: unknown;
     allowedDrops?: unknown;
     allowNoSelection?: unknown;
+    allowCustom?: unknown;
+    customSuffix?: unknown;
+    customLabel?: unknown;
     rollOption?: unknown;
 }
 

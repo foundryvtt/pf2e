@@ -10,7 +10,6 @@
     const { actor, ability, mode, search, onSelect, onDeselect, getState }: SvelteAppProps<FormulaPickerContext> =
         $props();
     const data = $derived(getState());
-    const openStates: Record<string, boolean> = $state({});
 
     const filteredSections = $derived.by(() => {
         const matches = search.matches;
@@ -43,6 +42,7 @@
         <header>{_loc("PF2E.LevelN", { level: section.level })}</header>
         <ol class="items-list">
             {#each section.formulas as formula (formula.item.id)}
+                {let open = $state(false)}
                 <li
                     class="item"
                     class:selected={formula.selected}
@@ -54,11 +54,7 @@
                         icon="fa-solid fa-message"
                         onclick={(event) => sendItemToChat(formula.item.uuid, { event, actor })}
                     />
-                    <button
-                        class="name flat"
-                        data-rarity={formula.item.rarity}
-                        onclick={() => (openStates[formula.item.uuid] = !openStates[formula.item.uuid])}
-                    >
+                    <button class="name flat" data-rarity={formula.item.rarity} onclick={() => (open = !open)}>
                         <span>{formula.item.name}</span>
                         <ItemTraits traits={formula.item.traits} rarity={formula.item.rarity} />
                     </button>
@@ -113,7 +109,7 @@
                     <ItemSummary
                         uuid={formula.item.uuid}
                         version={formula.item.updatedAt}
-                        open={!!openStates[formula.item.uuid]}
+                        {open}
                         exclude={["traits", "price"]}
                     />
                 </li>
@@ -125,10 +121,10 @@
 <style>
     .sheet-header {
         flex-direction: column;
-        margin: var(--space-8);
+        margin: var(--spacer-8);
         margin-bottom: 0;
         :global(.search) {
-            margin-top: var(--space-2);
+            margin-top: var(--spacer-2);
         }
     }
 
@@ -139,16 +135,16 @@
         width: 100%;
         flex: 1;
         overflow-y: scroll;
-        padding: var(--space-8) 0;
+        padding: var(--spacer-8) 0;
         padding-top: 0;
 
         header {
             border-bottom: 1px solid var(--color-border);
-            margin-top: var(--space-10);
-            margin-bottom: var(--space-2);
+            margin-top: var(--spacer-10);
+            margin-bottom: var(--spacer-2);
             font-weight: 500;
             font-size: var(--font-size-16);
-            padding: 0 var(--space-8);
+            padding: 0 var(--spacer-8);
         }
 
         ol {
@@ -162,12 +158,12 @@
     }
 
     .item {
-        align-items: top;
+        align-items: flex-start;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         width: 100%;
-        padding: var(--space-4) var(--space-8);
+        padding: var(--spacer-4) var(--spacer-8);
         margin: 0;
 
         &.faded {
@@ -182,8 +178,8 @@
 
         > :global(.item-image) {
             --image-size: 2.125rem;
-            margin-right: var(--space-4);
-            margin-top: var(--space-1); /* align with name */
+            margin-right: var(--spacer-4);
+            margin-top: var(--spacer-1); /* align with name */
         }
 
         > .name {
@@ -202,7 +198,7 @@
                 }
                 .tag {
                     /** Roboto has some inherit padding that makes sizing this small cause misalignment w/o line-height */
-                    height: var(--space-17);
+                    height: var(--spacer-17);
                     line-height: 95%;
                 }
             }
@@ -212,7 +208,7 @@
             --input-height: 1.375rem;
 
             display: flex;
-            margin-top: var(--space-6);
+            margin-top: var(--spacer-6);
             button {
                 width: 1.375rem;
                 i {
@@ -228,7 +224,6 @@
                 &.selected {
                     font-weight: 600;
                     opacity: unset;
-                    color: var();
                 }
             }
         }
@@ -236,7 +231,7 @@
         > button.select {
             --button-size: 1.75rem;
             width: 1.75rem;
-            margin-top: var(--space-4);
+            margin-top: var(--spacer-4);
             transition: all 0.25s ease-in-out;
 
             i {

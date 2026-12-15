@@ -82,6 +82,10 @@ class TripActionVariant extends SingleCheckActionVariant {
     ): CheckMacroContext<ItemType> | undefined {
         return tripCheckContext(opts, data);
     }
+
+    protected override getWeapon(actor: ActorPF2e, statistic: string): WeaponPF2e<ActorPF2e> | null {
+        return ActionMacroHelpers.getManeuverWeapon(actor, ["trip", "ranged-trip"], statistic);
+    }
 }
 
 class TripAction extends SingleCheckAction {

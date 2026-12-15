@@ -56,6 +56,8 @@ class PackExtractor {
     /** The last actor inspected in `pruneTree` */
     #lastActor: ActorSourcePF2e | null = null;
     readonly #newDocIdMap: Record<string, string> = {};
+    /** Bad pack references found during extraction, keyed by pack directory */
+    readonly #badLinks = new Map<string, string[]>();
 
     readonly #idsToNames: {
         [K in Extract<CompendiumDocumentType, "Actor" | "Item" | "JournalEntry" | "Macro" | "RollTable">]: Map<
@@ -115,7 +117,7 @@ class PackExtractor {
             .filter((f) => f !== ".gitkeep")
             .map((f) => path.resolve(packsPath, f));
 
-        return (
+        const total = (
             await Promise.all(
                 foundryPacks.map(async (filePath) => {
                     const dbDirectory = path.basename(filePath);
@@ -130,6 +132,8 @@ class PackExtractor {
                     await fs.promises.mkdir(tempOutDirPath);
 
                     const sourceCount = await this.extractPack(filePath, dbDirectory);
+                    // Don't write packs with bad links
+                    if (this.#badLinks.has(dbDirectory)) return 0;
 
                     // Move ./packs-temp/[packname]/ to ./packs/[system]/[packname]/
                     fs.rmSync(outDirPath, { recursive: true, force: true });
@@ -140,6 +144,15 @@ class PackExtractor {
                 }),
             )
         ).reduce((runningTotal, count) => runningTotal + count, 0);
+
+        const badLinks = [...this.#badLinks.values()].flat();
+        if (badLinks.length > 0) {
+            for (const message of badLinks) console.error(`Error: ${message}`);
+            const packs = [...this.#badLinks.keys()].join(", ");
+            throw PackError(`${badLinks.length} bad pack references found, not extracted: ${packs}`);
+        }
+
+        return total;
     }
 
     async extractPack(filePath: string, packDirectory: string): Promise<number> {
@@ -270,7 +283,11 @@ class PackExtractor {
             const [packId, docType, docId] = parts.slice(1, 4);
             const packMap = this.#idsToNames[docType]?.get(packId);
             if (!packMap) {
-                throw PackError(`Pack ${packId} has no ID-to-name map.`);
+                const link = linkById.replace(/\{$/, "");
+                const packBadLinks = this.#badLinks.get(packName) ?? [];
+                packBadLinks.push(`${docSource.name} (${packName}) has a bad pack reference: ${link}`);
+                this.#badLinks.set(packName, packBadLinks);
+                return partiallyConverted;
             }
 
             const docName = packMap.get(docId) ?? this.#newDocIdMap[docId];

@@ -12,7 +12,7 @@ If you would like to contribute to the project, we welcome all support. If you a
 
 ### Building
 
-This project uses Vite to bundle the ES modules and compile the Sass files needed for a build, and it can create a local distribution for your own Foundry server. Follow these steps to build it yourself:
+This project uses Vite to bundle the ES modules and stylesheets needed for a build, and it can create a local distribution for your own Foundry server. Follow these steps to build it yourself:
 
 - Clone the repository into a local folder (e.g. `git clone https://github.com/foundryvtt/pf2e.git`) and navigate to the created folder.
 

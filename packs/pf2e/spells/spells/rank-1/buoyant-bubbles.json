@@ -12,11 +12,21 @@
         "damage": {},
         "defense": null,
         "description": {
-            "value": "<p>You create a thin layer of foamy bubbles that adhere to the target, causing it to float in water and similar liquids. The target doesn't sink, even if it hasn't succeeded at a Swim check this round; an already-sinking target resurfaces with the bubbles' help over the course of 1 round. If on a plane where the water or liquid has a surface, the bubbles also prevent the target from diving beneath that surface unless it succeeds at a Fortitude save against your spell DC.</p>\n<hr />\n<p><strong>Heightened (4th)</strong> You can target up to 5 creatures.</p>"
+            "value": "<p>You create a thin layer of foamy bubbles that adhere to the target, causing it to float in water and similar liquids. The target doesn't sink, even if it hasn't succeeded at a Swim check this round; an already-sinking target resurfaces with the bubbles' help over the course of 1 round. If on a plane where the water or liquid has a surface, the bubbles also prevent the target from diving beneath that surface unless it succeeds at a @Check[fortitude|against:spell] save against your spell DC.</p><hr /><p><strong>Heightened (4th)</strong> You can target up to 5 creatures.</p>"
         },
         "duration": {
             "sustained": false,
             "value": "1 minute"
+        },
+        "heightening": {
+            "levels": {
+                "4": {
+                    "target": {
+                        "value": "up to 5 creatures"
+                    }
+                }
+            },
+            "type": "fixed"
         },
         "level": {
             "value": 1

@@ -12,7 +12,7 @@
         },
         "category": "ancestry",
         "description": {
-            "value": "<p>Nothing can stop a talphi who doesn't want to be stopped. If you Stride immediately before attempting to [[/act tumble-through]] an enemy's space, you gain a +2 circumstance bonus to the attempt. If you critically succeed, your enemy's space isn't considered difficult terrain.</p>"
+            "value": "<p>Nothing can stop a talphi who doesn't want to be stopped. If you Stride immediately before attempting to [[/act tumble-through options=keep-rolling]] an enemy's space, you gain a +2 circumstance bonus to the attempt. If you critically succeed, your enemy's space isn't considered difficult terrain.</p>"
         },
         "level": {
             "value": 5
@@ -33,10 +33,11 @@
             {
                 "key": "FlatModifier",
                 "predicate": [
-                    "action:tumble-through"
+                    "action:tumble-through",
+                    "keep-rolling"
                 ],
                 "selector": [
-                    "dexterity"
+                    "acrobatics"
                 ],
                 "type": "circumstance",
                 "value": 2
