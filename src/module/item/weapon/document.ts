@@ -28,7 +28,7 @@ import { EnrichmentOptionsPF2e } from "@system/text-editor.ts";
 import { ErrorPF2e, objectHasKey, setHasElement, sluggify, tupleHasValue } from "@util";
 import * as R from "remeda";
 import type { WeaponDamage, WeaponFlags, WeaponSource, WeaponSystemData } from "./data.ts";
-import { processTwoHandTrait } from "./helpers.ts";
+import { isCombinationFirearmLoaded, processTwoHandTrait } from "./helpers.ts";
 import { WeaponTraitToggles } from "./trait-toggles.ts";
 import type {
     BaseWeaponType,
@@ -192,8 +192,10 @@ class WeaponPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ph
      * another item, the original of a clone (alt usages, shield-generated weapons), or the granting item in the
      * case of a synthetic weapon from a rule element.
      */
-    get realItem(): ItemPF2e | null {
-        return this.parentItem?.subitems.get(this.id) ?? this.actor?.items.get(this.id) ?? null;
+    get realItem(): ItemPF2e<TParent> | null {
+        return (this.parentItem?.subitems.get(this.id) ??
+            this.actor?.items.get(this.id) ??
+            null) as ItemPF2e<TParent> | null;
     }
 
     get ammo(): AmmoPF2e<TParent> | WeaponPF2e<TParent> | null {
@@ -331,6 +333,7 @@ class WeaponPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ph
                 thrown: this.isThrown,
                 "thrown-melee": thrownMelee,
                 [`combination:${combination?.selected}`]: !!combination,
+                "ranged-usage:loaded": isCombinationFirearmLoaded(this),
                 ...propertyRunes,
                 ...ammunitionRollOptions,
             })
