@@ -1,0 +1,121 @@
+{
+    "_id": "SZN9Avg6Lq6bhVdH",
+    "img": "icons/environment/cosmos/planet-moon-blue.webp",
+    "name": "Effect: Deathbane Crescent - Armor",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.equipment-srd.Item.Deathbane Crescent], @UUID[Compendium.pf2e.equipment-srd.Item.Deathbane Crescent (Greater)], @UUID[Compendium.pf2e.equipment-srd.Item.Deathbane Crescent (Major)]</p>\n<p>You gain resistance to attacks and effects from undead creatures until the end of your next turn.</p>"
+        },
+        "duration": {
+            "expiry": "turn-end",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Impossible Magic"
+        },
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:deathbane-crescent",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Deathbane Crescent"
+                    },
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:deathbane-crescent-greater",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Deathbane Crescent (Greater)"
+                    },
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:deathbane-crescent-major",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Deathbane Crescent (Major)"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
+                "rollOption": "deathbane-crescent"
+            },
+            {
+                "definition": [
+                    "origin:mode:undead"
+                ],
+                "key": "Resistance",
+                "label": "PF2E.IWR.Custom.AllDamageFromUndead",
+                "predicate": [
+                    "deathbane-crescent:deathbane-crescent"
+                ],
+                "type": "custom",
+                "value": 2
+            },
+            {
+                "definition": [
+                    "origin:mode:undead"
+                ],
+                "key": "Resistance",
+                "label": "PF2E.IWR.Custom.AllDamageFromUndead",
+                "predicate": [
+                    "deathbane-crescent:deathbane-crescent-greater"
+                ],
+                "type": "custom",
+                "value": 5
+            },
+            {
+                "definition": [
+                    "origin:mode:undead"
+                ],
+                "key": "Resistance",
+                "label": "PF2E.IWR.Custom.AllDamageFromUndead",
+                "predicate": [
+                    "deathbane-crescent:deathbane-crescent-major"
+                ],
+                "type": "custom",
+                "value": 10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    },
+    "type": "effect"
+}
