@@ -149,7 +149,7 @@
                 </button>
             {/if}
             {#if allowNoSelection}
-                <button type="button" data-action="close">
+                <button type="button" onclick={() => resolve(null)}>
                     <span>{_loc("PF2E.UI.RuleElements.ChoiceSet.Decline")}</span>
                 </button>
             {/if}
