@@ -1,7 +1,29 @@
 import fs from "fs";
+import os from "node:os";
 import path from "path";
 import process from "process";
 import prompts from "prompts";
+
+function platformDefaultDataFolder() {
+    switch (process.platform) {
+        case "win32":
+            return path.join(
+                process.env.LOCALAPPDATA ?? path.join(os.homedir(), "AppData", "Local"),
+                "FoundryVTT",
+                "Data",
+            );
+        case "darwin":
+            return path.join(os.homedir(), "Library", "Application Support", "FoundryVTT", "Data");
+        case "linux":
+            return path.join(
+                process.env.XDG_DATA_HOME ?? path.join(os.homedir(), ".local", "share"),
+                "FoundryVTT",
+                "Data",
+            );
+        default:
+            return "";
+    }
+}
 
 const windowsInstructions = process.platform === "win32" ? ' Start with a drive letter ("C:\\").' : "";
 const enteredPath: string =
@@ -9,6 +31,7 @@ const enteredPath: string =
         await prompts({
             type: "text",
             name: "value",
+            initial: platformDefaultDataFolder(),
             format: (v: string) => v.replace(/\W*$/, "").trim(),
             message: `Enter the full path to your Foundry data folder.${windowsInstructions}`,
         })
