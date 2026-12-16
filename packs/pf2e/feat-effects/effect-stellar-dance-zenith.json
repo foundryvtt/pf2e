@@ -1,0 +1,54 @@
+{
+    "_id": "m4Kp9nQx7Lw2RbVc",
+    "img": "systems/pf2e/icons/default-icons/effect.svg",
+    "name": "Effect: Stellar Dance Zenith",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.actionspf2e.Item.Stellar Dance Stance]</p>\n<p>Your Strikes with agile or finesse weapons and unarmed attacks deal additional force damage equal to the number of weapon damage dice.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "level": {
+            "value": 2
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Feybound"
+        },
+        "rules": [
+            {
+                "damageType": "force",
+                "hideIfDisabled": true,
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:trait:agile",
+                            "item:trait:finesse",
+                            "item:trait:unarmed"
+                        ]
+                    }
+                ],
+                "selector": "strike-damage",
+                "slug": "stellar-dance-zenith",
+                "value": "@weapon.system.damage.dice"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
