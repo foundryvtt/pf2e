@@ -196,15 +196,6 @@
             gap: var(--spacer-8);
         }
 
-        .form-footer {
-            display: flex;
-            gap: var(--spacer-8);
-
-            button {
-                flex: 1;
-            }
-        }
-
         .choice {
             align-items: center;
             display: flex;
