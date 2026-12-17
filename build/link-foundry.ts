@@ -62,7 +62,10 @@ for (const packageId of ["pf2e", "sf2e", "pf2e-anachronism", "sf2e-anachronism"]
                 message: `A "${packageId}" ${atPath} already exists in the "${foundryFolder}" subfolder. Replace with new symlink?`,
             })
         ).value;
-        if (!proceed) {
+        if (proceed === undefined) {
+            console.log("Aborting.");
+            process.exit();
+        } else if (!proceed) {
             console.log("Skipping.");
             continue;
         }
