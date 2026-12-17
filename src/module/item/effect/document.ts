@@ -42,7 +42,11 @@ class EffectPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ab
         return !!this.flags[SYSTEM_ID].aura;
     }
 
-    /** Does this effect contain TokenMark rule element that tracks some token? Does not check the validity or existence of the tracked token */
+    /**
+     *  Does this effect contain TokenMark rule element that tracks some token?
+     *  Used to display crosshairs icon on the effect with TokenMark.
+     *  Does not check the validity or existence of the tracked token
+     */
     get hasTokenMark(): boolean {
         return this.rules.some((r) => r instanceof TokenMarkRuleElement && r.uuid !== null);
     }

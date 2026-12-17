@@ -125,7 +125,7 @@ class FlankingHighlightRenderer extends TokenHighlightRenderer {
     }
 }
 
-/** Visual rendering of lines from token to flanking buddies token on highlight */
+/** Visual rendering of line from the token with the TokenMark rule element to the TokenMark target */
 class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
     static override color: number = CONFIG.Canvas.dispositionColors.FRIENDLY;
     static onsetTimeMS = 300;
@@ -151,14 +151,17 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
 
         // Check if the item with this id is on the token actor, it's an effect, and has TokenMark rules
         const item = this.token.actor?.items.get(id);
-        if (!item?.isOfType("effect") || !item?.rules.some((e) => e instanceof TokenMarkRuleElement)) return;
+        if (!item?.isOfType("effect")) {
+            return;
+        }
+        const tokenMarks = item.rules.filter((r) => r instanceof TokenMarkRuleElement);
+        if (tokenMarks.length === 0) return;
         this.#effectId = id;
 
         // If this effect's animation is already running, no need to do anything anymore
         // The animation itself handles fadeout
         if (this.animations.has(id)) return;
 
-        const tokenMarks = item.rules.filter((r) => r instanceof TokenMarkRuleElement);
         // The target must be visible to the user, and exist on the current scene
         const targets = tokenMarks
             .map((r) => ({
@@ -184,7 +187,7 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
 
         // Can't use foundry.canvas.animation.CanvasAnimation.animate as it runs from a current state to a predetermined end state in a finite animation
         // Increase alpha while currently hovered item's id is the same as the highighted item id, otherwise lower it and disable both the animation and the graphic object at 0
-        const f = () => {
+        const animation = () => {
             if (this.#effectId === item.id) {
                 alpha.alpha = Math.min(
                     1,
@@ -196,13 +199,13 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
                     alpha.alpha - canvas.app.ticker.deltaMS / TokenMarkHighlightRenderer.fadeOutTimeMs,
                 );
                 if (alpha.alpha <= 0) {
-                    canvas.app.ticker.remove(f, this);
+                    canvas.app.ticker.remove(animation, this);
                     this.animations.delete(id);
                     this.container.removeChild(g);
                 }
             }
         };
-        canvas.app.ticker.add(f, this);
+        canvas.app.ticker.add(animation, this);
     }
 
     /**
