@@ -71,7 +71,7 @@ type ChoiceSetSchema = RuleElementSchema & {
     allowCustom: StrictBooleanField<false, false, false>;
     /** A word appended to the slug of a typed entry unless already present, such as "lore" */
     customSuffix: fields.StringField<string, string, false, false, false>;
-    /** The typed label of a custom selection */
+    /** Label of the selection when `allowCustom` is on, including listed picks */
     customLabel: fields.StringField<string, string, false, false, false>;
 };
 
