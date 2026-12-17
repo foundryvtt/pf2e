@@ -222,7 +222,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
         function getBestSkill(slug: string): SkillData | null {
             const statistic = members.reduce((best, member): SkillData | null => {
                 const skill = member.skills[slug];
-                if (!best || !skill) return best ?? skill ?? null;
+                if (!best || !skill) return skill ?? best;
                 if (best.mod === skill.mod) return (skill.rank ?? 0) > (best.rank ?? 0) ? skill : best;
                 return skill.mod > best.mod ? skill : best;
             }, null);
