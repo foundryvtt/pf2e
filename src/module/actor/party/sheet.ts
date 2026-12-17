@@ -220,14 +220,13 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
         );
 
         function getBestSkill(slug: string): SkillData | null {
-            const statistic = R.pipe(
-                members,
-                R.map((m) => m.skills[slug] ?? {}),
-                R.sortBy([(s) => s.rank ?? -Infinity, "desc"]),
-                R.firstBy([(s) => s.mod ?? -Infinity, "desc"]),
-                (s) => s && R.pick(s, ["slug", "mod", "label", "rank"]),
-            );
-            return statistic || null;
+            const statistic = members.reduce((best, member): SkillData | null => {
+                const skill = member.skills[slug];
+                if (!best || !skill) return best ?? skill;
+                if (best.mod === skill.mod) return (skill.rank ?? 0) > (best.rank ?? 0) ? skill : best;
+                return skill.mod > best.mod ? skill : best;
+            }, null);
+            return statistic ? R.pick(statistic, ["slug", "mod", "label", "rank"]) : null;
         }
 
         return {
