@@ -20,9 +20,16 @@ class LorePF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
         const actor = this.actor;
         if (!actor.isOfType("creature")) return;
         const skills: Record<string, Partial<SkillData> & { base?: number; rank?: number }> = actor.system.skills;
+        const existing = skills[this.slug];
+        const rank = actor.isOfType("character") ? this.system.proficient.value : null;
+        const base = actor.isOfType("npc") ? this.system.mod.value : null;
+
+        if (existing && rank !== null && (existing.rank ?? 0) >= rank) return;
+        if (existing && base !== null && (existing.base ?? Number.NEGATIVE_INFINITY) >= base) return;
+
         skills[this.slug] = { attribute: "int", label: this.name, itemId: this.id };
-        if (actor.isOfType("character")) skills[this.slug].rank = this.system.proficient.value;
-        else if (actor.isOfType("npc")) skills[this.slug].base = this.system.mod.value;
+        if (rank !== null) skills[this.slug].rank = rank;
+        else if (base !== null) skills[this.slug].base = base;
     }
 }
 
