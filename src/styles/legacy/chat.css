@@ -143,6 +143,21 @@
             }
         }
 
+        /* A label over a line of detail */
+        .spell-button button:has(> .detail) {
+            flex-direction: column;
+            gap: 0;
+            height: auto;
+            line-height: 1.25;
+            padding-block: var(--spacer-3);
+            white-space: normal;
+
+            .detail {
+                font-size: var(--font-size-11);
+                opacity: 0.75;
+            }
+        }
+
         .spell-button button.small {
             flex-grow: 0;
 

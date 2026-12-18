@@ -99,9 +99,15 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                 },
             ];
         });
+        const summon = spell.system.summon;
+        const summonCreatures = (summon && "uuids" in summon ? summon.uuids : []).map((uuid) => {
+            const actor = fromUuidSync<ActorPF2e>(uuid);
+            return { uuid, name: actor?.name ?? uuid, img: actor?.img ?? CONST.DEFAULT_TOKEN };
+        });
 
         return {
             ...sheetData,
+            summonCreatures,
             areaShapes: R.mapToObj(EFFECT_AREA_SHAPES, (s) => [s, `PF2E.Area.Shape.${s}`]),
             itemType: createSpellRankLabel(this.item),
             variants,
@@ -149,6 +155,15 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
         tagify(htmlQuery<HTMLTagifyTagsElement>(html, 'tagify-tags[name="system.traits.traditions"]'), {
             whitelist: CONFIG.PF2E.magicTraditions,
         });
+        tagify(htmlQuery<HTMLTagifyTagsElement>(html, 'tagify-tags[name="system.summon.traits"]'), {
+            whitelist: CONFIG.PF2E.creatureTraits,
+        });
+        for (const anchor of htmlQueryAll(html, "a[data-action=delete-summon-creature]")) {
+            anchor.addEventListener("click", () => {
+                const uuids = this.#summonUuids().filter((u) => u !== anchor.dataset.uuid);
+                this.item.update({ "system.summon": this.#summonSource(uuids, []) });
+            });
+        }
 
         for (const anchor of htmlQueryAll(html, "a[data-action=add-damage-partial]")) {
             anchor.addEventListener("click", () => {
@@ -328,6 +343,16 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
             formData["system.area"] = null;
         }
 
+        // Replace the whole object, as a merge would keep a stale creatures or traits key
+        if ("system.summon.count" in formData) {
+            const traits = formData["system.summon.traits"];
+            const count = Math.max(Math.trunc(Number(formData["system.summon.count"])) || 1, 1);
+            delete formData["system.summon.traits"];
+            delete formData["system.summon.count"];
+            const summon = this.#summonSource(this.#summonUuids(), Array.isArray(traits) ? traits : [], count);
+            if (summon || this.item._source.system.summon) formData["system.summon"] = summon;
+        }
+
         // Handle closing of override spell variant sheets
         if (this.item.original && this.item.appliedOverlays?.has("override") && !this.rendered) {
             await this.item.original.overlays.updateOverride(this.item as SpellPF2e<ActorPF2e>, formData);
@@ -347,7 +372,18 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
         const transferString = event.dataTransfer?.getData("text/plain");
         if (!transferString) return;
 
-        const { action, data } = (JSON.parse(transferString) ?? {}) as { action?: string; data?: { sourceId: string } };
+        const { action, data, type, uuid } = (JSON.parse(transferString) ?? {}) as {
+            action?: string;
+            data?: { sourceId: string };
+            type?: string;
+            uuid?: string;
+        };
+        if (htmlClosest(event.target, "[data-drop-zone=summon-creature]")) {
+            if (type !== "Actor" || !uuid) return;
+            const uuids = R.unique([...this.#summonUuids(), uuid]);
+            await this.item.update({ "system.summon": this.#summonSource(uuids, []) });
+            return;
+        }
 
         switch (action) {
             case "sort": {
@@ -379,6 +415,18 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                 break;
             }
         }
+    }
+
+    #summonUuids(): string[] {
+        const summon = this.item._source.system.summon;
+        return summon && "uuids" in summon ? summon.uuids : [];
+    }
+
+    /** New summon data to save, with creatures taking precedence over traits */
+    #summonSource(uuids: string[], traits: unknown[], count?: number): object | null {
+        const kept = count ?? this.item._source.system.summon?.count ?? 1;
+        if (uuids.length > 0) return _replace({ uuids, count: kept });
+        return traits.length > 0 ? _replace({ traits, count: kept }) : null;
     }
 
     private getAvailableHeightenLevels() {
@@ -478,6 +526,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
 
 interface SpellSheetData extends ItemSheetDataPF2e<SpellPF2e> {
     isVariant: boolean;
+    summonCreatures: { uuid: string; name: string; img: string }[];
     variants: {
         name: string;
         variantId: string | null;

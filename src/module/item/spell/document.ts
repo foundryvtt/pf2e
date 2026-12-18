@@ -33,7 +33,9 @@ import {
     processDamageCategoryStacking,
 } from "@module/rules/helpers.ts";
 import { eventToRollParams } from "@module/sheet/helpers.ts";
-import type { RegionDocumentPF2e, TokenDocumentPF2e } from "@scene";
+import type { RegionDocumentPF2e, ScenePF2e, TokenDocumentPF2e } from "@scene";
+import { spawnTokens } from "@scene/spawn.ts";
+import { describeSummon, getSummonMaxLevel, pickNamedSummon, pickSummon, prepareSummonData } from "@scene/summon.ts";
 import { CheckRoll } from "@system/check/index.ts";
 import { DamagePF2e } from "@system/damage/damage.ts";
 import { DamageModifierDialog } from "@system/damage/dialog.ts";
@@ -556,6 +558,30 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
         return placeRegionFromItem(area, { item: this, message });
     }
 
+    /** Have the user pick a creature unless exactly one is named, then place it on the canvas */
+    async placeSummon(message?: ChatMessagePF2e): Promise<TokenDocumentPF2e<ScenePF2e>[]> {
+        const summon = this.system.summon;
+        if (!summon) throw ErrorPF2e("Attempted to summon with a non-summoning spell");
+        const origin = canvas.ready
+            ? ((message?.token?.parent === canvas.scene ? message.token : null) ??
+              this.actor?.getActiveTokens(true, true).at(0) ??
+              null)
+            : null;
+        if (!origin) {
+            ui.notifications.warn("PF2E.Summon.NoOrigin", { localize: true });
+            return [];
+        }
+        const maxLevel = getSummonMaxLevel(this.rank);
+        const uuid =
+            "uuids" in summon
+                ? await pickNamedSummon(summon.uuids, this)
+                : maxLevel === null
+                  ? null
+                  : await pickSummon({ traits: summon.traits, maxLevel, item: this });
+        if (!uuid) return [];
+        return spawnTokens({ actor: uuid, origin, count: summon.count, summoned: true, item: this });
+    }
+
     override prepareBaseData(): void {
         super.prepareBaseData();
 
@@ -570,6 +596,8 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
         } else {
             this.system.area = null;
         }
+
+        this.system.summon = prepareSummonData(this.system.summon);
 
         const traits = this.system.traits;
 
@@ -898,6 +926,10 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
 
         // Combine properties
         const area = this.area;
+        const summon = this.system.summon && {
+            ...this.system.summon,
+            detail: describeSummon(this.system.summon, castRank),
+        };
         const properties = [
             heightened ? _loc("PF2E.SpellLevelBase", { level: ordinalString(baseRank) }) : null,
             heightened ? _loc("PF2E.SpellLevelHeightened", { heightened }) : null,
@@ -935,6 +967,7 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
             traits: spellTraits,
             rarity,
             area,
+            summon,
             variants,
             isAura: this.system.traits.value.includes("aura"),
         });
