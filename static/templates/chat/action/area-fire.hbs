@@ -3,9 +3,11 @@
 </div>
 
 <section class="message-buttons">
-    <button type="button" data-action="roll-area-save" data-owner-title="{{saveBreakdown}}">
-        {{{saveLabel}}}
-    </button>
+    {{#if saveLabel}}
+        <button type="button" data-action="roll-area-save" data-owner-title="{{saveBreakdown}}">
+            {{{saveLabel}}}
+        </button>
+    {{/if}}
     <button type="button" data-action="roll-area-damage">
         {{localize "PF2E.Damage.Kind.Damage.Roll.Verb"}}
     </button>

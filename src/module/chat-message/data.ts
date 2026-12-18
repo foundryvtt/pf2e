@@ -1,5 +1,6 @@
 import type { RawDamageDice, RawModifier } from "@actor/modifiers.ts";
 import type { RollRole } from "@actor/roll-context/types.ts";
+import type { SaveType } from "@actor/types.ts";
 import type { ChatMessageMode } from "@client/config.d.mts";
 import type { ActorUUID, TokenDocumentUUID } from "@client/documents/_module.d.mts";
 import type { DocumentUUID } from "@client/utils/_module.d.mts";
@@ -127,6 +128,7 @@ interface SpellCastContextFlag {
 interface AreaAttackContextFlag {
     type: "area-fire" | "auto-fire";
     area: { type: EffectAreaShape; value: number };
+    saveType?: SaveType | null;
     identifier: string;
     domains: string[];
     options: string[];
