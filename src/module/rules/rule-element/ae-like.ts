@@ -104,8 +104,6 @@ class AELikeRuleElement<TSchema extends AELikeSchema> extends RuleElement<TSchem
         // Convert long-form skill slugs in paths to short forms
         const path = this.resolveInjectedProperties(this.path);
         if (this.ignored) return;
-        // Declining a choice injects "null". That is not a broken path.
-        if (/\bnull\b/.test(path)) return;
         if (!this.#pathIsValid(path)) {
             return this.failValidation(`no data found at or near "${path}"`);
         }
