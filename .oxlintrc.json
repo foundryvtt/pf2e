@@ -37,6 +37,17 @@
                 "no-nonoctal-decimal-escape": "error",
                 "no-prototype-builtins": "error",
                 "no-regex-spaces": "error",
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "regex": "^(\\.{1,2}|@(actor|item|scene|system|module|scripts|util|common|client))/(.*/)?[^./]+$",
+                                "message": "Include the file extension."
+                            }
+                        ]
+                    }
+                ],
                 "no-self-assign": "error",
                 "no-shadow-restricted-names": ["error", { "reportGlobalThis": false }],
                 "no-sparse-arrays": "error",
@@ -94,6 +105,7 @@
         {
             "files": ["types/foundry/**/*.mts"],
             "rules": {
+                "no-unused-private-class-members": "off",
                 "typescript/no-explicit-any": "off",
                 "typescript/no-unsafe-function-type": "off"
             }

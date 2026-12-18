@@ -2,7 +2,7 @@ import { svelte as sveltePlugin, vitePreprocess } from "@sveltejs/vite-plugin-sv
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-    plugins: [sveltePlugin({ preprocess: vitePreprocess() })],
+    plugins: [sveltePlugin({ configFile: false, preprocess: vitePreprocess() })],
     define: {
         SYSTEM_ID: JSON.stringify("pf2e"),
         SYSTEM_NAME: JSON.stringify("PF2e"),

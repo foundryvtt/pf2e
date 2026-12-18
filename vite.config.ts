@@ -8,9 +8,9 @@ import { minify } from "oxc-minify";
 import path from "path";
 import Peggy from "peggy";
 import * as Vite from "vite";
-import checker from "vite-plugin-checker";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import duplicates from "./build/duplicates.json" with { type: "json" };
+import { typecheckPlugin } from "./build/lib/typecheck-plugin.ts";
 import { sluggify } from "./src/util/misc.ts";
 import pf2eManifest from "./system.pf2e.json" with { type: "json" };
 import sf2eManifest from "./system.sf2e.json" with { type: "json" };
@@ -152,8 +152,9 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         sf2eStyles,
         vendorLayer,
         // CI type-checks in its own job with svelte-check, which also covers .ts files
-        checker({ typescript: true, enableBuild: !process.env.CI }),
+        typecheckPlugin({ root: ROOT_DIR, build: !process.env.CI }),
         sveltePlugin({
+            configFile: false,
             preprocess: [vitePreprocess(), componentLayer],
         }),
     ];
