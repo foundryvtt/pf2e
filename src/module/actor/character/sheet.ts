@@ -17,6 +17,7 @@ import type {
     FeatPF2e,
     HeritagePF2e,
     PhysicalItemPF2e,
+    WeaponPF2e,
 } from "@item";
 import { ItemPF2e, ItemProxyPF2e } from "@item";
 import { TraitToggleViewData } from "@item/ability/trait-toggles.ts";
@@ -57,6 +58,7 @@ import { ABCPicker } from "./apps/abc-picker/app.ts";
 import { AttributeBuilder } from "./apps/attribute-builder/app.ts";
 import { FormulaPicker } from "./apps/formula-picker/app.ts";
 import { AutomaticBonusProgression } from "./automatic-bonus-progression.ts";
+import { WeaponAuxiliaryAction } from "./auxiliary.ts";
 import { CharacterConfig } from "./config.ts";
 import type { CraftingAbilitySheetData } from "./crafting/ability.ts";
 import { CraftingFormula, craftItem, craftSpellConsumable } from "./crafting/index.ts";
@@ -641,8 +643,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             const ammoSelect = htmlQuery<HTMLSelectElement>(strikeElem, "select[data-action=link-ammo]");
             ammoSelect?.addEventListener("change", (event) => {
                 event.stopPropagation();
-                const action = this.getAttackActionFromDOM(ammoSelect);
-                const weapon = action?.item;
+                const weapon = this.#weaponFromDOM(ammoSelect);
                 const ammo = this.actor.items.get(ammoSelect.value);
                 weapon?.update({ system: { selectedAmmoId: ammo?.id ?? null } });
             });
@@ -654,7 +655,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             for (const input of ammoQuantityInputs) {
                 input?.addEventListener("blur", (event) => {
                     event.stopPropagation();
-                    const weapon = this.getAttackActionFromDOM(input)?.item;
+                    const weapon = this.#weaponFromDOM(input);
                     if (!weapon) return;
 
                     const itemId = htmlClosest(input, "[data-item-id]")?.dataset.itemId;
@@ -867,7 +868,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             this.actor.update({ [`flags.${SYSTEM_ID}.hideStowed`]: !this.actor.flags[SYSTEM_ID].hideStowed });
         };
 
-        // Toggle certain weapon traits: currently Double Barrel or Versatile
+        // Toggle certain weapon traits: currently Combination, Double Barrel, or Versatile
         handlers["toggle-weapon-trait"] = async (_, button) => {
             if (!fu.isElementInstanceOf(button, HTMLButtonElement)) return;
 
@@ -875,7 +876,15 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             const trait = button.dataset.trait;
             const errorMessage = "Unexpected failure while toggling weapon trait";
 
-            if (trait === "double-barrel") {
+            if (trait === "combination") {
+                const selected = button.value;
+                if (!weapon || (selected !== "melee" && selected !== "ranged")) throw ErrorPF2e(errorMessage);
+                return new WeaponAuxiliaryAction({
+                    weapon,
+                    action: "interact",
+                    annotation: "combination",
+                }).execute({ selection: selected });
+            } else if (trait === "double-barrel") {
                 const selected = !weapon?.system.traits.toggles.doubleBarrel.selected;
                 if (!weapon?.traits.has("double-barrel")) throw ErrorPF2e(errorMessage);
                 return weapon.system.traits.toggles.update({ trait, selected });
@@ -912,7 +921,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
         };
 
         handlers["unload"] = async (event, button) => {
-            const weapon = this.getAttackActionFromDOM(button)?.item;
+            const weapon = this.#weaponFromDOM(button);
             if (weapon) {
                 const itemId = htmlClosest(button, "[data-item-id]")?.dataset.itemId;
                 weapon.subitems.get(itemId, { strict: true }).detach({ skipConfirm: event.shiftKey });
@@ -920,7 +929,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
         };
 
         handlers["select-ammo"] = async (_, button) => {
-            const weapon = this.getAttackActionFromDOM(button)?.item;
+            const weapon = this.#weaponFromDOM(button);
             const ammoId = htmlClosest(button, "[data-item-id]")?.dataset.itemId;
             if (!weapon || !ammoId || !weapon.subitems) return;
 
@@ -943,7 +952,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
         };
 
         handlers["reload"] = async (_, button) => {
-            const weapon = this.getAttackActionFromDOM(button)?.item;
+            const weapon = this.#weaponFromDOM(button);
             const existing = foundry.applications.instances.get("weapon-reloader");
             if (existing) await existing.close();
             else if (weapon) new WeaponReloader({ weapon, anchor: button }).render({ force: true });
@@ -1536,6 +1545,12 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                 await this.actor.update({ "system.crafting.formulas": formulas });
             }
         }
+    }
+
+    #weaponFromDOM(target: HTMLElement): WeaponPF2e<CharacterPF2e> | null {
+        const item = this.getAttackActionFromDOM(target)?.item ?? null;
+        const real = item?.realItem;
+        return real?.isOfType("weapon") ? real : item;
     }
 
     /** Handle a drop event for an existing Owned Item to sort that item */

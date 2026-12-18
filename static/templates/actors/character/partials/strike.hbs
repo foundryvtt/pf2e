@@ -17,7 +17,7 @@
 
         {{#if action.ready}}
             <!-- ATTACK/DAMAGE -->
-            {{#if action.canAttack}}{{#> attackDamage action}}{{/attackDamage}}{{/if}}
+            {{#> attackDamage action}}{{/attackDamage}}
         {{else if (not action.handsAvailable)}}
             <span class="hands-occupied">{{localize "PF2E.Actor.Character.HandsOccupied"}}</span>
         {{/if}}
@@ -33,7 +33,7 @@
                              data-tooltip aria-label="{{localize "PF2E.Actions.AutoFire.Title"}}" />
                     {{else if usage.item.isRanged}}
                         <i class="alt-usage-icon fa-regular fa-bullseye-arrow" inert
-                           data-tooltip aria-label="{{localize "PF2E.Item.Weapon.MeleeUsage.Label"}}"></i>
+                           data-tooltip aria-label="{{localize "PF2E.Item.Weapon.RangedUsage.Label"}}"></i>
                     {{else}}
                         <img class="alt-usage-icon" src="{{resolvePath "icons/mdi/sword.svg"}}"
                              data-tooltip aria-label="{{localize "PF2E.Item.Weapon.MeleeUsage.Label"}}" />
@@ -181,8 +181,23 @@
                 {{#if altUsageIndex includeZero=true}}data-alt-usage="{{altUsageIndex}}"{{/if}}
             >{{localize "PF2E.CriticalDamageLabel"}}</button>
 
-            {{#if (or doubleBarrel versatileOptions)}}
+            {{#if (or combinationOptions doubleBarrel versatileOptions)}}
                 <div class="toggles flexrow">
+                    {{#if combinationOptions}}
+                        {{#each combinationOptions as |option|}}
+                            <button
+                                type="button"
+                                class="combination{{#if option.selected}} selected{{/if}}"
+                                value="{{option.value}}"
+                                {{disabled option.selected}}
+                                data-action="toggle-weapon-trait"
+                                data-trait="combination"
+                                data-tooltip aria-label="{{option.label}}"
+                            >{{#if (eq option.value "melee")}}{{localize "PF2E.NPCAttackMelee"}}{{else}}{{localize "PF2E.NPCAttackRanged"}}{{/if}}</button>
+                        {{/each}}
+                        {{#if (or doubleBarrel versatileOptions)}}<hr class="vr" />{{/if}}
+                    {{/if}}
+
                     {{#if doubleBarrel}}
                         <button
                             type="button"

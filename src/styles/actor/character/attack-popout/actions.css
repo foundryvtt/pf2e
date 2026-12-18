@@ -9,19 +9,29 @@
                 }
 
                 .toggles {
+                    flex-wrap: nowrap;
                     font-size: var(--font-size-14);
                     gap: var(--spacer-2);
                     justify-content: start;
                     padding: 0 0 0 var(--spacer-3);
+                    white-space: nowrap;
 
                     button {
                         align-items: center;
                         border: none;
                         box-shadow: var(--pf-shadow-bevel);
                         display: flex;
+                        flex: none;
                         height: 1.25rem;
                         justify-content: center;
+                        white-space: nowrap;
                         width: 3ch;
+
+                        &.combination {
+                            font-size: var(--font-size-11);
+                            padding: 0 var(--spacer-4);
+                            width: auto;
+                        }
 
                         &.double-barrel {
                             min-width: 3ch;

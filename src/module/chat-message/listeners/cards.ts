@@ -1,6 +1,8 @@
 import { ActorPF2e } from "@actor";
 import { craftItem, craftSpellConsumable } from "@actor/character/crafting/helpers.ts";
+import type { CharacterStrike } from "@actor/character/data.ts";
 import { ElementalBlast } from "@actor/character/elemental-blast.ts";
+import type { AttackAction } from "@actor/data/base.ts";
 import { SaveType } from "@actor/types.ts";
 import { SAVE_TYPES } from "@actor/values.ts";
 import type { Rolled } from "@client/dice/roll.d.mts";
@@ -9,14 +11,28 @@ import { isSpellConsumableUUID } from "@item/consumable/spell-consumables.ts";
 import { placeRegionFromItem } from "@item/helpers.ts";
 import { Coins } from "@item/physical/helpers.ts";
 import { CAST_A_SPELL_OPTION } from "@item/spell/values.ts";
+import { isCombinationFirearmLoaded } from "@item/weapon/helpers.ts";
 import { eventToRollParams } from "@module/sheet/helpers.ts";
 import { effectTraits } from "@scripts/config/traits.ts";
 import { onRepairChatCardEvent } from "@system/action-macros/crafting/repair.ts";
 import { CheckRoll } from "@system/check/index.ts";
-import { CheckDC } from "@system/degree-of-success.ts";
+import { CheckDC, DEGREE_OF_SUCCESS } from "@system/degree-of-success.ts";
 import { CheckDCReference } from "@system/statistic/index.ts";
-import { ErrorPF2e, htmlClosest, htmlQuery, htmlQueryAll, objectHasKey, sluggify, tupleHasValue } from "@util";
+import {
+    ErrorPF2e,
+    createHTMLElement,
+    htmlClosest,
+    htmlQuery,
+    htmlQueryAll,
+    objectHasKey,
+    sluggify,
+    tupleHasValue,
+} from "@util";
 import { ChatMessagePF2e, CheckContextChatFlag } from "../index.ts";
+
+function isCharacterStrike(attack: AttackAction): attack is CharacterStrike {
+    return "combinationUsage" in attack;
+}
 
 class ChatCards {
     static #lastClick = 0;
@@ -26,6 +42,71 @@ class ChatCards {
         for (const button of htmlQueryAll<HTMLButtonElement>(html, selector)) {
             button.addEventListener("click", async (event) => this.#onClickButton({ message, event, html, button }));
         }
+    }
+
+    /** Firearm follow-up strike and critical fusion picker on combination melee attack messages. */
+    static appendCombinationActions(message: ChatMessagePF2e, html: HTMLElement): void {
+        if (!(message.isAuthor || game.user.isGM) || !message.isContentVisible) return;
+
+        const roll = message.rolls.find((r): r is Rolled<CheckRoll> => r instanceof CheckRoll);
+        if (!roll || roll.options.action !== "strike") return;
+
+        const attack = message._attack;
+        if (!attack || !isCharacterStrike(attack) || !attack.item.isMelee) return;
+        const ranged = attack.combinationUsage;
+        if (!ranged) return;
+
+        const buttons = htmlQuery(html, ".message-buttons");
+        if (!buttons) return;
+
+        const weapon = attack.item;
+        const loaded = isCombinationFirearmLoaded(weapon);
+        const degree = roll.degreeOfSuccess;
+        const hit = degree === null || degree >= DEGREE_OF_SUCCESS.SUCCESS;
+
+        if (loaded && hit) {
+            const context = message.flags[SYSTEM_ID].context;
+            const meleeMAP =
+                context && "mapIncreases" in context && tupleHasValue([0, 1, 2], context.mapIncreases)
+                    ? context.mapIncreases
+                    : 0;
+            const fireMAP = meleeMAP === 0 ? 1 : 2;
+            const fire = document.createElement("button");
+            fire.type = "button";
+            fire.dataset.action = "strike-combination-fire";
+            fire.textContent = `${_loc("PF2E.Item.Weapon.Combination.RangedStrike")} ${_loc(
+                "PF2E.MAPAbbreviationLabel",
+                {
+                    penalty: ranged.variants[fireMAP].penalty,
+                },
+            )}`;
+            buttons.after(createHTMLElement("div", { classes: ["message-buttons"], children: [fire] }));
+        }
+
+        if (!weapon.traits.has("critical-fusion")) return;
+        const context = message.flags[SYSTEM_ID].context;
+        const options = new Set(context && "options" in context ? (context.options ?? []) : []);
+        if (!weapon.actor.synthetics.criticalSpecializations.standard.some((cs) => cs(weapon, options))) return;
+
+        const heading = createHTMLElement("header", { children: [_loc("PF2E.Item.Weapon.CriticalFusion.Prompt")] });
+        const select = document.createElement("select");
+        select.addEventListener("click", (event) => event.stopPropagation());
+        select.addEventListener("pointerdown", (event) => event.stopPropagation());
+        const groupLabel = (group: string | null, fallback: string): string =>
+            group && objectHasKey(CONFIG.PF2E.weaponGroups, group) ? _loc(CONFIG.PF2E.weaponGroups[group]) : fallback;
+        for (const [value, label] of [
+            ["", groupLabel(weapon.group, _loc("PF2E.Item.Weapon.MeleeUsage.Label"))],
+            ["ranged", groupLabel(ranged.item.group, _loc("PF2E.Item.Weapon.RangedUsage.Label"))],
+            ["momentum", _loc("PF2E.Item.Weapon.CriticalFusion.Momentum")],
+        ]) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            option.disabled = value !== "" && !loaded;
+            select.append(option);
+        }
+
+        buttons.before(createHTMLElement("div", { classes: ["critical-fusion"], children: [heading, select] }));
     }
 
     static async #onClickButton({ message, event, html, button }: OnClickButtonParams): Promise<void> {
@@ -72,7 +153,28 @@ class ChatCards {
                     return;
                 case "strike-damage": {
                     const method = button.dataset.outcome === "success" ? "damage" : "critical";
-                    attack[method]?.(rollArgs);
+                    const fusionEl = htmlQuery(html, ".critical-fusion select");
+                    const fusion =
+                        fusionEl && fu.isElementInstanceOf(fusionEl, HTMLSelectElement) ? fusionEl.value : "";
+                    const options =
+                        method === "critical" && (fusion === "ranged" || fusion === "momentum")
+                            ? [`critical-fusion:${fusion}`]
+                            : [];
+                    attack[method]?.({ ...rollArgs, options });
+                    return;
+                }
+                case "strike-combination-fire": {
+                    if (!isCharacterStrike(attack)) return;
+                    const ranged = attack.combinationUsage;
+                    if (!ranged) return;
+                    if (!isCombinationFirearmLoaded(attack.item)) {
+                        ui.notifications.warn(
+                            _loc("PF2E.Strike.Ranged.NoAmmo", { weapon: attack.item.name, actor: actor.name }),
+                        );
+                        return;
+                    }
+                    const fireMAP = mapIncreases === 0 || mapIncreases === null ? 1 : 2;
+                    ranged.variants[fireMAP].roll({ event, target });
                     return;
                 }
             }
