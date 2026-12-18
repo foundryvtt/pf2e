@@ -143,11 +143,10 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
 
     /** Draw the highlight for the parameter effect id, remove the highlight if nullish */
     draw(id: string | null): void {
-        if (!id) {
-            this.#effectId = null;
+        this.#effectId = null;
+        if (!id || !this.shouldRender) {
             return;
         }
-        if (!this.shouldRender) return;
 
         // Check if the item with this id is on the token actor, it's an effect, and has TokenMark rules
         const item = this.token.actor?.items.get(id);
@@ -202,6 +201,7 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
                     canvas.app.ticker.remove(animation, this);
                     this.animations.delete(id);
                     this.container.removeChild(g);
+                    g.destroy({ children: true });
                 }
             }
         };
@@ -212,7 +212,7 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
      * Draw TokenMark highight line and label
      */
     drawLines(g: PIXI.Graphics, target: TokenPF2e, label: string): void {
-        drawLine(g, this.token.center, target.center, TokenMarkHighlightRenderer.color, true);
+        drawLine(g, this.token.center, target.center, TokenMarkHighlightRenderer.color, this.token !== target);
         drawLabel(g, this.token.center, target.center, TokenMarkHighlightRenderer.color, label);
     }
 
@@ -231,8 +231,8 @@ function drawLine(graphics: PIXI.Graphics, pointA: PIXI.Point, pointB: PIXI.Poin
     const dy = pointB.y - pointA.y;
 
     const l = Math.sqrt(dx ** 2 + dy ** 2);
-    const cos = dx / l;
-    const sin = dy / l;
+    const cos = l === 0 ? 1 : dx / l;
+    const sin = l === 0 ? 0 : dy / l;
 
     if (ordered && l < c * 3) {
         // Adjust target point so that the arrowhead doesn't start inside or before the source circle

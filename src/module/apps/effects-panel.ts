@@ -224,11 +224,12 @@ export class EffectsPanel extends fa.api.HandlebarsApplicationMixin(fa.api.Appli
             },
         });
 
-        const tokenMarkHighlight = fu.debounce(
-            (itemId: string | null) =>
-                canvas.tokens.placeables.find((t) => t.id === this.#token?.id)?.tokenMarkHighlight.draw(itemId),
-            TokenMarkHighlightRenderer.onsetTimeMS,
-        );
+        let highlighted: TokenDocumentPF2e | null = null;
+        const tokenMarkHighlight = fu.debounce((itemId: string | null) => {
+            highlighted?.object?.tokenMarkHighlight.draw(null);
+            highlighted = this.#token;
+            highlighted?.object?.tokenMarkHighlight.draw(itemId);
+        }, TokenMarkHighlightRenderer.onsetTimeMS);
 
         this.element.addEventListener(
             "pointerenter",
