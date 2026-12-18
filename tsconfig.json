@@ -1,8 +1,8 @@
 {
     "compilerOptions": {
         "target": "es2024",
-        "module": "NodeNext",
-        "moduleResolution": "NodeNext",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
         "lib": [
             "ES2024",
             "ESNext.Array",
@@ -95,6 +95,7 @@
         "./vite.config.ts",
         "./vitest.config.ts"
     ],
+    "contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }],
     "watchOptions": {
         "fallbackPolling": "dynamicpriority",
         "excludeDirectories": [
