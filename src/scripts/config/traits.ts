@@ -1154,6 +1154,7 @@ const equipmentTraits = {
     magitech: "PF2E.TraitMagitech",
     mechanical: "PF2E.TraitMechanical",
     mental: "PF2E.TraitMental",
+    minibot: "PF2E.TraitMinibot",
     misfortune: "PF2E.TraitMisfortune",
     missile: "PF2E.TraitMissile",
     morph: "PF2E.TraitMorph",
