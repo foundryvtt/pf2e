@@ -131,7 +131,12 @@ function typecheckPlugin({ root, build = true }: { root: string; build?: boolean
                 pending = run();
             }
         },
-        async buildEnd() {
+        buildEnd(error) {
+            // A failed build never reaches generateBundle
+            if (error) child?.kill();
+        },
+        // Awaited as late as possible so rendering and the static copy run during the check
+        async generateBundle() {
             if (!pending) return;
             const result = await pending;
             pending = null;

@@ -1,12 +1,13 @@
 import type { CompendiumUUID } from "@client/utils/helpers.d.mts";
 import type { ConditionSource } from "@item/base/data/index.ts";
 import { svelte as sveltePlugin, vitePreprocess } from "@sveltejs/vite-plugin-svelte";
-import { execSync } from "child_process";
+import { execFile } from "child_process";
 import fs from "fs-extra";
 import { globSync } from "glob";
 import { minify } from "oxc-minify";
 import path from "path";
 import Peggy from "peggy";
+import { promisify } from "util";
 import * as Vite from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import duplicates from "./build/duplicates.json" with { type: "json" };
@@ -16,18 +17,27 @@ import pf2eManifest from "./system.pf2e.json" with { type: "json" };
 import sf2eManifest from "./system.sf2e.json" with { type: "json" };
 
 const ROOT_DIR = import.meta.dirname;
+const execFileAsync = promisify(execFile);
 const [SYSTEM_ID, systemJSON] =
     process.env.SYSTEM_ID === "sf2e" ? (["sf2e", sf2eManifest] as const) : (["pf2e", pf2eManifest] as const);
-const CONDITION_SOURCES = ((): ConditionSource[] => {
-    const build = (systemId: "pf2e" | "sf2e"): ConditionSource[] => {
-        const output = execSync(`pnpm build:conditions --system=${systemId}`, { encoding: "utf-8" });
-        return JSON.parse(output.slice(output.indexOf("[")));
+// Started here and awaited at the end of the config, so the rest of the config loads while the conditions build
+const CONDITION_SOURCES_PROMISE = (async (): Promise<ConditionSource[]> => {
+    // A separate process per system: the condition build imports src through tsconfig path aliases, which the config
+    // loader can't resolve, and CompendiumPack keeps state that would mix two systems in one process
+    const build = async (systemId: "pf2e" | "sf2e"): Promise<ConditionSource[]> => {
+        const { stdout, stderr } = await execFileAsync(
+            process.execPath,
+            ["--import", "tsx", "build/conditions.ts", `--system=${systemId}`],
+            { cwd: ROOT_DIR, encoding: "utf-8", maxBuffer: 32 * 1024 * 1024 },
+        );
+        if (stderr) process.stderr.write(stderr);
+        return JSON.parse(stdout);
     };
-    const sources = build(SYSTEM_ID);
-    if (SYSTEM_ID === "sf2e") return sources;
+    if (SYSTEM_ID === "sf2e") return build("sf2e");
+    const [sources, sf2eSources] = await Promise.all([build("pf2e"), build("sf2e")]);
     // SF2e-only conditions can reach pf2e worlds through sf2e-anachronism
     const slugs = new Set(sources.map((s) => s.system.slug));
-    return [...sources, ...build("sf2e").filter((s) => !slugs.has(s.system.slug))];
+    return [...sources, ...sf2eSources.filter((s) => !slugs.has(s.system.slug))];
 })();
 const EN_JSON = JSON.parse(fs.readFileSync("./static/lang/en.json", { encoding: "utf-8" }));
 
@@ -36,16 +46,31 @@ function getUuidRedirects({ systemId }: { systemId: SystemId }): Record<Compendi
     const redirectJSON = JSON.parse(
         fs.readFileSync(path.resolve(ROOT_DIR, "build", "uuid-redirects", `${systemId}.json`), "utf-8"),
     );
+    // Documents in pack subfolders are found through one listing per pack instead of a glob per redirect
+    const subfolderFiles = new Map<string, Map<string, string>>();
+    const findInSubfolders = (dirPath: string, filename: string): string | undefined => {
+        let files = subfolderFiles.get(dirPath);
+        if (!files) {
+            files = new Map();
+            for (const filePath of globSync(path.resolve(dirPath, "**/*.json"), { windowsPathsNoEscape: true })) {
+                const basename = path.basename(filePath);
+                if (!files.has(basename)) files.set(basename, filePath);
+            }
+            subfolderFiles.set(dirPath, files);
+        }
+        return files.get(filename);
+    };
     for (const [from, to] of Object.entries<string>(redirectJSON)) {
         const [, , pack, documentType, name] = to.split(".", 5);
         const packDir = systemJSON.packs
             .find((p) => p.type === documentType && p.name === pack)
             ?.path.replace(/^packs/, `packs/${systemId}`);
-        const dirPath = path.resolve(ROOT_DIR, packDir ?? "");
+        if (!packDir) throw new Error(`No ${documentType} pack named ${pack} for UUID redirect ${from}`);
+        const dirPath = path.resolve(ROOT_DIR, packDir);
         const filename = `${sluggify(name)}.json`;
         const jsonPath = fs.existsSync(path.resolve(dirPath, filename))
             ? path.resolve(dirPath, filename)
-            : globSync(path.resolve(dirPath, "**", filename), { windowsPathsNoEscape: true }).at(0);
+            : findInSubfolders(dirPath, filename);
         if (!jsonPath) throw new Error(`Failure looking up pack JSON for ${to}`);
         const docJSON = JSON.parse(fs.readFileSync(jsonPath, "utf-8"));
         const id = docJSON._id;
@@ -82,7 +107,7 @@ function getSF2ePacks(): Record<string, { name: string; ids: Set<string> } | und
     );
 }
 
-const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
+const config = Vite.defineConfig(async ({ command, mode }): Promise<Vite.UserConfig> => {
     const buildMode = mode === "production" ? "production" : "development";
     const outDir = `dist/${SYSTEM_ID}`;
     const rollGrammar = fs.readFileSync("roll-grammar.peggy", { encoding: "utf-8" });
@@ -316,6 +341,9 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
               }
             : {};
 
+    const uuidRedirects = getUuidRedirects({ systemId: SYSTEM_ID });
+    const CONDITION_SOURCES = await CONDITION_SOURCES_PROMISE;
+
     return {
         base: command === "build" ? "./" : `/systems/${SYSTEM_ID}/`,
         publicDir: "static",
@@ -326,7 +354,7 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
             CONDITION_SOURCES: JSON.stringify(CONDITION_SOURCES),
             EN_JSON: JSON.stringify(EN_JSON),
             ROLL_PARSER: JSON.stringify(ROLL_PARSER),
-            UUID_REDIRECTS: JSON.stringify(getUuidRedirects({ systemId: SYSTEM_ID })),
+            UUID_REDIRECTS: JSON.stringify(uuidRedirects),
             fa: "foundry.applications",
             fav1: "foundry.appv1",
             fc: "foundry.canvas",
