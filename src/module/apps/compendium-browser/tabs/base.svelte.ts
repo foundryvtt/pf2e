@@ -10,8 +10,10 @@ import type {
     BrowserFilter,
     CheckboxData,
     CheckboxOptions,
+    CompendiumBrowserFilter,
     CompendiumBrowserIndexData,
     RangesInputData,
+    TraitData,
 } from "./data.ts";
 
 export abstract class CompendiumBrowserTab {
@@ -113,14 +115,84 @@ export abstract class CompendiumBrowserTab {
         this.isInitialized = true;
     }
 
-    /** Open this tab
-     * @param filter An optional initial filter for this tab
-     */
+    /** Open this tab, optionally with declarative filters already applied */
     async open(options?: CompendiumBrowserOpenTabOptions): Promise<void> {
-        if (options?.filter && !this.isInitialized) {
-            throw ErrorPF2e("Tried to pass filter data to an uninitialized tab!");
-        }
         return this.browser.openTab(this.tabName, options);
+    }
+
+    /** Clone the default filter and apply a declarative spec. The tab must already be initialized. */
+    applyFilter(spec: CompendiumBrowserFilter): BrowserFilter {
+        const filter = fu.deepClone(this.defaultFilterData);
+        if (!filter) {
+            throw ErrorPF2e(`Tab "${this.tabLabel}" is not initialized!`);
+        }
+
+        if ("checkboxes" in filter && spec.checkboxes) {
+            const checkboxes = filter.checkboxes as Record<string, CheckboxData>;
+            for (const [key, values] of R.entries(spec.checkboxes)) {
+                const checkbox = checkboxes[key];
+                if (checkbox) this.#selectCheckboxes(checkbox, values);
+            }
+        }
+
+        if ("level" in filter && spec.level) {
+            const level = filter.level;
+            if (spec.level.from !== undefined) {
+                level.from = Math.clamp(spec.level.from, level.min, level.max);
+                if (level.from > level.to) level.to = level.from;
+            }
+            if (spec.level.to !== undefined) {
+                level.to = Math.clamp(spec.level.to, level.min, level.max);
+                if (level.to < level.from) level.from = level.to;
+            }
+            level.changed = level.from !== level.min || level.to !== level.max;
+            level.isExpanded = level.changed;
+        }
+
+        if (spec.order?.by && spec.order.by in filter.order.options) {
+            filter.order.by = spec.order.by;
+            filter.order.type = filter.order.options[spec.order.by].type;
+        }
+        if (spec.order?.direction === "asc" || spec.order?.direction === "desc") {
+            filter.order.direction = spec.order.direction;
+        }
+
+        if ("ranges" in filter && spec.ranges) {
+            const ranges = filter.ranges as Record<string, RangesInputData>;
+            for (const [name, rangeSpec] of R.entries(spec.ranges)) {
+                const range = ranges[name];
+                if (!range) continue;
+                const defaultMin = range.values.min;
+                const defaultMax = range.values.max;
+                const lower = String(rangeSpec.min ?? range.defaultMin);
+                const upper = String(rangeSpec.max ?? range.defaultMax);
+                range.values = this.parseRangeFilterInput(name, lower, upper);
+                range.changed = range.values.min !== defaultMin || range.values.max !== defaultMax;
+                if (range.changed) range.isExpanded = true;
+            }
+        }
+
+        if (spec.search !== undefined) filter.search.text = spec.search;
+
+        if ("selects" in filter && spec.selects) {
+            const selects = filter.selects as Record<string, { options: Record<string, string>; selected: string }>;
+            for (const [key, value] of R.entries(spec.selects)) {
+                const select = selects[key];
+                if (!select || !(value in select.options)) continue;
+                select.selected = value;
+            }
+        }
+
+        if ("source" in filter && spec.source) this.#selectCheckboxes(filter.source, spec.source);
+        if (spec.traits) {
+            const traits = filter.traits;
+            if (spec.traits.conjunction) traits.conjunction = spec.traits.conjunction;
+            const select = (values: readonly string[] | undefined, not: boolean): TraitData["selected"] =>
+                traits.options.filter((option) => values?.includes(option.value)).map((option) => ({ ...option, not }));
+            traits.selected = [...select(spec.traits.include, false), ...select(spec.traits.omit, true)];
+        }
+
+        return filter;
     }
 
     /** Returns a clean copy of the filterData for this tab. Initializes the tab if necessary. */
@@ -245,6 +317,15 @@ export abstract class CompendiumBrowserTab {
             inputMin: lower,
             inputMax: upper,
         };
+    }
+
+    #selectCheckboxes(checkbox: CheckboxData, values: readonly string[]): void {
+        const selected = R.unique(values.filter((value) => value in checkbox.options));
+        for (const value of selected) {
+            checkbox.options[value].selected = true;
+        }
+        checkbox.selected = selected;
+        if (selected.length > 0) checkbox.isExpanded = true;
     }
 
     /** Removes checkboxes and traits that would provide empty list when toggled */
