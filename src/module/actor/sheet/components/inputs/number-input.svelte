@@ -15,6 +15,8 @@
         max?: number;
         /** The arrow keys' increment */
         step?: number;
+        /** Fits a list row: the height of the row's small buttons, and only as wide as its number */
+        compact?: boolean;
     }
 
     const {
@@ -24,6 +26,7 @@
         min = -Infinity,
         max = Infinity,
         step,
+        compact = false,
         ...rest
     }: NumberInputProps = $props();
 
@@ -51,6 +54,7 @@
 {#if allowDelta}
     <input
         {...rest}
+        class={[rest.class, { compact }]}
         type="text"
         inputmode="numeric"
         role="spinbutton"
@@ -65,6 +69,7 @@
 {:else}
     <input
         {...rest}
+        class={[rest.class, { compact }]}
         type="number"
         min={Number.isFinite(min) ? min : undefined}
         max={Number.isFinite(max) ? max : undefined}
@@ -74,3 +79,17 @@
         onchange={(event) => commit(event.currentTarget, resolve(event.currentTarget.value))}
     />
 {/if}
+
+<style>
+    input.compact {
+        field-sizing: content;
+        width: auto;
+        min-inline-size: calc(1ch + 2 * var(--spacer-4));
+        max-inline-size: 4rem;
+        height: var(--spacer-20);
+        min-height: 0;
+        padding: 0 var(--spacer-4);
+        font-size: inherit;
+        text-align: center;
+    }
+</style>

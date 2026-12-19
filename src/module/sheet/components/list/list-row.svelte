@@ -350,6 +350,7 @@
         padding-inline: var(--_padding-inline);
         /* A list can move the start edge alone, to sit its images against a frame */
         padding-inline-start: var(--list-row-padding-inline-start, var(--_padding-inline));
+        font-size: var(--font-size-13);
 
         .subgrid > & {
             grid-template-columns: subgrid;
@@ -399,6 +400,7 @@
         min-width: 0;
         padding-block: var(--spacer-2);
         padding-inline: 0;
+        font-size: var(--font-size-14);
         text-align: start;
 
         > span:first-child {
