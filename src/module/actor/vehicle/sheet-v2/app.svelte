@@ -1,5 +1,6 @@
 <script lang="ts">
     import EffectsTab from "@actor/sheet/components/effects/effects-tab.svelte";
+    import InventoryTab from "@actor/sheet/components/inventory/inventory-tab.svelte";
     import SheetLayout from "@actor/sheet/components/layout/sheet-layout.svelte";
     import type { SvelteAppProps } from "@module/sheet/mixin.svelte.ts";
     import Header from "./header.svelte";
@@ -28,6 +29,8 @@
         <Details sheet={foundryApp} {data} />
     {:else if activeTab === "actions"}
         <Actions sheet={foundryApp} {data} />
+    {:else if activeTab === "inventory"}
+        <InventoryTab sheet={foundryApp} {data} />
     {:else if activeTab === "description"}
         <Description sheet={foundryApp} {data} />
     {:else if activeTab === "effects"}

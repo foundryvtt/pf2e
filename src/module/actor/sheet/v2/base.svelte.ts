@@ -1,14 +1,15 @@
 import type { ActorPF2e } from "@actor";
+import { iterateAllItems } from "@actor/helpers.ts";
+import { InventorySearch } from "@actor/sheet/components/inventory/search.svelte.ts";
+import { moveItemBetweenActors } from "@actor/sheet/components/inventory/transfer.ts";
 import type { ImageFilePath } from "@common/constants.d.mts";
 import type { Folder } from "@client/documents/_module.d.mts";
-import type { PhysicalItemPF2e } from "@item";
 import { ItemPF2e, SpellPF2e } from "@item";
 import type { EffectTrait } from "@item/abstract-effect/types.ts";
 import { SpellcastingItemCreator } from "@item/consumable/apps/spellcasting-item-creator/app.ts";
 import { spellConsumableCategoriesFor } from "@item/consumable/spell-consumables.ts";
 import { itemIsOfType } from "@item/helpers.ts";
-import { sizeItemForActor, transferCredits } from "@item/physical/helpers.ts";
-import { TradeDialog } from "@module/apps/trade-dialog/app.svelte.ts";
+import { sizeItemForActor } from "@item/physical/helpers.ts";
 import type { DropCanvasItemData } from "@module/canvas/drop-canvas-data.ts";
 import { isDropHandled } from "@module/sheet/drop-target.ts";
 import { eventToRollParams } from "@module/sheet/helpers.ts";
@@ -18,7 +19,6 @@ import { TagSelectorBasic, type SelectableTagField } from "@system/tag-selector/
 import { TextEditorPF2e } from "@system/text-editor.ts";
 import { ErrorPF2e, tupleHasValue } from "@util";
 import * as R from "remeda";
-import { ItemTransferDialog } from "../popups/item-transfer-dialog.ts";
 import { IWREditor } from "../popups/iwr-editor.ts";
 
 /** A tab in the sheet's navigation */
@@ -93,6 +93,15 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
     /** Subclasses define their navigation in the `primary` group */
     static override TABS: Record<string, SheetTabsConfiguration> = {};
 
+    /** Kept on the sheet so the query survives re-renders and tab switches */
+    readonly inventorySearch = new InventorySearch();
+
+    /** The tab showing the inventory, so other tabs skip indexing it. Null when the inventory is always shown. */
+    protected inventoryTab: string | null = "inventory";
+
+    /** Item ids and names last indexed, to skip unchanged re-indexing */
+    #inventorySearchKey = "";
+
     /** Mark unlinked token sheets, which otherwise share the world actor's title */
     override get title(): string {
         const title = super.title;
@@ -111,7 +120,7 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
     }
 
     /** Is the user not an owner, but able to take and deposit items? */
-    protected get isLootSheet(): boolean {
+    get isLootSheet(): boolean {
         return !this.actor.isOwner && this.actor.isLootableBy(game.user);
     }
 
@@ -127,6 +136,7 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
     ): Promise<ActorSheetContextV2<TActor>> {
         const context = (await super._prepareContext(options)) as fa.api.DocumentSheetRenderContext;
         const actor = this.actor;
+        if (this.inventoryTab === null || this.activeTab === this.inventoryTab) this.#indexInventorySearch();
         const permissions: SheetPermissions = {
             editable: this.isEditable,
             owner: actor.isOwner,
@@ -146,6 +156,16 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
                 img: actor.img,
             },
         };
+    }
+
+    #indexInventorySearch(): void {
+        const entries = [...iterateAllItems(this.actor)]
+            .filter((i) => i.isOfType("physical"))
+            .map((i) => ({ id: i.uuid, name: i.name }));
+        const key = entries.map((e) => `${e.id}:${e.name}`).join("|");
+        if (key === this.#inventorySearchKey) return;
+        this.#inventorySearchKey = key;
+        this.inventorySearch.index(entries);
     }
 
     /** Writes go through sheet methods, a submit does nothing */
@@ -229,6 +249,14 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
 
     /** Handle drop data, from the root drop target or a zone inside the sheet */
     async handleDrop(data: Record<string, unknown>, event: DragEvent, context: SheetDropContext = {}): Promise<void> {
+        try {
+            await this.#onDropData(data, event, context);
+        } catch (error) {
+            this.reportError(error);
+        }
+    }
+
+    async #onDropData(data: Record<string, unknown>, event: DragEvent, context: SheetDropContext): Promise<void> {
         const actor = this.actor;
         if (Hooks.call("dropActorSheetData", actor, this, data) === false) return;
 
@@ -271,7 +299,7 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
         if (item.actor?.uuid === this.actor.uuid) return;
 
         if (item.actor && item.isOfType("physical")) {
-            return this.moveItemBetweenActors(event, item, this.actor, context);
+            return moveItemBetweenActors(event, item, this.actor, context);
         }
 
         const actor = this.actor;
@@ -351,80 +379,6 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
     async #createItems(sources: foundry.documents.ItemSource[]): Promise<void> {
         if (!this.actor.isOwner || sources.length === 0) return;
         await this.actor.createEmbeddedDocuments("Item", sources);
-    }
-
-    /** Move a physical item here from another actor, trading or purchasing where that applies */
-    protected async moveItemBetweenActors(
-        event: DragEvent,
-        item: PhysicalItemPF2e,
-        recipient: ActorPF2e,
-        context: SheetDropContext = {},
-    ): Promise<void> {
-        const sourceActor = item.actor;
-        if (!sourceActor) throw ErrorPF2e("Unexpected missing actor");
-        if (await this.#attemptTrade(event, item, recipient)) return;
-
-        const containerId = context.containerId ?? undefined;
-        const stackable = !!recipient.inventory.findStackableItem(item._source, { containerId });
-        const mode = sourceActor.isOfType("loot") && sourceActor.isMerchant ? "purchase" : "move";
-        if (mode === "purchase" && item.isOfType("backpack") && item.contents.size) {
-            ui.notifications.error("PF2E.ErrorMessage.CantPurchaseContainerWithItems", { localize: true });
-            return;
-        }
-
-        const result = await ItemTransferDialog.wait({ item, recipient, lockStack: !stackable, mode });
-        if (!result) return;
-
-        // Moving all of a non-credstick's credits moves the item instead
-        const [resultMode, quantity] =
-            result.mode === "credits" &&
-            item.system.slug !== "credstick" &&
-            result.quantity >= item.system.price.value.credits
-                ? ["move", 1]
-                : [result.mode, result.quantity];
-
-        if (resultMode === "credits") {
-            transferCredits({ targetActor: recipient, item, quantity });
-        } else {
-            sourceActor.transferItemToActor(
-                recipient,
-                item as PhysicalItemPF2e<ActorPF2e>,
-                quantity,
-                containerId,
-                result.newStack,
-                resultMode === "purchase",
-            );
-        }
-    }
-
-    /** Returns whether a trade request was sent, or the trade is blocked by reach */
-    async #attemptTrade(event: DragEvent, item: PhysicalItemPF2e, recipient: ActorPF2e): Promise<boolean> {
-        if (game.user.isGM || recipient.isLootableBy(game.user)) return false;
-        const selfActor = item.actor;
-        if (!selfActor?.isOfType("character", "npc")) return false;
-        const traderUser = game.users
-            .filter((u) => u.active && !u.isSelf && recipient.testUserPermission(u, "OWNER"))
-            .sort((a, b) => Number(a.isGM) - Number(b.isGM))[0];
-
-        const args = {
-            self: { actor: selfActor, item, gift: event.shiftKey },
-            trader: { user: traderUser, actor: recipient },
-        };
-        if (!TradeDialog.canTrade(args)) return false;
-        if (game.pf2e.settings.automation.reachEnforcement.has("merchants")) {
-            const traderTokens = recipient.getActiveTokens(true, false);
-            const selfReach = selfActor.system.attributes.reach.manipulate;
-            const traderReach = args.trader.actor.system.attributes.reach.manipulate;
-            const inReach = selfActor.getActiveTokens(true, false).some((selfToken) =>
-                traderTokens.some((traderToken) => {
-                    const distance = selfToken.distanceTo(traderToken);
-                    return selfReach >= distance && traderReach >= distance;
-                }),
-            );
-            if (!inReach) return true;
-        }
-        TradeDialog.requestTrade(args);
-        return true;
     }
 }
 
