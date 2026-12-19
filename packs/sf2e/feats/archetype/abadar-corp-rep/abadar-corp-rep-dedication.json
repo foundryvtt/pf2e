@@ -31,7 +31,25 @@
         },
         "rules": [
             {
+                "choices": [
+                    {
+                        "label": "PF2E.SpecificLore.Business",
+                        "value": "business-lore"
+                    },
+                    {
+                        "label": "PF2E.SpecificLore.Corporate",
+                        "value": "corporate-lore"
+                    }
+                ],
+                "flag": "corpLore",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Lore"
+            },
+            {
                 "key": "GrantItem",
+                "preselectChoices": {
+                    "lore": "{item|flags.system.rulesSelections.corpLore}"
+                },
                 "uuid": "Compendium.sf2e.feats.Item.Additional Lore"
             }
         ],

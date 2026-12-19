@@ -249,7 +249,8 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
 
         if (selection) {
             this.selection = ruleSource.selection = selection.value;
-            if (selection.custom) {
+            // Keep the label for listed picks too, so it remains if that choice later leaves the list
+            if (this.allowCustom) {
                 ruleSource.customLabel = selection.label;
             } else {
                 delete ruleSource.customLabel;
@@ -262,9 +263,7 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
                 this.actor.flags[SYSTEM_ID][this.flag] = selection.value;
             }
             if (this.allowCustom) {
-                this.item.flags[SYSTEM_ID].rulesSelectionLabels[this.flag] = this.#getSelectionLabel(
-                    selection.custom ? selection.label : null,
-                );
+                this.item.flags[SYSTEM_ID].rulesSelectionLabels[this.flag] = this.#getSelectionLabel(selection.label);
             }
 
             // If the selection is an item UUID, retrieve the item's slug and use that for the roll option instead
@@ -627,7 +626,7 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
         const choice = inflatedChoices.find((c) => R.isDeepEqual(this.selection, c.value));
         if (choice) return choice;
 
-        // A stored typed entry, such as on an item copied from another actor
+        // A stored selection no longer in the list, such as a removed homebrew choice or a copied item
         return this.allowCustom && this.customLabel && typeof this.selection === "string"
             ? { value: this.selection, label: this.customLabel, custom: true }
             : null;
