@@ -693,6 +693,7 @@ const weaponTraits = {
 const preciousMaterials: Record<PreciousMaterialType, string> = {
     abysium: "PF2E.PreciousMaterialAbysium",
     adamantine: "PF2E.PreciousMaterialAdamantine",
+    aucturnite: "PF2E.PreciousMaterialAucturnite",
     "cold-iron": "PF2E.PreciousMaterialColdIron",
     dawnsilver: "PF2E.PreciousMaterialDawnsilver",
     duskwood: "PF2E.PreciousMaterialDuskwood",
