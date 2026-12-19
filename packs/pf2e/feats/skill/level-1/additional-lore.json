@@ -50,14 +50,9 @@
                 "path": "system.skills.{item|flags.system.rulesSelections.lore}",
                 "value": {
                     "attribute": "int",
-                    "label": "{item|flags.system.rulesSelectionLabels.lore}"
+                    "label": "{item|flags.system.rulesSelectionLabels.lore}",
+                    "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
                 }
-            },
-            {
-                "key": "ActiveEffectLike",
-                "mode": "upgrade",
-                "path": "system.skills.{item|flags.system.rulesSelections.lore}.rank",
-                "value": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
         ],
         "traits": {
