@@ -4,6 +4,7 @@ import { LANGUAGES_BY_RARITY } from "@actor/creature/values.ts";
 import { ItemSourcePF2e } from "@item/base/data/index.ts";
 import { itemIsOfType } from "@item/helpers.ts";
 import { ancestryTraits, classTraits } from "@scripts/config/traits.ts";
+import { SPECIFIC_LORE_BY_SYSTEM } from "@scripts/config/specific-lore.ts";
 import { SPELL_CONSUMABLES_BY_SYSTEM } from "@scripts/config/spell-consumables.ts";
 import { objectHasKey, recursiveReplaceString, sluggify } from "@util/misc.ts";
 import fs from "fs";
@@ -374,6 +375,7 @@ for (const contentSystem of contentSystems) {
                             R.mapToObj((l) => [l, `PF2E.Actor.Creature.Language.${l}`]),
                         ),
                     },
+                    specificLore: SPECIFIC_LORE_BY_SYSTEM[contentSystem],
                 },
             },
         },
