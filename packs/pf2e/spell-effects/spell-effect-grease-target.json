@@ -1,0 +1,74 @@
+{
+    "_id": "HoXZUuIjIPARIapt",
+    "img": "systems/pf2e/icons/spells/grease.webp",
+    "name": "Spell Effect: Grease (Target)",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.spells-srd.Item.Grease]</p><ul><li><p><strong>Attended Object</strong> You take a –2 circumstance penalty to all checks that involve using the object.</p></li><li><p><strong>Worn Object</strong> You gain a +2 circumstance bonus to Fortitude saves against attempts to grapple you.</p></li></ul>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+        },
+        "rules": [
+            {
+                "choices": [
+                    {
+                        "label": "PF2E.SpecificRule.SpellEffectGrease.AttendedObject",
+                        "value": "attended"
+                    },
+                    {
+                        "label": "PF2E.SpecificRule.SpellEffectGrease.WornObject",
+                        "value": "worn"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.SpellEffectGrease.Prompt",
+                "rollOption": "grease"
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "grease:attended",
+                    "involves-greased-object"
+                ],
+                "selector": "check",
+                "type": "circumstance",
+                "value": -2
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "action:grapple",
+                    "grease:worn"
+                ],
+                "selector": "fortitude",
+                "slug": "grease-vs-grapple",
+                "type": "circumstance",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
