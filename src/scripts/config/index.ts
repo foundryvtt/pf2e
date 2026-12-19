@@ -301,6 +301,31 @@ const creatureTypes = R.pick(creatureTraits, [
     "undead",
 ]);
 
+const creatureIdentificationSkills: Partial<Record<keyof typeof creatureTraits, string[]>> = {
+    aberration: ["occultism"],
+    animal: ["nature"],
+    astral: ["occultism"],
+    beast: ["arcana", "nature"],
+    celestial: ["religion"],
+    construct: ["arcana", "crafting"],
+    dragon: ["arcana"],
+    dream: ["occultism"],
+    elemental: ["arcana", "nature"],
+    ethereal: ["occultism"],
+    fey: ["nature"],
+    fiend: ["religion"],
+    fungus: ["nature"],
+    humanoid: ["society"],
+    monitor: ["religion"],
+    ooze: ["occultism"],
+    plant: ["nature"],
+    robot: ["computers", "crafting"],
+    shade: ["religion"],
+    spirit: ["occultism"],
+    time: ["occultism"],
+    undead: ["religion"],
+};
+
 const consumableCategories = R.mapToObj(Array.from(CONSUMABLE_CATEGORIES), (c) => [
     c,
     `PF2E.Item.Consumable.Category.${c}`,
@@ -749,6 +774,8 @@ export const PF2ECONFIG = {
     traitsDescriptions: traitDescriptions,
 
     creatureTypes,
+
+    creatureIdentificationSkills,
 
     weaponHands: {
         1: "PF2E.WeaponHands1",

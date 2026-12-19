@@ -71,7 +71,17 @@ class RecallKnowledgeAction extends SingleCheckAction {
             },
             section: "skill",
             slug: "recall-knowledge",
-            statistic: ["arcana", "crafting", "medicine", "nature", "occultism", "religion", "society"],
+            statistic: [
+                "arcana",
+                "computers",
+                "crafting",
+                "medicine",
+                "nature",
+                "occultism",
+                "piloting",
+                "religion",
+                "society",
+            ],
             traits: ["concentrate", "secret"],
         });
     }
