@@ -28,6 +28,9 @@
         "rules": [
             {
                 "key": "GrantItem",
+                "preselectChoices": {
+                    "lore": "leshy-lore"
+                },
                 "uuid": "Compendium.pf2e.feats-srd.Item.Additional Lore"
             },
             {
@@ -41,16 +44,6 @@
                 "mode": "upgrade",
                 "path": "system.skills.stealth.rank",
                 "value": 1
-            },
-            {
-                "key": "ActiveEffectLike",
-                "mode": "override",
-                "path": "system.skills.leshy-lore",
-                "value": {
-                    "attribute": "int",
-                    "label": "{item|name}",
-                    "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
-                }
             }
         ],
         "traits": {
