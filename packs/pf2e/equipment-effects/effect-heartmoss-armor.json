@@ -1,0 +1,117 @@
+{
+    "_id": "gWU4oc7Ca88OXi7X",
+    "img": "icons/magic/nature/root-vine-caduceus-healing.webp",
+    "name": "Effect: Heartmoss - Armor",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.equipment-srd.Item.Heartmoss], @UUID[Compendium.pf2e.equipment-srd.Item.Heartmoss (Greater)], @UUID[Compendium.pf2e.equipment-srd.Item.Heartmoss (Major)]</p>\n<p>You gain resistance to mental damage and a +1 item bonus to saving throws against effects with the emotion trait.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder #202: Severed at the Root"
+        },
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:heartmoss",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Heartmoss"
+                    },
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:heartmoss-greater",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Heartmoss (Greater)"
+                    },
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:heartmoss-major",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Heartmoss (Major)"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
+                "rollOption": "heartmoss"
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:emotion"
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 1
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "heartmoss:heartmoss"
+                ],
+                "type": "mental",
+                "value": 2
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "heartmoss:heartmoss-greater"
+                ],
+                "type": "mental",
+                "value": 5
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "heartmoss:heartmoss-major"
+                ],
+                "type": "mental",
+                "value": 10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

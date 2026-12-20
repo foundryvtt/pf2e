@@ -1,0 +1,95 @@
+{
+    "_id": "eXPID6XV8XgLSZP3",
+    "img": "icons/commodities/biological/eye-lizard-orange-red.webp",
+    "name": "Effect: All-Seeing Eye - Armor",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.equipment-srd.Item.All-Seeing Eye], @UUID[Compendium.pf2e.equipment-srd.Item.All-Seeing Eye (Greater)]</p>\n<p>You gain resistance to damage from illusion effects.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Impossible Magic"
+        },
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:all-seeing-eye",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.All-Seeing Eye"
+                    },
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:all-seeing-eye-greater",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.All-Seeing Eye (Greater)"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
+                "rollOption": "all-seeing-eye"
+            },
+            {
+                "definition": [
+                    "item:trait:illusion"
+                ],
+                "key": "Resistance",
+                "label": "PF2E.IWR.Custom.DamageFromIllusionEffects",
+                "predicate": [
+                    "all-seeing-eye:all-seeing-eye"
+                ],
+                "type": "custom",
+                "value": 2
+            },
+            {
+                "definition": [
+                    "item:trait:illusion"
+                ],
+                "key": "Resistance",
+                "label": "PF2E.IWR.Custom.DamageFromIllusionEffects",
+                "predicate": [
+                    "all-seeing-eye:all-seeing-eye-greater"
+                ],
+                "type": "custom",
+                "value": 4
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
