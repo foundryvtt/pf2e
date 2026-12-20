@@ -23,7 +23,23 @@
             "remaster": true,
             "title": "Starfinder Tech Core"
         },
-        "rules": [],
+        "rules": [
+            {
+                "key": "RollOption",
+                "option": "cartoonish-stretch",
+                "toggleable": true
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "add",
+                "path": "system.attributes.reach.base",
+                "phase": "afterDerived",
+                "predicate": [
+                    "cartoonish-stretch"
+                ],
+                "value": 5
+            }
+        ],
         "traits": {
             "value": []
         }

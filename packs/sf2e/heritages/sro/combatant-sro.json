@@ -17,7 +17,26 @@
             "remaster": true,
             "title": "Starfinder Tech Core"
         },
-        "rules": [],
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "value": "Compendium.sf2e.feats.Item.Armor Proficiency"
+                    },
+                    {
+                        "value": "Compendium.sf2e.feats.Item.Weapon Proficiency"
+                    }
+                ],
+                "flag": "combatantSROFeat",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Feat"
+            },
+            {
+                "key": "GrantItem",
+                "uuid": "{item|flags.system.rulesSelections.combatantSROFeat}"
+            }
+        ],
         "traits": {
             "rarity": "common",
             "value": []

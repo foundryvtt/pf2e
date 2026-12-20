@@ -17,7 +17,45 @@
             "remaster": true,
             "title": "Starfinder Tech Core"
         },
-        "rules": [],
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.Skill.Computers",
+                        "value": "computers"
+                    },
+                    {
+                        "label": "PF2E.Skill.Crafting",
+                        "value": "crafting"
+                    }
+                ],
+                "flag": "repairSROSkill",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Skill",
+                "rollOption": "repair-SRO-skill"
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "upgrade",
+                "path": "system.skills.{item|flags.system.rulesSelections.repairSROSkill}.rank",
+                "value": 1
+            },
+            {
+                "key": "GrantItem",
+                "predicate": [
+                    "repair-SRO-skill:computers"
+                ],
+                "uuid": "Compendium.sf2e.feats.Item.Phreaker"
+            },
+            {
+                "key": "GrantItem",
+                "predicate": [
+                    "repair-SRO-skill:crafting"
+                ],
+                "uuid": "Compendium.sf2e.feats.Item.Quick Repair"
+            }
+        ],
         "traits": {
             "rarity": "common",
             "value": []
