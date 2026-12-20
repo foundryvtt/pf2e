@@ -50,6 +50,7 @@ import {
 } from "./damage.ts";
 import { immunityTypes, resistanceTypes, weaknessTypes } from "./iwr.ts";
 import { SPELL_CONSUMABLES_BY_SYSTEM } from "./spell-consumables.ts";
+import { SPECIFIC_LORE, SPECIFIC_LORE_BY_SYSTEM } from "./specific-lore.ts";
 import {
     actionTraits,
     ancestryTraits,
@@ -194,6 +195,8 @@ const weaponCategories: Record<WeaponCategory, string> = {
     advanced: "PF2E.WeaponTypeAdvanced",
     unarmed: "PF2E.WeaponTypeUnarmed",
 };
+
+const specificLore: Record<string, string> = { ...SPECIFIC_LORE, ...SPECIFIC_LORE_BY_SYSTEM[SYSTEM_ID] };
 
 const baseArmorTypes = R.mapValues(EN_JSON.PF2E.Item.Armor.Base, (_v, slug) => `PF2E.Item.Armor.Base.${slug}`);
 const baseShieldTypes = R.mapValues(EN_JSON.PF2E.Item.Shield.Base, (_v, slug) => `PF2E.Item.Shield.Base.${slug}`);
@@ -849,6 +852,8 @@ export const PF2ECONFIG = {
     ammoTypes,
 
     skills: Object.freeze(skills),
+
+    specificLore,
 
     featCategories,
 

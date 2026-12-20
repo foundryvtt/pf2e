@@ -68,6 +68,19 @@ const WEAPON_MATERIAL_VALUATION_DATA: MaterialValuationData = {
             rarity: "uncommon",
         },
     },
+    aucturnite: {
+        low: null,
+        standard: {
+            level: 11,
+            price: 920,
+            rarity: "rare",
+        },
+        high: {
+            level: 17,
+            price: 9600,
+            rarity: "rare",
+        },
+    },
     "cold-iron": {
         low: {
             level: 2,

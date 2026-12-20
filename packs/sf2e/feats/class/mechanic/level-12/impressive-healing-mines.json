@@ -12,7 +12,7 @@
         },
         "category": "class",
         "description": {
-            "value": "<p>You've greatly improved the effectiveness of your healing mines. Whenever you apply the healing mines mod, rather than creatures in the area regaining a number of Hit Points equal to the mine's number of damage dice + your Intelligence modifier, creatures in the area regain 1d6 healing Hit Points per the mine's number of damage dice + your Intelligence modifier.</p>"
+            "value": "<p>You've greatly improved the effectiveness of your healing mines. Whenever you apply the healing mines mod, rather than creatures in the area regaining a number of Hit Points equal to the mine's number of damage dice + your Intelligence modifier, creatures in the area regain 1d6 healing Hit Points per the mine's number of damage dice + your Intelligence modifier (@Damage[(((floor((@actor.level -1)/2)+2)d6)+@actor.abilities.int.mod)[healing]]).</p>"
         },
         "level": {
             "value": 12
@@ -29,7 +29,18 @@
             "remaster": true,
             "title": "Starfinder Tech Core"
         },
-        "rules": [],
+        "rules": [
+            {
+                "itemType": "action",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "item:slug:modify"
+                ],
+                "property": "other-tags",
+                "value": "impressive-healing-mines"
+            }
+        ],
         "subfeatures": {
             "proficiencies": {},
             "senses": {},
