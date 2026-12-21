@@ -65,12 +65,8 @@ class AELikeRuleElement<TSchema extends AELikeSchema> extends RuleElement<TSchem
     #pathIsValid(path: string): boolean {
         const actor = this.item.actor;
         const parts = path.split(".");
-        if (parts.length === 0 || parts[0] === "data" || parts.includes("null")) {
-            return false;
-        }
-        if (parts[0] === "flags") {
-            return parts.length > 2;
-        }
+        if (parts[0] === "data" || parts.includes("") || parts.includes("null")) return false;
+        if (parts[0] === "flags") return parts.length > 2;
         return (
             fu.hasProperty(actor, path) ||
             fu.hasProperty(actor, parts.slice(0, -1).join(".")) ||
