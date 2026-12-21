@@ -1,5 +1,5 @@
 import { resetActors } from "@actor/helpers.ts";
-import { ActorSheetPF2e } from "@actor/sheet/base.ts";
+import { openActorSheets } from "@actor/sheet/open-sheets.ts";
 import { ItemSheetPF2e, type ItemPF2e } from "@item";
 import { StatusEffects } from "@module/canvas/status-effects.ts";
 import { MigrationRunner } from "@module/migration/runner/index.ts";
@@ -55,9 +55,7 @@ export function registerSettings(): void {
             doubledice: "PF2E.SETTINGS.CritRule.Choices.Doubledice",
         },
         onChange: () => {
-            for (const sheet of Object.values(ui.windows).filter((w) => w instanceof ActorSheetPF2e)) {
-                sheet.render();
-            }
+            for (const sheet of openActorSheets()) sheet.render();
         },
     });
 

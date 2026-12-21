@@ -87,6 +87,14 @@ function SvelteApplicationMixin<
             svelte.flushSync();
         }
 
+        /** Whole pixels: fractional drag deltas would re-round the content's subpixel offsets as the window moves */
+        protected override _updatePosition(position: fa.ApplicationPosition): fa.ApplicationPosition {
+            const updated = super._updatePosition(position);
+            updated.left = Math.round(updated.left);
+            updated.top = Math.round(updated.top);
+            return updated;
+        }
+
         protected override _onClose(options: fa.ApplicationClosingOptions): void {
             super._onClose(options);
             svelte.unmount(this.#mount);

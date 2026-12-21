@@ -7,6 +7,7 @@ import { resetActors } from "@actor/helpers.ts";
 import { LootSystemData } from "@actor/loot/data.ts";
 import { PartySystemData } from "@actor/party/data.ts";
 import { ActorSheetPF2e } from "@actor/sheet/base.ts";
+import { ActorSheetPF2eV2 } from "@actor/sheet/v2/base.svelte.ts";
 import { VehicleSystemData } from "@actor/vehicle/data.ts";
 import { ItemProxyPF2e } from "@item";
 import { AbilitySystemData } from "@item/ability/index.ts";
@@ -301,7 +302,7 @@ export class Load {
         function rerenderApps(path: string): void {
             const apps = [...Object.values(ui.windows), ...foundry.applications.instances.values()];
             for (const app of apps) {
-                if (path.endsWith(".json") && app instanceof ActorSheetPF2e) {
+                if (path.endsWith(".json") && (app instanceof ActorSheetPF2e || app instanceof ActorSheetPF2eV2)) {
                     resetActors([app.actor]);
                 } else {
                     app.render();
