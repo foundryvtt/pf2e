@@ -48,7 +48,7 @@ class EffectPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ab
      *  Does not check the validity or existence of the tracked token
      */
     get hasTokenMark(): boolean {
-        return this.rules.some((r) => r instanceof TokenMarkRuleElement && r.uuid !== null);
+        return this.rules.some((r) => r instanceof TokenMarkRuleElement && !r.ignored && r.uuid !== null);
     }
 
     override prepareBaseData(): void {

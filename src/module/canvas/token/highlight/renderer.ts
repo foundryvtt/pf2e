@@ -154,7 +154,8 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
             return;
         }
         const tokenMarks = item.rules.filter((r) => r instanceof TokenMarkRuleElement);
-        if (tokenMarks.length === 0) return;
+        if (!item?.isOfType("effect") || !item.hasTokenMark) return;
+        const tokenMarks = item.rules.filter((r) => r instanceof TokenMarkRuleElement);
         this.#effectId = id;
 
         // If this effect's animation is already running, no need to do anything anymore
@@ -200,8 +201,7 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
                 if (alpha.alpha <= 0) {
                     canvas.app.ticker.remove(animation, this);
                     this.animations.delete(id);
-                    this.container.removeChild(g);
-                    g.destroy({ children: true });
+                    if (!g.destroyed) g.destroy({ children: true });
                 }
             }
         };
