@@ -32,10 +32,13 @@
                         "predicate": [
                             "target:effect:hunting-partner"
                         ],
-                        "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Foeseeker Stance"
+                        "uuid": "Compendium.pf2e.feat-effects.Item.Stance: Foeseeker Stance"
                     }
                 ],
                 "key": "Aura",
+                "predicate": [
+                    "self:signature:{item|origin.signature}"
+                ],
                 "radius": 60,
                 "slug": "foeseeker-stance",
                 "traits": [
@@ -56,7 +59,7 @@
                     }
                 ],
                 "selector": "ranged-attack-roll",
-                "text": "Your ranged attacks ignore concealment and cover from natural sources, such as foliage or mist.",
+                "text": "PF2E.SpecificRule.WildHunter.FoeseekerStance.CoverNote",
                 "title": "{item|name}"
             },
             {
@@ -66,10 +69,15 @@
                 ],
                 "predicate": [
                     "critical-specialization",
-                    "item:group:bow"
+                    {
+                        "or": [
+                            "item:group:bow",
+                            "item:slug:spike-launcher"
+                        ]
+                    }
                 ],
                 "selector": "strike-damage",
-                "text": "You apply the bow's critical specialization effect even if the creature isn't adjacent to a surface or would otherwise be immune due to being incorporeal or liquid.",
+                "text": "PF2E.SpecificRule.WildHunter.FoeseekerStance.CritSpecNote",
                 "title": "{item|name}"
             }
         ],
