@@ -64,13 +64,17 @@ class AELikeRuleElement<TSchema extends AELikeSchema> extends RuleElement<TSchem
 
     #pathIsValid(path: string): boolean {
         const actor = this.item.actor;
+        const parts = path.split(".");
+        if (parts.length === 0 || parts[0] === "data" || parts.includes("null")) {
+            return false;
+        }
+        if (parts[0] === "flags") {
+            return parts.length > 2;
+        }
         return (
-            !path.startsWith("data.") &&
-            !/\bnull\b/.test(path) &&
-            (path.startsWith("flags.") ||
-                [path, path.replace(/\.[-\p{L}\d]+$/u, ""), path.replace(/\.?[-\p{L}\d]+\.[-\p{L}\d]+$/u, "")].some(
-                    (path) => fu.getProperty(actor, path) !== undefined,
-                ))
+            fu.hasProperty(actor, path) ||
+            fu.hasProperty(actor, parts.slice(0, -1).join(".")) ||
+            fu.hasProperty(actor, parts.slice(0, -2).join("."))
         );
     }
 
