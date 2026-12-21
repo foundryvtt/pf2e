@@ -68,7 +68,7 @@ class AELikeRuleElement<TSchema extends AELikeSchema> extends RuleElement<TSchem
             !path.startsWith("data.") &&
             !/\bnull\b/.test(path) &&
             (path.startsWith("flags.") ||
-                [path, path.replace(/\.[-\w]+$/, ""), path.replace(/\.?[-\w]+\.[-\w]+$/, "")].some(
+                [path, path.replace(/\.[-\p{L}\d]+$/u, ""), path.replace(/\.?[-\p{L}\d]+\.[-\p{L}\d]+$/u, "")].some(
                     (path) => fu.getProperty(actor, path) !== undefined,
                 ))
         );
