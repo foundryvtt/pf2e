@@ -25,11 +25,12 @@
             {
                 "key": "FlatModifier",
                 "predicate": [
-                    "item:trait:auditory"
+                    "item:trait:auditory",
+                    {
+                        "not": "check:type:saving-throw"
+                    }
                 ],
-                "selector": [
-                    "check"
-                ],
+                "selector": "check",
                 "type": "circumstance",
                 "value": -2
             }
