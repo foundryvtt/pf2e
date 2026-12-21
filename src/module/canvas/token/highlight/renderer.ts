@@ -150,12 +150,10 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
 
         // Check if the item with this id is on the token actor, it's an effect, and has TokenMark rules
         const item = this.token.actor?.items.get(id);
-        if (!item?.isOfType("effect")) {
-            return;
-        }
-        const tokenMarks = item.rules.filter((r) => r instanceof TokenMarkRuleElement);
         if (!item?.isOfType("effect") || !item.hasTokenMark) return;
-        const tokenMarks = item.rules.filter((r) => r instanceof TokenMarkRuleElement);
+        const tokenMarks = item.rules.filter(
+            (r): r is TokenMarkRuleElement => r instanceof TokenMarkRuleElement && !r.ignored,
+        );
         this.#effectId = id;
 
         // If this effect's animation is already running, no need to do anything anymore
