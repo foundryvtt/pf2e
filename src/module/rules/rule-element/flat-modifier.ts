@@ -39,7 +39,7 @@ class FlatModifierRuleElement extends RuleElement<FlatModifierSchema> {
                 this.slug = this.ability;
                 this.label = CONFIG.PF2E.abilities[this.ability];
                 // As a resolvable since ability modifiers aren't yet set for PCs
-                this.value = `@actor.abilities.${source.ability}.mod`;
+                this.value = `@actor.abilities.${this.ability}.mod`;
             }
         }
 

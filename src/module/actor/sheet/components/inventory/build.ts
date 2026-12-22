@@ -87,7 +87,7 @@ function buildInventory(actor: ActorPF2e, options: BuildInventoryOptions = {}): 
             container: item.isOfType("backpack")
                 ? {
                       collapsed: item.isCollapsed,
-                      capacity: `${item.capacity.value} / ${item.capacity.max}`,
+                      capacity: `${item.capacity.value.toString()} / ${item.capacity.max.toString()}`,
                       percentFull: item.percentFull,
                   }
                 : null,

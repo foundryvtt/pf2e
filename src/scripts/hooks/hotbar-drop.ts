@@ -32,7 +32,7 @@ export class HotbarDrop {
                         : typeof data.actorId === "string"
                           ? `Actor.${data.actorId}.Item`
                           : "Item";
-                const item = await fromUuid(uuid ?? `${prefix}.${itemId}`);
+                const item = await fromUuid(uuid ?? `${prefix}.${String(itemId)}`);
                 if (!(item instanceof ItemPF2e)) return;
 
                 if (item.isOfType("condition", "effect")) {

@@ -210,7 +210,7 @@ class AELikeRuleElement<TSchema extends AELikeSchema> extends RuleElement<TSchem
                 if (merge && R.isObjectType(current) && R.isObjectType(change)) {
                     return fu.mergeObject(current, change);
                 } else if (!isOverridable) {
-                    const message = `${change} cannot override ${current}`;
+                    const message = `value of type ${typeof change} cannot override one of type ${typeof current}`;
                     return new DataModelValidationFailure(message, { invalidValue: change });
                 }
                 return change;

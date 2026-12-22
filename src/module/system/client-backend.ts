@@ -38,7 +38,7 @@ class ClientDatabaseBackendPF2e extends foundry.data.ClientDatabaseBackend {
                 .map(async (data) => {
                     // Ensure compendium source is populated if appropriate
                     if (R.isPlainObject((data._stats ??= {})) && operation.pack) {
-                        data._stats.compendiumSource = `Compendium.${operation.pack}.${type}.${data._id}`;
+                        data._stats.compendiumSource = `Compendium.${operation.pack}.${type}.${String(data._id)}`;
                     }
                     const document = documentClass.fromSource(data, { pack: operation.pack }) as ActorPF2e | ItemPF2e;
                     const migrations = MigrationList.constructFromVersion(document.schemaVersion);

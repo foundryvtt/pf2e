@@ -186,7 +186,9 @@ class LaxArrayField<
                 const model = options?.model;
                 const messageParts =
                     model instanceof foundry.abstract.Document && "name" in model._source
-                        ? [`${model._source.name} (${model.uuid}): element-validation failure at ${this.fieldPath}`]
+                        ? [
+                              `${String(model._source.name)} (${model.uuid}): element-validation failure at ${this.fieldPath}`,
+                          ]
                         : null;
                 for (const elementFailure of failure.elements) {
                     value.splice(Number(elementFailure.id), 1);
@@ -252,7 +254,7 @@ class AnyChoiceField<
     protected override _validateType(value: unknown): void {
         if (this.options.nullable && value === null) return;
         if (!tupleHasValue(this.choices, value)) {
-            throw new Error(`${value} is not a valid choice`);
+            throw new Error(`${JSON.stringify(value)} is not a valid choice`);
         }
     }
 

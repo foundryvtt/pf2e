@@ -94,11 +94,12 @@ class DamageAlterationRuleElement extends RuleElement<DamageAlterationSchema> {
                 (Array.isArray(resolved) && resolved.every((t) => typeof t === "string" && t === sluggify(t))),
         };
         if (!isValid[this.property]) {
+            const received = JSON.stringify(resolved);
             const message = {
-                "damage-type": `value: must be a damage type (resolved to ${resolved})`,
-                "dice-faces": `value: must be one of 4, 6, 8, 10, and 12 (resolved to ${resolved})`,
-                "dice-number": `value: must be a positive integer less than 100 (resolved to ${resolved})`,
-                tags: `value: must be a slug or array of slugs (resolved to ${resolved})`,
+                "damage-type": `value: must be a damage type (resolved to ${received})`,
+                "dice-faces": `value: must be one of 4, 6, 8, 10, and 12 (resolved to ${received})`,
+                "dice-number": `value: must be a positive integer less than 100 (resolved to ${received})`,
+                tags: `value: must be a slug or array of slugs (resolved to ${received})`,
             };
             this.failValidation(message[this.property]);
             return null;

@@ -49,7 +49,7 @@ function createBulkPerLabel(item: PhysicalItemPF2e): string {
         ? item.system.quantity === 1
             ? item.bulk.toString()
             : new Bulk(item.system.bulk.value).toString()
-        : `${new Bulk(item.system.bulk.value)} / ${item.system.bulk.per}`;
+        : `${new Bulk(item.system.bulk.value).toString()} / ${item.system.bulk.per}`;
 }
 
 /** Returns a sense list with all redundant senses removed (such as low light vision on actors with darkvision) */
