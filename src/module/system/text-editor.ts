@@ -959,7 +959,7 @@ async function augmentInlineDamageRoll(
         if (!firstBase) return null;
 
         // Increase or decrease the first instance of damage by 2 or 4 if elite or weak
-        if (actor?.isOfType("npc") && (actor.isElite || actor.isWeak)) {
+        if (!immutable && actor?.isOfType("npc") && (actor.isElite || actor.isWeak)) {
             const value = rollOptions.has("item:frequency:limited") ? 4 : 2;
             firstBase.terms?.push({ dice: null, modifier: actor.isElite ? value : -value });
         }
