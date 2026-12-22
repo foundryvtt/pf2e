@@ -66,9 +66,7 @@
                 data-tooltip-direction="UP"
                 onclick={() => select(tab.id)}
             >
-                {#if tab.glyph}
-                    <span class="action-glyph" aria-hidden="true">{tab.glyph}</span>
-                {:else if tab.icon}
+                {#if tab.icon}
                     <i class={tab.icon} aria-hidden="true"></i>
                 {/if}
             </button>

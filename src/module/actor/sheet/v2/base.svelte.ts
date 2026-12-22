@@ -25,10 +25,8 @@ import { IWREditor } from "../popups/iwr-editor.ts";
 interface SheetTabData {
     id: string;
     label: string;
-    /** A Font Awesome icon class */
+    /** A Font Awesome icon class, or `action-glyph` for the one-action glyph */
     icon?: string;
-    /** Action glyph text, shown instead of an icon */
-    glyph?: string;
 }
 
 interface SheetTabsConfiguration extends fa.ApplicationTabsConfiguration {

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import EffectsTab from "@actor/sheet/components/effects/effects-tab.svelte";
     import SheetLayout from "@actor/sheet/components/layout/sheet-layout.svelte";
     import type { SvelteAppProps } from "@module/sheet/mixin.svelte.ts";
     import Header from "./header.svelte";
@@ -29,6 +30,8 @@
         <Actions sheet={foundryApp} {data} />
     {:else if activeTab === "description"}
         <Description sheet={foundryApp} {data} />
+    {:else if activeTab === "effects"}
+        <EffectsTab sheet={foundryApp} {data} />
     {/if}
 </SheetLayout>
 

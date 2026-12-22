@@ -1,6 +1,7 @@
 import type { ActorPF2e } from "@actor";
 import type { HandlebarsRenderOptions } from "@client/applications/api/handlebars-application.d.mts";
 import { AbstractEffectPF2e, AfflictionPF2e, ConditionPF2e, EffectPF2e } from "@item";
+import { remainingDurationLabel } from "@item/abstract-effect/helpers.ts";
 import { PersistentDamageEditor } from "@item/condition/persistent-damage-editor.ts";
 import { createTooltipListener } from "@module/sheet/helpers.ts";
 import type { TokenDocumentPF2e } from "@scene/token-document/document.ts";
@@ -88,83 +89,12 @@ export class EffectsPanel extends fa.api.HandlebarsApplicationMixin(fa.api.Appli
         };
     }
 
-    #getRemainingDurationLabel(effect: EffectPF2e): string {
-        const system = effect.system;
-        if (effect.totalDuration === Infinity) {
-            if (system.duration.unit === "encounter") {
-                return system.expired ? _loc("PF2E.EffectPanel.Expired") : _loc("PF2E.EffectPanel.UntilEncounterEnds");
-            } else {
-                return _loc("PF2E.EffectPanel.UnlimitedDuration");
-            }
-        } else if (system.expired) {
-            return _loc("PF2E.EffectPanel.Expired");
-        }
-
-        const remaining = effect.remainingDuration.remaining;
-        const initiative = system.start.initiative ?? 0;
-        const expiry = system.duration.expiry;
-
-        if (remaining >= 63_072_000) {
-            // two years
-            return _loc("PF2E.EffectPanel.RemainingDuration.MultipleYears", {
-                years: Math.floor(remaining / 31_536_000),
-            });
-        } else if (remaining >= 31_536_000) {
-            // one year
-            return _loc("PF2E.EffectPanel.RemainingDuration.SingleYear");
-        } else if (remaining >= 1_209_600) {
-            // two weeks
-            return _loc("PF2E.EffectPanel.RemainingDuration.MultipleWeeks", {
-                weeks: Math.floor(remaining / 604_800),
-            });
-        } else if (remaining > 604_800) {
-            // one week
-            return _loc("PF2E.EffectPanel.RemainingDuration.SingleWeek");
-        } else if (remaining >= 172_800) {
-            // two days
-            return _loc("PF2E.EffectPanel.RemainingDuration.MultipleDays", {
-                days: Math.floor(remaining / 86_400),
-            });
-        } else if (remaining > 7_200) {
-            // two hours
-            return _loc("PF2E.EffectPanel.RemainingDuration.MultipleHours", {
-                hours: Math.floor(remaining / 3_600),
-            });
-        } else if (remaining > 120) {
-            // two minutes
-            return _loc("PF2E.EffectPanel.RemainingDuration.MultipleMinutes", {
-                minutes: Math.floor(remaining / 60),
-            });
-        } else if (remaining >= 12) {
-            // two rounds
-            return _loc("PF2E.EffectPanel.RemainingDuration.MultipleRounds", {
-                rounds: Math.floor(remaining / 6),
-            });
-        } else if (remaining >= 6) {
-            // one round
-            return _loc("PF2E.EffectPanel.RemainingDuration.SingleRound");
-        } else if (remaining >= 2) {
-            // two seconds
-            return _loc("PF2E.EffectPanel.RemainingDuration.MultipleSeconds", { seconds: remaining });
-        } else if (remaining === 1) {
-            // one second
-            return _loc("PF2E.EffectPanel.RemainingDuration.SingleSecond");
-        } else {
-            // zero rounds
-            const key =
-                expiry === "turn-end"
-                    ? "PF2E.EffectPanel.RemainingDuration.ZeroRoundsExpireTurnEnd"
-                    : "PF2E.EffectPanel.RemainingDuration.ZeroRoundsExpireTurnStart";
-            return _loc(key, { initiative });
-        }
-    }
-
     async #getViewData(effects: AfflictionPF2e[] | EffectPF2e[] | ConditionPF2e[]): Promise<EffectViewData[]> {
         return await Promise.all(
             effects.map(async (effect) => ({
                 effect,
                 description: (await effect.getDescription()).value,
-                remaining: effect instanceof EffectPF2e ? this.#getRemainingDurationLabel(effect) : null,
+                remaining: effect instanceof EffectPF2e ? remainingDurationLabel(effect) : null,
             })),
         );
     }
