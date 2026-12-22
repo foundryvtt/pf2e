@@ -1,0 +1,31 @@
+{
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": ["**/*.json"],
+        // Fits journals/archetypes.json (1.4 MB), files over the limit get skipped
+        "maxSize": 2097152
+    },
+    "formatter": {
+        "enabled": false
+    },
+    "assist": {
+        "enabled": false
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "suspicious": {
+                "noEmptyObjectKeys": "error"
+            },
+            "nursery": {
+                "noJsonUnsafeValues": "error"
+            }
+        }
+    }
+}

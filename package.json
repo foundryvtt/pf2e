@@ -18,12 +18,12 @@
         "pretest": "pnpm lint",
         "test": "vitest run",
         "migrate": "tsx ./build/run-migration.ts",
-        "lint": "pnpm run --no-bail \"/^lint:(?:oxlint|eslint|oxfmt|stylelint)$/\"",
+        "lint": "pnpm run --no-bail \"/^lint:(?:oxlint|biome|oxfmt|stylelint)$/\"",
         "lint:oxlint": "oxlint",
-        "lint:eslint": "eslint --cache",
+        "lint:biome": "biome lint",
         "lint:oxfmt": "oxfmt --check src/styles \"src/**/*.svelte\" \"**/*.{ts,mts}\"",
         "lint:stylelint": "stylelint --cache \"src/**/*.{css,svelte}\"",
-        "lint:fix": "oxlint --fix && eslint --cache --fix && stylelint --cache --fix \"src/**/*.{css,svelte}\" && oxfmt src/styles \"src/**/*.svelte\" \"**/*.{ts,mts}\""
+        "lint:fix": "oxlint --fix && biome lint --write && stylelint --cache --fix \"src/**/*.{css,svelte}\" && oxfmt src/styles \"src/**/*.svelte\" \"**/*.{ts,mts}\""
     },
     "author": "The (P|S)F2E System Developers",
     "license": "Apache-2.0",
@@ -36,7 +36,7 @@
     },
     "packageManager": "pnpm@12.30.1",
     "devDependencies": {
-        "@eslint/json": "^2.1.2",
+        "@biomejs/biome": "^2.6.11",
         "@oxlint/plugins": "1.98.0",
         "@pixi/basis": "7.4.3",
         "@pixi/graphics-smooth": "1.1.1",
@@ -57,7 +57,6 @@
         "@types/yargs": "^17.0.35",
         "abstract-level": "^3.1.1",
         "classic-level": "^3.0.0",
-        "eslint": "^10.17.0",
         "fs-extra": "^11.4.1",
         "glob": "^15.0.7",
         "gsap": "3.11.5",
