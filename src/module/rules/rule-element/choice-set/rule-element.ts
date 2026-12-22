@@ -63,6 +63,10 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
             this.failValidation("`allowCustom` can't be combined with item choices or `allowedDrops`");
             return;
         }
+        if (this.#hasUnlabeledChoices()) {
+            this.failValidation("every choice must have a `label` unless all are item UUIDs");
+            return;
+        }
 
         this.flag = this.#setDefaultFlag(this);
         this.selection =
@@ -209,7 +213,7 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
 
         // If this choice set is on a suppressed item, skip
         if (this.item.isOfType("feat") && this.item.suppressed) return;
-        if (this.allowCustom && this.#hasItemChoices()) {
+        if ((this.allowCustom && this.#hasItemChoices()) || this.#hasUnlabeledChoices()) {
             ruleSource.ignored = true;
             return;
         }
@@ -566,6 +570,15 @@ class ChoiceSetRuleElement extends RuleElement<ChoiceSetSchema> {
         if (this.allowedDrops) return true;
         if (Array.isArray(choices)) return choices.some((c) => UUIDUtils.isItemUUID(c.value));
         return R.isObjectType(choices) && !choices.config;
+    }
+
+    /** Whether any choice in an array is missing a label it needs */
+    #hasUnlabeledChoices(): boolean {
+        const choices = this.choices;
+        // Item UUIDs get their labels from the items
+        if (!Array.isArray(choices) || choices.every((c) => UUIDUtils.isItemUUID(c.value))) return false;
+        // Object values are usually narrowed to one by predicate and never shown
+        return choices.some((c) => typeof c.label !== "string" && !R.isPlainObject(c.value));
     }
 
     /** Array or config choices before predicate filtering and localization */
