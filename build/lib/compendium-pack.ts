@@ -29,6 +29,9 @@ interface PackMetadata {
     type: CompendiumDocumentType;
 }
 
+/** Document type, then pack ID, then document name and ID */
+type NamesToIdsExport = [string, [string, [string, string][]][]][];
+
 /** A rule element, possibly an Aura, ChoiceSet, GrantItem */
 interface REMaybeWithUUIDs extends RuleElementSource {
     effects?: unknown[];
@@ -202,6 +205,23 @@ class CompendiumPack {
         Macro: new Map(),
         RollTable: new Map(),
     };
+
+    /** Document names and IDs of the packs loaded in this thread, in a form that can be posted to another */
+    static exportNamesToIds(): NamesToIdsExport {
+        return Object.entries(CompendiumPack.#namesToIds).map(([docType, packs]) => [
+            docType,
+            [...(packs ?? [])].map(([packId, names]) => [packId, [...names]]),
+        ]);
+    }
+
+    static importNamesToIds(data: NamesToIdsExport): void {
+        for (const [docType, packs] of data) {
+            const packMaps = (CompendiumPack.#namesToIds[docType] ??= new Map());
+            for (const [packId, names] of packs) {
+                packMaps.set(packId, new Map(names));
+            }
+        }
+    }
 
     get packsMetadata(): PackMetadata[] {
         return (this.#packsMetadata ??= JSON.parse(fs.readFileSync(`system.${this.systemId}.json`, "utf-8")).packs);
@@ -590,4 +610,4 @@ interface ConvertUUIDOptions {
 }
 
 export { CompendiumPack, PackError, isActorSource, isItemSource };
-export type { PackMetadata, REMaybeWithUUIDs };
+export type { NamesToIdsExport, PackMetadata, REMaybeWithUUIDs };
