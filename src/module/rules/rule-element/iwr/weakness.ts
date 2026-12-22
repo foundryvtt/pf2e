@@ -39,7 +39,7 @@ class WeaknessRuleElement extends IWRRuleElement<WeaknessRuleSchema> {
 
         const weaknesses = this.property;
 
-        for (const weaknessType of [...this.type]) {
+        for (const weaknessType of this.type.slice()) {
             const current = weaknesses.find(
                 (w) =>
                     w.type === weaknessType &&

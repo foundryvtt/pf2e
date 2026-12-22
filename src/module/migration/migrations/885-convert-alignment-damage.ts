@@ -59,7 +59,7 @@ export class Migration885ConvertAlignmentDamage extends MigrationBase {
 
         for (const key of iwrKeys) {
             iwr[key] = iwr[key]?.filter((i) => !["chaotic", "lawful"].includes(i.type));
-            for (const obj of [...(iwr[key] ?? [])]) {
+            for (const obj of iwr[key]?.slice() ?? []) {
                 obj.type = obj.type.replace("good", "holy").replace("evil", "unholy");
                 obj.exceptions = obj.exceptions
                     ?.filter((e) => R.isPlainObject(e) || (typeof e === "string" && !["chaotic", "lawful"].includes(e)))

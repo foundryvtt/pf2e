@@ -628,7 +628,7 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
         const sources = data.map((d) => (d instanceof ActorPF2e ? d.toObject() : d));
 
         // Set additional defaults, some according to actor type
-        for (const source of [...sources]) {
+        for (const source of sources) {
             const linkable = SIZE_LINKABLE_ACTOR_TYPES.has(source.type);
             const linkToActorSize = linkable && (source.prototypeToken?.flags?.pf2e?.linkToActorSize ?? true);
             const autoscale =

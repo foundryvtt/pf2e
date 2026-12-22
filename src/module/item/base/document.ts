@@ -640,7 +640,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
         );
 
         // Migrate source in case of importing from an old compendium
-        for (const source of [...sources]) {
+        for (const source of sources) {
             source.effects = []; // Never
 
             if (source.type === "spellcastingEntry" || R.isEmpty(R.pick(source, ["flags", "system"]))) {
@@ -727,7 +727,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
 
             // If any item we plan to add will add new items (such as ABC items), add those too
             // When this occurs, keepId is switched on.
-            for (const item of [...items]) {
+            for (const item of items.slice()) {
                 const grants = await getSimpleGrants(item);
                 if (grants.length) {
                     operation.keepId = true;
@@ -743,7 +743,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
 
         // Process item preCreate rules for all items that are going to be added
         // This may add additional items (such as via GrantItem)
-        for (const item of [...items]) {
+        for (const item of items.slice()) {
             // Pre-load this item's self: roll options for predication by preCreate rule elements
             item.prepareActorData?.();
             const rules = item.prepareRuleElements({ suppressWarnings: true });
@@ -817,7 +817,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
             }
 
             // Run RE pre-delete callbacks
-            for (const item of [...items]) {
+            for (const item of items.slice()) {
                 for (const rule of item.rules) {
                     await rule.preDelete?.({ pendingItems: items, operation });
                 }

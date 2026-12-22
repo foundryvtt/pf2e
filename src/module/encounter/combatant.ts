@@ -34,7 +34,7 @@ class CombatantPF2e<
         data: (CombatantPF2e | PreCreate<CombatantSource>)[],
         operation: Partial<DatabaseCreateOperation<EncounterPF2e | null>>,
     ): void {
-        for (const datum of [...data]) {
+        for (const datum of data.slice()) {
             const actor = game.actors.get(datum.actorId ?? "");
             const scene = game.scenes.get(datum.sceneId ?? "");
             if (!scene || !actor?.isOfType("party")) continue;

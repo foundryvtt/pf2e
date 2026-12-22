@@ -614,7 +614,11 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
                 actor,
                 item,
                 inlineLabel,
-                params: { ...params, ...{ type, adjustment: adjustments[i] } },
+                params: {
+                    ...params,
+                    type,
+                    adjustment: adjustments[i],
+                },
             }),
         );
         if (buttons.length === 1) {

@@ -98,7 +98,7 @@ export class Migration916NewPCToys extends MigrationBase {
             const rule = { key: "ActiveEffectLike", mode: "override", path, value: 1 };
             source.system.rules.push(rule);
         } else if (slug === "inventor-dedication" && !source.system.rules.some((r) => r.key === "Note")) {
-            source.system.rules.push(...[this.#explodeAELike, ...this.#unstableCheckNotes]);
+            source.system.rules.push(this.#explodeAELike, ...this.#unstableCheckNotes);
         } else if (slug === "megaton-strike") {
             const rules = [
                 {
