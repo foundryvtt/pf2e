@@ -32,6 +32,9 @@
         "rules": [
             {
                 "key": "GrantItem",
+                "preselectChoices": {
+                    "lore": "hell-lore"
+                },
                 "uuid": "Compendium.pf2e.feats-srd.Item.Additional Lore"
             },
             {
@@ -50,16 +53,6 @@
                 "key": "Resistance",
                 "type": "mental",
                 "value": "@actor.flags.system.hellknightArchetype.featCount + 1"
-            },
-            {
-                "key": "ActiveEffectLike",
-                "mode": "override",
-                "path": "system.skills.hell-lore",
-                "value": {
-                    "attribute": "int",
-                    "label": "PF2E.SpecificLore.Hell",
-                    "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
-                }
             },
             {
                 "choices": [

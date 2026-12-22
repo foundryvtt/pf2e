@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>This magical mesh refines residual magic into ammunition.</p><hr /><p><strong>Activate—Conduct Ammunition</strong> <span class=\"action-glyph\">f</span> (manipulate)</p>\n<p><strong>Trigger</strong> Your last non-cantrip spell this turn had the acid, cold, electricity, fire, poison, or sonic trait</p>\n<p><strong>Effect</strong> The installed weapon's battery regains 1 charge. If this would exceed the maximum charges for its magazine, the weapon instead deals an additional @Damage[1[untyped]] damage of the triggering type until the end of your next turn.</p>"
+            "value": "<p>This magical mesh refines residual magic into ammunition.</p><hr /><p><strong>Activate—Conduct Ammunition</strong> <span class=\"action-glyph\">f</span> (manipulate)</p>\n<p><strong>Trigger</strong> Your last non-cantrip spell this turn had the acid, cold, electricity, fire, poison, or sonic trait</p>\n<p><strong>Effect</strong> The installed weapon's battery regains 1 charge. If this would exceed the maximum charges for its magazine, the weapon instead deals an additional @Damage[1[untyped]] damage of the triggering type until the end of your next turn.</p>\n<p>@UUID[Compendium.sf2e.equipment-effects.Item.Effect: Conduct Ammunition (Overcharge)]</p>"
         },
         "hardness": 0,
         "hp": {
@@ -35,7 +35,20 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "damageType": "{actor|flags.system.conductType}",
+                "key": "FlatModifier",
+                "label": "SF2E.SpecificRule.Equipment.Upgrades.Weapon.ResidualEnergyConductor.ConductAmmunition",
+                "predicate": [
+                    "self:effect:conduct-ammunition-overcharge"
+                ],
+                "selector": [
+                    "{item|parentItem.id}-damage"
+                ],
+                "value": 1
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

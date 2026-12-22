@@ -7,6 +7,7 @@ import { resetActors } from "@actor/helpers.ts";
 import { LootSystemData } from "@actor/loot/data.ts";
 import { PartySystemData } from "@actor/party/data.ts";
 import { ActorSheetPF2e } from "@actor/sheet/base.ts";
+import { ActorSheetPF2eV2 } from "@actor/sheet/v2/base.svelte.ts";
 import { VehicleSystemData } from "@actor/vehicle/data.ts";
 import { ItemProxyPF2e } from "@item";
 import { AbilitySystemData } from "@item/ability/index.ts";
@@ -301,7 +302,7 @@ export class Load {
         function rerenderApps(path: string): void {
             const apps = [...Object.values(ui.windows), ...foundry.applications.instances.values()];
             for (const app of apps) {
-                if (path.endsWith(".json") && app instanceof ActorSheetPF2e) {
+                if (path.endsWith(".json") && (app instanceof ActorSheetPF2e || app instanceof ActorSheetPF2eV2)) {
                     resetActors([app.actor]);
                 } else {
                     app.render();
@@ -339,5 +340,28 @@ export class Load {
                 Hooks.once("ready", apply);
             }
         });
+
+        // Show type errors from the dev server's type check in Vite's error overlay
+        type TypecheckError = { file?: string; line?: number; column?: number; message: string };
+        let typecheckOverlay: (HTMLElement & { close(): void }) | null = null;
+        import.meta.hot.on("typecheck-result", ({ errors }: { errors: TypecheckError[] }): void => {
+            typecheckOverlay?.close();
+            typecheckOverlay = null;
+            const ErrorOverlay = customElements.get("vite-error-overlay");
+            if (errors.length === 0 || !ErrorOverlay) return;
+
+            const [first] = errors;
+            const loc = first.file ? { file: first.file, line: first.line, column: first.column } : undefined;
+            const stack = errors
+                .map((e) => (e.file ? `${e.file}:${e.line}:${e.column}\n${e.message}` : e.message))
+                .join("\n\n");
+            const message = errors.length === 1 ? "1 type error" : `${errors.length} type errors`;
+            const overlay = new ErrorOverlay({ plugin: "typecheck", message, loc, stack }) as HTMLElement & {
+                close(): void;
+            };
+            document.body.append(overlay);
+            typecheckOverlay = overlay;
+        });
+        import.meta.hot.send("typecheck-request");
     }
 }

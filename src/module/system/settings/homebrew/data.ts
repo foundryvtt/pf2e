@@ -9,6 +9,7 @@ import type { MenuTemplateData } from "../menu.ts";
 
 const HOMEBREW_ELEMENT_KEYS = [
     "languages",
+    "specificLore",
     "armorGroups",
     "baseArmors",
     "classTraits",

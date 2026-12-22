@@ -923,7 +923,7 @@
 
         .attributes {
             grid-template-rows: auto min-content;
-            grid-row-gap: var(--spacer-10);
+            row-gap: var(--spacer-10);
         }
 
         .row-column {

@@ -75,10 +75,10 @@ export class ConditionManager {
             if (value === 0) {
                 // Value is zero, remove the condition
                 await condition.delete();
-            } else if (actor?.isOfType("creature")) {
+            } else {
                 // Cap the value if a capped condition
                 const cappedConditions = ["dying", "wounded", "doomed"] as const;
-                if (tupleHasValue(cappedConditions, condition.slug)) {
+                if (actor?.isOfType("creature") && tupleHasValue(cappedConditions, condition.slug)) {
                     value = Math.min(value, actor.attributes[condition.slug].max);
                 }
                 await condition.update({ "system.value.value": value });

@@ -262,8 +262,8 @@
                     {{/unless}}
                     <a
                         data-action="toggle-formula-expended"
-                        data-tooltip="PF2E.CraftingTab.ExpendFormula"
-                    ><i class="fa-solid fa-minus-square"></i></a>
+                        data-tooltip="{{#if formula.expended}}PF2E.CraftingTab.RestoreFormula{{else}}PF2E.CraftingTab.ExpendFormula{{/if}}"
+                    ><i class="fa-solid fa-{{#if formula.expended}}plus{{else}}minus{{/if}}-square"></i></a>
                 {{/if}}
                 <a
                     data-action="unprepare-formula"
