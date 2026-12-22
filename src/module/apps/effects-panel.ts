@@ -227,7 +227,7 @@ export class EffectsPanel extends fa.api.HandlebarsApplicationMixin(fa.api.Appli
         let highlighted: TokenDocumentPF2e | null = null;
         const tokenMarkHighlight = fu.debounce((itemId: string | null) => {
             highlighted?.object?.tokenMarkHighlight.draw(null);
-            highlighted = this.#token;
+            highlighted = this.#token ?? this.#actor?.getActiveTokens(true, true).at(0) ?? null;
             highlighted?.object?.tokenMarkHighlight.draw(itemId);
         }, TokenMarkHighlightRenderer.onsetTimeMS);
 
