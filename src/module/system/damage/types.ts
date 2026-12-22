@@ -150,7 +150,7 @@ interface SpellDamageTemplate extends BaseDamageTemplate {
 type AfflictionDamageTemplate = SpellDamageTemplate;
 type SimpleDamageTemplate = SpellDamageTemplate;
 
-type DamageTemplate = WeaponDamageTemplate | SpellDamageTemplate | AfflictionDamageTemplate | SimpleDamageTemplate;
+type DamageTemplate = WeaponDamageTemplate | SpellDamageTemplate;
 
 export type {
     AfflictionDamageTemplate,

@@ -10,7 +10,7 @@
 export function fetchWithTimeout(
     url: string,
     data?: RequestInit,
-    options?: { timeoutMs?: number | null; onTimeout?: () => unknown | void },
+    options?: { timeoutMs?: number | null; onTimeout?: () => unknown },
 ): Promise<Response>;
 
 /**
@@ -23,7 +23,7 @@ export function fetchWithTimeout(
 export function fetchJsonWithTimeout(
     url: string,
     data?: RequestInit,
-    options?: { timeoutMs?: number | null; onTimeout?: () => unknown | void },
+    options?: { timeoutMs?: number | null; onTimeout?: () => unknown },
 ): Promise<JSONValue>;
 
 /**

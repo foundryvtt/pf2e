@@ -341,7 +341,7 @@ class DataUnionField<
         return super.clean(value, options, _state) as MaybeProp;
     }
 
-    protected override _validateType(value: unknown, options?: DataFieldValidationOptions | undefined): boolean | void {
+    protected override _validateType(value: unknown, options?: DataFieldValidationOptions): boolean | void {
         const errors: { field: TField; result: validation.DataModelValidationFailure }[] = [];
         for (const field of this.fields) {
             const result = field.validate(value, options);
@@ -372,7 +372,7 @@ class DataUnionField<
     override initialize(
         value: unknown,
         model?: DataModel,
-        options?: object | undefined,
+        options?: object,
     ): MaybeUnionSchemaProp<TField, TRequired, TNullable, THasInitial> {
         const field = this.fields.find((f) => !f.validate(value));
         return field?.initialize(value, model, options) as MaybeUnionSchemaProp<

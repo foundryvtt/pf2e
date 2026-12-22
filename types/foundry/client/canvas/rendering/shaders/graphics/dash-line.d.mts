@@ -9,5 +9,5 @@ export default class DashLineShader {
      * @param options.gap  The length of the gap
      * @param options.offset The offset of the dashes
      */
-    constructor({ dash, gap, offset }?: { dash?: number; gap?: number; offset?: number } | undefined);
+    constructor({ dash, gap, offset }?: { dash?: number; gap?: number; offset?: number });
 }

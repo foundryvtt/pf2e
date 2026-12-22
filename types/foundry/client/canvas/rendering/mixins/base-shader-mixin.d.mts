@@ -90,7 +90,7 @@ export default function BaseShaderMixin<TShader extends typeof PIXI.Filter | typ
      * Wave on the [v1,v2] range with amplitude -> a and speed -> speed.
      * @param the math function to use
      */
-    WAVE(func?: string | undefined): string;
+    WAVE(func?: string): string;
 
     /**
      * Rotation function.

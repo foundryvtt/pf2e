@@ -260,7 +260,7 @@ class CraftingAbility implements CraftingAbilityData {
 
     async updateFormulas(
         formulas: PreparedFormulaData[],
-        operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>> | undefined,
+        operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>>,
     ): Promise<void> {
         this.preparedFormulaData = formulas;
         this.#preparedFormulas = null;
@@ -424,7 +424,7 @@ class CraftingAbility implements CraftingAbilityData {
         return matching?.batchSize ?? this.batchSize;
     }
 
-    async #updateRuleElement(operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>> | undefined): Promise<void> {
+    async #updateRuleElement(operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>>): Promise<void> {
         const rules = this.actor.rules.filter(
             (r: CraftingAbilityRuleSource): r is CraftingAbilityRuleData =>
                 r.key === "CraftingAbility" && r.slug === this.slug,
