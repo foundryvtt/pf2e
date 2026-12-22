@@ -291,7 +291,7 @@ const config = Vite.defineConfig(async ({ command, mode }): Promise<Vite.UserCon
                     } else if (context.file.endsWith(".hbs")) {
                         const basePath = context.file.slice(context.file.indexOf("templates/"));
                         console.debug(`Updating template file at ${basePath}`);
-                        fs.promises.copyFile(context.file, `${outDir}/${basePath}`).then(() => {
+                        void fs.promises.copyFile(context.file, `${outDir}/${basePath}`).then(() => {
                             context.server.ws.send({
                                 type: "custom",
                                 event: "template-update",

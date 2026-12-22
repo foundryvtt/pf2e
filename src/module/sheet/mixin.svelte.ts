@@ -97,7 +97,7 @@ function SvelteApplicationMixin<
 
         protected override _onClose(options: fa.ApplicationClosingOptions): void {
             super._onClose(options);
-            svelte.unmount(this.#mount);
+            void svelte.unmount(this.#mount);
         }
     }
 

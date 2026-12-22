@@ -115,7 +115,7 @@ class TempHPRuleElement extends RuleElement<TempHPRuleSchema> {
         const content = _loc(singularOrPlural, { actor, newQuantity, wasAt, item });
         const recipients = game.users.filter((u) => this.actor.testUserPermission(u, "OWNER")).map((u) => u.id);
         const speaker = ChatMessagePF2e.getSpeaker({ actor: this.actor, token: this.token });
-        ChatMessagePF2e.create({ content, speaker, whisper: recipients });
+        void ChatMessagePF2e.create({ content, speaker, whisper: recipients });
     }
 }
 

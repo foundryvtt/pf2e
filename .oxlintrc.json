@@ -11,7 +11,10 @@
             "env": { "es2024": true, "browser": true },
             "rules": {
                 "typescript/no-unsafe-declaration-merging": "off",
-                "typescript/no-floating-promises": "off",
+                "typescript/no-floating-promises": [
+                    "error",
+                    { "allowForKnownSafeCalls": [{ "from": "file", "name": ["close", "maximize", "render"] }] }
+                ],
                 "typescript/unbound-method": "off",
                 "typescript/no-misused-spread": "off",
                 "typescript/require-array-sort-compare": "off",
@@ -64,6 +67,22 @@
                 "typescript/no-require-imports": "error",
                 "typescript/no-unnecessary-type-constraint": "error",
                 "typescript/no-unsafe-function-type": "error"
+            }
+        },
+        {
+            "files": [
+                "src/module/actor/**",
+                "src/module/apps/**",
+                "src/module/canvas/**",
+                "src/module/chat-message/**",
+                "src/module/encounter/**",
+                "src/module/item/**",
+                "src/module/scene/**",
+                "src/module/system/**",
+                "src/scripts/**"
+            ],
+            "rules": {
+                "typescript/no-floating-promises": "off"
             }
         },
         {

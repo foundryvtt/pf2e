@@ -121,12 +121,12 @@ function typecheckPlugin({ root, build = true }: { root: string; build?: boolean
                 clearTimeout(timeout);
                 timeout = setTimeout(check, 200);
             });
-            check();
+            void check();
         },
         buildStart() {
             if (config.command !== "build" || !build) return;
             if (this.meta.watchMode) {
-                run().then((result) => result && report(result));
+                void run().then((result) => result && report(result));
             } else {
                 pending = run();
             }

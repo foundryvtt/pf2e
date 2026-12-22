@@ -162,7 +162,7 @@ async function sendItemToChat(itemUuid: ItemUUID, options: { event?: Event; acto
         options.actor && itemLoaded.actor?.uuid !== options.actor.uuid
             ? new ItemProxyPF2e(itemLoaded.toObject(), { parent: options.actor })
             : itemLoaded;
-    item.toMessage(options.event);
+    await item.toMessage(options.event);
 }
 
 function getBasePhysicalItemViewData(item: PhysicalItemPF2e): BasePhysicalItemViewData {
