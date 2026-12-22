@@ -508,7 +508,8 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
                 appliedOverlays.set(data.overlayType, id);
             }
 
-            for (const overlay of heightenOverlays) {
+            // Overlays can override heightening
+            for (const overlay of this.getHeightenLayers(castRank ?? this.rank, source.system.heightening)) {
                 source.system = fu.mergeObject(source.system, overlay.system);
             }
 
@@ -540,8 +541,7 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
         return variant;
     }
 
-    getHeightenLayers(rank?: number): SpellHeightenLayer[] {
-        const heightening = this.system.heightening;
+    getHeightenLayers(rank?: number, heightening = this.system.heightening): SpellHeightenLayer[] {
         if (heightening?.type !== "fixed") return [];
 
         return Object.entries(heightening.levels)
