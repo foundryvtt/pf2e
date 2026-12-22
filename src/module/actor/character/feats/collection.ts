@@ -62,10 +62,7 @@ class CharacterFeats<TActor extends CharacterPF2e> extends Collection<string, Fe
             slots: classFeatSlots?.class ?? [],
         });
 
-        const evenLevels = new Array(actor.level)
-            .fill(0)
-            .map((_, idx) => idx + 1)
-            .filter((idx) => idx % 2 === 0);
+        const evenLevels = Array.from({ length: actor.level }, (_, idx) => idx + 1).filter((idx) => idx % 2 === 0);
 
         // Add free archetype (if active)
         if (game.pf2e.settings.variants.fa) {

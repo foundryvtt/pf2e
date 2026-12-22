@@ -44,7 +44,7 @@ class PrunedSchemaField<
             if (value[key] === undefined) delete value[key];
         }
         const initialized = super.initialize(value, model, options);
-        for (const key in initialized) {
+        for (const key of Object.keys(initialized ?? {})) {
             if (value[key] === undefined) delete value[key];
         }
         return initialized;
