@@ -505,7 +505,8 @@ class PredicateField<
 
 type RecordFieldModelProp<
     TKeyField extends
-        fields.StringField<string, string, true, false, false> | fields.NumberField<number, number, true, false, false>,
+        | fields.StringField<string, string, true, false, false>
+        | fields.NumberField<number, number, true, false, false>,
     TValueField extends fields.DataField,
     TDense extends boolean = false,
 > = TDense extends true
@@ -517,7 +518,8 @@ type RecordFieldModelProp<
 
 type RecordFieldSourceProp<
     TKeyField extends
-        fields.StringField<string, string, true, false, false> | fields.NumberField<number, number, true, false, false>,
+        | fields.StringField<string, string, true, false, false>
+        | fields.NumberField<number, number, true, false, false>,
     TValueField extends fields.DataField,
     /** Whether this is to be treated as a "dense" record; i.e., any valid key should return a value */
     TDense extends boolean = false,
@@ -530,7 +532,8 @@ type RecordFieldSourceProp<
 
 class RecordField<
     TKeyField extends
-        fields.StringField<string, string, true, false, false> | fields.NumberField<number, number, true, false, false>,
+        | fields.StringField<string, string, true, false, false>
+        | fields.NumberField<number, number, true, false, false>,
     TValueField extends fields.DataField,
     TRequired extends boolean = true,
     TNullable extends boolean = false,
