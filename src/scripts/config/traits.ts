@@ -1583,6 +1583,7 @@ const traitDescriptions = {
     electricity: "PF2E.TraitDescriptionElectricity",
     elemental: "PF2E.TraitDescriptionElemental",
     elf: "PF2E.TraitDescriptionElf",
+    elindrian: "PF2E.TraitDescriptionElindrian",
     elixir: "PF2E.TraitDescriptionElixir",
     emotion: "PF2E.TraitDescriptionEmotion",
     "entrench-melee": "PF2E.TraitDescriptionEntrench",
