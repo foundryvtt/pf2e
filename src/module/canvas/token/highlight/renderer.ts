@@ -16,9 +16,6 @@ abstract class TokenHighlightRenderer {
     /** Origin token from which the line is extended */
     token: TokenPF2e;
 
-    /** Color for highlight line and text */
-    static color: number;
-
     constructor(token: TokenPF2e) {
         this.token = token;
     }
@@ -58,7 +55,8 @@ abstract class TokenHighlightRenderer {
 
 /** Visual rendering of lines from token to flanking buddies token on highlight */
 class FlankingHighlightRenderer extends TokenHighlightRenderer {
-    static override color = CONFIG.Canvas.dispositionColors.CONTROLLED;
+    /** Color for highlight line and text */
+    static color = CONFIG.Canvas.dispositionColors.CONTROLLED;
 
     #graphics: PIXI.Graphics | null = null;
     get graphics(): PIXI.Graphics {
@@ -127,7 +125,6 @@ class FlankingHighlightRenderer extends TokenHighlightRenderer {
 
 /** Visual rendering of line from the token with the TokenMark rule element to the TokenMark target */
 class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
-    static override color: number = CONFIG.Canvas.dispositionColors.FRIENDLY;
     static onsetTimeMS = 300;
     static fadeInTimeMs = 150;
     static fadeOutTimeMs = 300;
@@ -210,8 +207,10 @@ class TokenMarkHighlightRenderer extends TokenHighlightRenderer {
      * Draw TokenMark highight line and label
      */
     drawLines(g: PIXI.Graphics, target: TokenPF2e, label: string): void {
-        drawLine(g, this.token.center, target.center, TokenMarkHighlightRenderer.color, this.token !== target);
-        drawLabel(g, this.token.center, target.center, TokenMarkHighlightRenderer.color, label);
+        const color = target.getDispositionColor();
+
+        drawLine(g, this.token.center, target.center, color, this.token !== target);
+        drawLabel(g, this.token.center, target.center, color, label);
     }
 
     override clear(): void {
