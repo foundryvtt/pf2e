@@ -10,13 +10,18 @@
             "plugins": ["typescript"],
             "env": { "es2024": true, "browser": true },
             "rules": {
+                // Used all over to type schema fields and narrow Foundry's own types, no clean alternative
                 "typescript/no-unsafe-declaration-merging": "off",
                 "typescript/no-floating-promises": [
                     "error",
+                    // Rarely need to wait on these
                     { "allowForKnownSafeCalls": [{ "from": "file", "name": ["close", "maximize", "render"] }] }
                 ],
+                // AppV2 action handlers are static
                 "typescript/unbound-method": ["error", { "ignoreStatic": true }],
+                // We spread class instances for sheet and chat data. Revisit once V1 sheets are gone
                 "typescript/no-misused-spread": "off",
+                // Mostly String() on loosely typed form data and old migrations. Try again once `rules` and form data are strictly typed
                 "typescript/no-base-to-string": "off",
                 "typescript/restrict-template-expressions": ["error", { "allowNever": true }],
                 "no-case-declarations": "error",
@@ -24,6 +29,7 @@
                 "no-fallthrough": "error",
                 "no-prototype-builtins": "error",
                 "no-regex-spaces": "error",
+                // Extensions are optional with bundler resolution, this just keeps imports consistent
                 "no-restricted-imports": [
                     "error",
                     {
@@ -68,6 +74,7 @@
             }
         },
         {
+            // Still need fixing, remove as they get cleaned up
             "files": [
                 "src/module/actor/**",
                 "src/module/apps/**",
@@ -86,7 +93,7 @@
         {
             "files": ["tests/**/*.ts"],
             "rules": {
-                "unicorn/no-thenable": "off"
+                "unicorn/no-thenable": "off" // predicates have `then` keys
             }
         },
         {

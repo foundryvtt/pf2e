@@ -1,4 +1,4 @@
-/** Local oxlint rules, loaded through `jsPlugins` in .oxlintrc.json */
+/** Local oxlint rules, loaded through `jsPlugins` in .oxlintrc.jsonc */
 
 import type { Plugin } from "@oxlint/plugins";
 
