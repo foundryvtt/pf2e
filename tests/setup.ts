@@ -63,7 +63,7 @@ Object.assign(globalThis, {
     Hooks: class {
         static on(..._args: unknown[]) {}
     },
-    _loc: game.i18n.localize,
+    _loc: (path: string) => path,
 });
 
 Math.clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);

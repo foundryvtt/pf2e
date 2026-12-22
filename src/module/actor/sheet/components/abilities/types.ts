@@ -27,16 +27,16 @@ interface AbilitySectionData {
 
 /** Ability operations. Omitted members hide their controls. */
 interface AbilityActions {
-    toChat(id: string, event: MouseEvent): void;
-    use?(id: string, event: MouseEvent): Promise<unknown>;
+    toChat: (id: string, event: MouseEvent) => void;
+    use?: (id: string, event: MouseEvent) => Promise<unknown>;
     /** Store a frequency value, resolving to the value now stored */
-    updateFrequency?(id: string, value: number): Promise<unknown>;
-    edit?(id: string): void;
-    delete?(id: string, event: MouseEvent): Promise<unknown>;
-    create?(type: ActionType): Promise<unknown>;
-    browse?(type: ActionType): void;
+    updateFrequency?: (id: string, value: number) => Promise<unknown>;
+    edit?: (id: string) => void;
+    delete?: (id: string, event: MouseEvent) => Promise<unknown>;
+    create?: (type: ActionType) => Promise<unknown>;
+    browse?: (type: ActionType) => void;
     /** Sort an ability before or after another in its section */
-    reorder?(id: string, targetId: string, before: boolean): Promise<unknown>;
+    reorder?: (id: string, targetId: string, before: boolean) => Promise<unknown>;
 }
 
 export type { AbilityActions, AbilityRowData, AbilitySectionData };
