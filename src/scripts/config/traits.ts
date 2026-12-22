@@ -223,6 +223,7 @@ const creatureTraits = {
     duergar: "PF2E.TraitDuergar",
     eidolon: "PF2E.TraitEidolon",
     elemental: "PF2E.TraitElemental",
+    elindrian: "PF2E.TraitElindrian",
     ethereal: "PF2E.TraitEthereal",
     experiment: "PF2E.TraitExperiment",
     fey: "PF2E.TraitFey",
