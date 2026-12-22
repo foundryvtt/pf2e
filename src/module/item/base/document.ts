@@ -219,7 +219,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
         const template = `systems/${SYSTEM_ID}/templates/chat/${templateBase}-card.hbs`;
         const token = this.actor.token;
         const nearestItem = htmlClosest(event?.target, ".item");
-        const rollOptions = options.data ?? { ...(nearestItem?.dataset ?? {}) };
+        const rollOptions = options.data ?? { ...nearestItem?.dataset };
         const templateData = {
             actor: this.actor,
             tokenId: token ? `${token.parent?.id}.${token.id}` : null,

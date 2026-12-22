@@ -776,7 +776,7 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
             if (!actor) return null;
 
             return new DamageRoll(rawParams.formula, {
-                ...(item?.getRollData() ?? {}),
+                ...item?.getRollData(),
                 actor: { level: (item && "level" in item ? item.level : null) ?? 1 },
             }).formula;
         })();
