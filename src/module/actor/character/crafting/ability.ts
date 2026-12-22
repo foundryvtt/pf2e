@@ -329,8 +329,9 @@ class CraftingAbility implements CraftingAbilityData {
         itemSource.system.temporary = true;
         itemSource.system.size = this.actor.ancestry?.size === "tiny" ? "tiny" : "med";
         if (item.isAlchemical && itemIsOfType(itemSource, "consumable", "equipment", "weapon", "ammo")) {
-            itemSource.system.traits.value.push("infused");
-            itemSource.system.traits.value.sort(); // required for stack matching
+            const traits: string[] = itemSource.system.traits.value;
+            traits.push("infused");
+            traits.sort(); // required for stack matching
         }
         if (destination === "hand") {
             itemSource.system.equipped = { carryType: "held", handsHeld: 1 };
@@ -366,8 +367,9 @@ class CraftingAbility implements CraftingAbilityData {
                     itemSource.system.temporary = true;
                     itemSource.system.size = this.actor.ancestry?.size === "tiny" ? "tiny" : "med";
                     if (item.isAlchemical && itemIsOfType(itemSource, "consumable", "equipment", "weapon", "ammo")) {
-                        itemSource.system.traits.value.push("infused");
-                        itemSource.system.traits.value.sort(); // required for stack matching
+                        const traits: string[] = itemSource.system.traits.value;
+                        traits.push("infused");
+                        traits.sort(); // required for stack matching
                     }
 
                     return itemSource;

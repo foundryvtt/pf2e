@@ -127,7 +127,7 @@ class AncestrySystemData extends ItemSystemModel<AncestryPF2e, AncestrySystemSch
         }
         const traits = migrated.traits;
         if (R.isPlainObject(traits) && Array.isArray(traits.value)) {
-            traits.value = R.unique(traits.value.map((t) => RENAMED_TRAITS[String(t)] ?? t)).sort();
+            traits.value = R.unique(traits.value.map((t): string => RENAMED_TRAITS[String(t)] ?? t)).sort();
         }
         return migrated;
     }
