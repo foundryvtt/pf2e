@@ -56,7 +56,9 @@ abstract class TokenHighlightRenderer {
 /** Visual rendering of lines from token to flanking buddies token on highlight */
 class FlankingHighlightRenderer extends TokenHighlightRenderer {
     /** Color for highlight line and text */
-    static color = CONFIG.Canvas.dispositionColors.CONTROLLED;
+    static get color(): number {
+        return CONFIG.Canvas.dispositionColors.CONTROLLED;
+    }
 
     #graphics: PIXI.Graphics | null = null;
     get graphics(): PIXI.Graphics {
