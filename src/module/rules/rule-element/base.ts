@@ -475,7 +475,7 @@ interface RuleElement<TSchema extends RuleElementSchema>
     applyDamageExclusion?(weapon: WeaponPF2e, modifiers: (DamageDicePF2e | Modifier)[]): void;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-namespace
+// oxlint-disable-next-line typescript/no-namespace
 namespace RuleElement {
     export interface PreCreateParams<T extends RuleElementSource = RuleElementSource> {
         /** The source partial of the rule element's parent item to be created */

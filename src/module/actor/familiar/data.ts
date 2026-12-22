@@ -111,7 +111,7 @@ class FamiliarSystemData extends ActorSystemModel<FamiliarPF2e, FamiliarSystemSc
             details: { level: { value: number }; alliance: ActorAlliance };
         };
 
-        // eslint-disable-next-line @typescript-eslint/no-this-alias
+        // oxlint-disable-next-line typescript/no-this-alias
         const system: PartialSystemData = this;
         system.perception = {
             senses: [{ type: "low-light-vision", acuity: "precise", range: Infinity, source: null }],

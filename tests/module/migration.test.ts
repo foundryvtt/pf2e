@@ -1,4 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// oxlint-disable-next-line typescript/ban-ts-comment
 // @ts-nocheck
 
 import { ActorSourcePF2e, CharacterSource } from "@actor/data/index.ts";
@@ -39,7 +39,7 @@ describe("test migration runner", () => {
         worldSchemaVersion: 10,
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     (global as any).game = {
         data: {
             version: "3.2.1",
@@ -73,21 +73,21 @@ describe("test migration runner", () => {
         scenes: new MockWorldCollection<MockScene>(),
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     (global as any).SceneNavigation = {
         displayProgressBar(..._args: unknown[]): void {},
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     (global as any).CONFIG = {
         Actor: { documentClass: MockActor },
         Item: { documentClass: MockItem },
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     (global as any).ui = {
         notifications: {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // oxlint-disable-next-line typescript/no-explicit-any
             info(_msg: string, _other?: any) {
                 return { update(): void {} };
             },

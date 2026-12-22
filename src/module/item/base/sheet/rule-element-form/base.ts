@@ -144,7 +144,7 @@ class RuleElementForm<
         };
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+    // oxlint-disable-next-line typescript/no-unsafe-function-type
     async #getFormHelpers(rule: TSource): Promise<Record<string, Function>> {
         const partialsPath = `systems/${SYSTEM_ID}/templates/items/rules/partials`;
         const valueTemplate = await fa.handlebars.getTemplate(`${partialsPath}/resolvable-value.hbs`);
@@ -366,7 +366,7 @@ interface RuleElementFormSheetData<TSource extends RuleElementSource, TObject ex
     basePath: string;
     fields: RuleElementSchema | undefined;
     /** A collection of additional handlebars functions */
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+    // oxlint-disable-next-line typescript/no-unsafe-function-type
     form: Record<string, Function>;
     validationFailures: string[];
     hiddenFields: string[];

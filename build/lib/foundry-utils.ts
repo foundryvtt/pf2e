@@ -8,17 +8,17 @@ import * as R from "remeda";
  * @param original Some sort of data
  * @return The clone of that data
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 function deepClone<T>(original: T): T extends Set<any> | Map<any, any> | Collection<string, any> ? never : T {
     // Simple types
     if (typeof original !== "object" || original === null) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         return original as T extends Set<any> | Map<any, any> | Collection<string, any> ? never : T;
     }
 
     // Arrays
     if (original instanceof Array) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         return original.map(deepClone) as unknown as T extends Set<any> | Map<any, any> | Collection<string, any>
             ? never
             : T;
@@ -26,7 +26,7 @@ function deepClone<T>(original: T): T extends Set<any> | Map<any, any> | Collect
 
     // Dates
     if (original instanceof Date) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         return new Date(original) as unknown as T extends Set<any> | Map<any, any> | Collection<string, any>
             ? never
             : T;
@@ -34,7 +34,7 @@ function deepClone<T>(original: T): T extends Set<any> | Map<any, any> | Collect
 
     // Unsupported advanced objects
     if ((original as { constructor: unknown }).constructor !== Object) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         return original as T extends Set<any> | Map<any, any> | Collection<string, any> ? never : T;
     }
 
@@ -43,7 +43,7 @@ function deepClone<T>(original: T): T extends Set<any> | Map<any, any> | Collect
     for (const k of Object.keys(original)) {
         clone[k] = deepClone(original[k as keyof typeof original]);
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     return clone as unknown as T extends Set<any> | Map<any, any> | Collection<string, any> ? never : T;
 }
 
@@ -101,7 +101,7 @@ export function getType(variable: unknown): string {
     if ((variable as object).constructor.name === "Object") return "Object"; // simple objects
 
     // Match prototype instances
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     const prototypes: [new (...args: any[]) => object, string][] = [
         [Array, "Array"],
         [Set, "Set"],

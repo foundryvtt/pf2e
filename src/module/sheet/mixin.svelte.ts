@@ -24,7 +24,7 @@ type SvelteAppProps<TContext extends SvelteApplicationRenderContext = SvelteAppl
     getState: () => Readonly<NonNullable<TContext["state"]>>;
 };
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+// oxlint-disable-next-line typescript/explicit-module-boundary-types
 function SvelteApplicationMixin<
     TBase extends AbstractConstructorOf<fa.api.ApplicationV2> & {
         DEFAULT_OPTIONS: DeepPartial<fa.ApplicationConfiguration>;

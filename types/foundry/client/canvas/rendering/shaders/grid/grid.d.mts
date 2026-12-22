@@ -1,4 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import GridMesh from "@client/canvas/containers/elements/grid-mesh.mjs";
 import AbstractBaseShader from "../base-shader.mjs";
 
