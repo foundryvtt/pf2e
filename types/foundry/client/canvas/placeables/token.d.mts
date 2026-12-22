@@ -357,6 +357,12 @@ export default class Token<TDocument extends TokenDocument = TokenDocument> exte
     protected _getBorderColor(): number;
 
     /**
+     * Get the Color used to represent the disposition of this Token.
+     * @returns {number}
+     */
+    getDispositionColor(): number;
+
+    /**
      * Refresh the target indicators for the Token.
      * Draw both target arrows for the primary User and indicator pips for other Users targeting the same Token.
      * @param [reticule]  Additional parameters to configure how the targeting reticule is drawn.
