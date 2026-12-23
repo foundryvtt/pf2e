@@ -43,7 +43,8 @@ export class EffectTracker {
             this.auraEffects.set(effect.uuid, effect);
         }
 
-        const index = this.effects.findIndex((e) => e.id === effect.id);
+        // Unlinked tokens of one actor carry effects with the same ID
+        const index = this.effects.findIndex((e) => e.id === effect.id && e.actor.token === effect.actor.token);
         const systemData = effect.system;
         const duration = systemData.duration.unit;
         switch (duration) {
@@ -90,6 +91,9 @@ export class EffectTracker {
             }
             game.pf2e.effectPanel.refresh();
         }
+
+        // Drop effects of tokens that are gone without being deleted, such as placement previews
+        this.effects = this.effects.filter((e) => !e.actor.token || e.actor.token.parent?.tokens.has(e.actor.token.id));
 
         const actorsToUpdate = new Set(this.effects.filter((e) => e.isExpired).map((e) => e.actor));
 

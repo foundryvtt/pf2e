@@ -1,5 +1,8 @@
 import type { ApplicationV2 } from "@client/applications/api/_module.mjs";
 import { ItemPF2e } from "@item";
+import type { TraitChatData } from "@item/base/data/index.ts";
+import type { Rarity, Size } from "@module/data.ts";
+import { TextSearch } from "@module/sheet/components/text-search.svelte.ts";
 import { SvelteApplicationMixin, SvelteApplicationRenderContext } from "@module/sheet/mixin.svelte.ts";
 import { Predicate } from "@system/predication.ts";
 import Root from "./app.svelte";
@@ -9,13 +12,14 @@ class PickAThingPrompt<TThing extends ThingValue> extends SvelteApplicationMixin
 >(fa.api.ApplicationV2) {
     constructor(data: PickAThingPromptConfiguration<TThing>) {
         super(data);
-        this.item = data.item;
+        this.item = data.item ?? null;
         this.prompt = data.prompt;
         this.choices = data.choices ?? [];
         this.containsItems = !!data.containsItems;
         this.allowedDrops = this.containsItems ? (data.allowedDrops ?? null) : null;
         this.allowNoSelection = !!data.allowNoSelection;
         this.allowCustom = !!data.allowCustom;
+        this.list = data.layout === "list";
         this.options.window.title = data.title;
     }
 
@@ -29,7 +33,7 @@ class PickAThingPrompt<TThing extends ThingValue> extends SvelteApplicationMixin
 
     #resolve?: SelectionCallback<TThing>;
 
-    item: ItemPF2e;
+    item: ItemPF2e | null;
 
     /** The prompt statement to present the user in this application's window */
     prompt: string;
@@ -47,12 +51,44 @@ class PickAThingPrompt<TThing extends ThingValue> extends SvelteApplicationMixin
     /** Whether the user can type in their own choice */
     allowCustom: boolean;
 
+    /** Whether to present the choices as a searchable, grouped list */
+    list: boolean;
+
+    #search = new TextSearch<PickAThingSearchDoc>({
+        fields: ["label", "originalName", "detail", "tags"],
+        matcher: "substring",
+        minLength: 1,
+    });
+
     /** The current value, which is used in the resolve when it closes */
     selection: PickedThing<TThing> | null = null;
 
+    protected override _initializeApplicationOptions(
+        options: Partial<PickAThingPromptConfiguration>,
+    ): fa.ApplicationConfiguration {
+        const initialized = super._initializeApplicationOptions(options);
+        // A fixed size, as auto height would grow the window to fit every choice
+        if (options.layout === "list") {
+            initialized.position.width = options.position?.width ?? 400;
+            initialized.position.height = options.position?.height ?? 600;
+            initialized.window.contentClasses = [...(initialized.window.contentClasses ?? []), "compact"];
+        }
+        return initialized;
+    }
+
     protected override async _prepareContext(): Promise<PickAThingRenderContext<TThing>> {
+        this.#search.index(
+            this.choices.map((choice, index) => ({
+                id: String(index),
+                label: choice.label,
+                originalName: choice.originalName ?? "",
+                detail: choice.detail ?? "",
+                tags: tagLabels(choice).join(" "),
+            })),
+        );
         return {
             foundryApp: this,
+            search: this.#search,
             updateSelection: (result) => {
                 this.selection = result;
             },
@@ -80,7 +116,8 @@ class PickAThingPrompt<TThing extends ThingValue> extends SvelteApplicationMixin
                 includeDropZone: !!this.allowedDrops,
                 allowNoSelection: this.allowNoSelection,
                 allowCustom: this.allowCustom,
-                selectMenu: this.allowCustom || this.choices.length > 9,
+                selectMenu: !this.list && (this.allowCustom || this.choices.length > 9),
+                list: this.list,
                 containsItems: this.containsItems,
                 choices: this.choices,
             },
@@ -106,6 +143,12 @@ class PickAThingPrompt<TThing extends ThingValue> extends SvelteApplicationMixin
     }
 }
 
+function tagLabels(choice: PickableThing): string[] {
+    const rarity = choice.rarity && choice.rarity !== "common" ? [_loc(CONFIG.PF2E.rarityTraits[choice.rarity])] : [];
+    const size = choice.size ? [_loc(CONFIG.PF2E.actorSizes[choice.size])] : [];
+    return [...rarity, ...size, ...(choice.traits ?? []).filter((t) => !t.mystified).map((t) => t.label)];
+}
+
 type ThingValue = string | number | object;
 
 /** A predicate validating a dragged & dropped item selection, with a label naming what is allowed */
@@ -118,22 +161,31 @@ interface PickAThingPromptConfiguration<
     TThing extends ThingValue = ThingValue,
 > extends DeepPartial<fa.ApplicationConfiguration> {
     prompt: string;
-    item: ItemPF2e;
+    item?: ItemPF2e | null;
     title: string;
     containsItems?: boolean;
     choices: PickableThing<TThing>[];
     allowedDrops?: AllowedDrops | null;
     allowNoSelection?: boolean;
     allowCustom?: boolean;
+    /** Present the choices as a searchable, grouped, scrolling list instead of buttons or a select menu */
+    layout?: "list";
 }
 
 interface PickableThing<T extends ThingValue = ThingValue> {
     value: T;
     label: string;
+    /** The untranslated label, which Babele provides, for searching in the list layout */
+    originalName?: string;
     img?: string;
     predicate?: Predicate;
     /** The select option group to put this under if the control used is a select */
     group?: string;
+    /** Secondary text after the label, shown only in the list layout */
+    detail?: string;
+    traits?: TraitChatData[];
+    rarity?: Rarity;
+    size?: Size;
 }
 
 /** A resolved selection, which may be an entry the user typed in */
@@ -149,12 +201,22 @@ interface PickAThingState<T extends ThingValue = ThingValue> {
     allowNoSelection: boolean;
     allowCustom: boolean;
     selectMenu: boolean;
+    list: boolean;
     containsItems: boolean;
     choices: PickableThing<T>[];
 }
 
+interface PickAThingSearchDoc {
+    id: string;
+    label: string;
+    originalName: string;
+    detail: string;
+    tags: string;
+}
+
 interface PickAThingRenderContext<T extends ThingValue = ThingValue> extends SvelteApplicationRenderContext {
     foundryApp: PickAThingPrompt<T>;
+    search: TextSearch<PickAThingSearchDoc>;
     updateSelection: SelectionCallback<T>;
     resolve: SelectionCallback<T>;
     testAllowedDrop: (option: ItemPF2e) => boolean;

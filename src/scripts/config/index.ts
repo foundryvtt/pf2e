@@ -577,6 +577,7 @@ const skills: SkillsConfig = {
 
 export const PF2ECONFIG = {
     defaultPartyId: "xxxPF2ExPARTYxxx",
+    spawnHostId: "xxxPF2ExSPAWNxxx",
     chatDamageButtonShieldToggle: false,
 
     statusEffects: {
