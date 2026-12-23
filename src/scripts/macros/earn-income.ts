@@ -62,10 +62,10 @@ class EarnIncomeDialog extends fa.api.HandlebarsApplicationMixin(fa.api.Applicat
     };
 
     static REWARDS_BY_LEVEL = {
-        0: { failure: { cp: 1 }, rewards: EarnIncomeDialog.#buildRewards({ cp: 5 }) },
-        1: { failure: { cp: 2 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 2 }) },
-        2: { failure: { cp: 4 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 3 }) },
-        3: { failure: { cp: 8 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 5 }) },
+        0: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 1 }, rewards: EarnIncomeDialog.#buildRewards(SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 5 }) },
+        1: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 2 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 2 }) },
+        2: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 4 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 3 }) },
+        3: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 8 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 5 }) },
         4: { failure: { sp: 1 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 7 }, { sp: 8 }) },
         5: { failure: { sp: 2 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 9 }, { gp: 1 }) },
         6: { failure: { sp: 3 }, rewards: EarnIncomeDialog.#buildRewards({ gp: 1, sp: 5 }, { gp: 2 }) },
