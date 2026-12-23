@@ -59,10 +59,10 @@
     <div class="flaw-buttons" role="group" aria-label={ariaLabel}>
         <button
             type="button"
-            class="attribute-button {type} first"
-            class:selected={button.selected}
-            class:partial={button.partial}
-            class:locked={button.locked}
+            class={[
+                `attribute-button ${type} first`,
+                { selected: button.selected, partial: button.partial, locked: button.locked },
+            ]}
             disabled={button.disabled && !button.selected}
             aria-label={ariaLabel}
             aria-pressed={button.selected}
@@ -73,8 +73,7 @@
         </button>
         <button
             type="button"
-            class="attribute-button {type} second"
-            class:selected={secondFlaw.button.selected}
+            class={[`attribute-button ${type} second`, { selected: secondFlaw.button.selected }]}
             disabled={secondFlaw.button.disabled && !secondFlaw.button.selected}
             aria-label={secondAriaLabel}
             aria-pressed={secondFlaw.button.selected}
@@ -86,10 +85,10 @@
 {:else}
     <button
         type="button"
-        class="attribute-button {type}"
-        class:selected={button.selected}
-        class:partial={button.partial}
-        class:locked={button.locked}
+        class={[
+            `attribute-button ${type}`,
+            { selected: button.selected, partial: button.partial, locked: button.locked },
+        ]}
         disabled={button.disabled && !button.selected}
         aria-label={ariaLabel}
         aria-pressed={button.selected}

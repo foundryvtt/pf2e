@@ -81,8 +81,7 @@
         {#if actions.prepare}
             <button
                 type="button"
-                class="decrease flat"
-                class:unavailable={removals.length === 0}
+                class={["decrease flat", { unavailable: removals.length === 0 }]}
                 data-tooltip={menuOpen ? undefined : minusLabel}
                 aria-label={minusLabel}
                 aria-disabled={removals.length === 0 || undefined}
@@ -109,13 +108,14 @@
             </span>
         {:else}
             <span
-                class="prepared-count"
-                class:none={count === 0}
+                class={["prepared-count", { none: count === 0 }]}
                 data-tooltip={menuOpen ? undefined : countTooltip}
                 role="img"
-                aria-label={count > 0
-                    ? `${_loc("PF2E.SpellPreparedLabel")} ×${count}`
-                    : _loc("PF2E.Actor.Creature.SpellPreparation.NotPrepared")}
+                aria-label={
+                    count > 0
+                        ? `${_loc("PF2E.SpellPreparedLabel")} ×${count}`
+                        : _loc("PF2E.Actor.Creature.SpellPreparation.NotPrepared")
+                }
             >
                 {count}
             </span>
@@ -123,8 +123,7 @@
         {#if actions.prepare}
             <button
                 type="button"
-                class="increase flat"
-                class:unavailable={targets.length === 0}
+                class={["increase flat", { unavailable: targets.length === 0 }]}
                 data-tooltip={menuOpen ? undefined : targets.length > 0 ? plusLabel : plusDisabledLabel}
                 aria-label={targets.length > 0 ? plusLabel : plusDisabledLabel}
                 aria-disabled={targets.length === 0 || undefined}

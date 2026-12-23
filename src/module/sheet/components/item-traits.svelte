@@ -16,7 +16,7 @@
 </script>
 
 {#if !empty}
-    <div class="tags paizo-style" class:has-properties={properties.length > 0}>
+    <div class={["tags paizo-style", { "has-properties": properties.length > 0 }]}>
         {#if shownRarity}
             <span class={`tag rarity ${shownRarity}`} data-tooltip={CONFIG.PF2E.traitsDescriptions[shownRarity]}>
                 {_loc(CONFIG.PF2E.rarityTraits[shownRarity])}

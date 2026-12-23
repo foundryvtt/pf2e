@@ -19,7 +19,7 @@
 </script>
 
 <section class={["sheet-section", className]} aria-labelledby="{uid}-heading">
-    <header class:sr-only={hideHeading}>
+    <header class={{ "sr-only": hideHeading }}>
         <h2 id="{uid}-heading">
             {#if heading}{@render heading()}{:else}{label}{/if}
         </h2>

@@ -43,7 +43,7 @@
 
 <menu class="scrollable">
     {#each filteredItems as item}
-        <li data-uuid={item.uuid} class:no-rarity={!item.rarity} data-original-name={item.originalName || null}>
+        <li data-uuid={item.uuid} class={{ "no-rarity": !item.rarity }} data-original-name={item.originalName || null}>
             <img src={item.img} loading="lazy" alt="Class icon" />
             <div class="name">{item.name}</div>
             {#if item.rarity}
@@ -51,7 +51,7 @@
                     <span class="tag rarity {item.rarity.slug}">{item.rarity.label}</span>
                 </div>
             {/if}
-            <div class="source" class:publication={item.source.publication}>
+            <div class={["source", { publication: item.source.publication }]}>
                 {item.source.name}
             </div>
             <div class="buttons">

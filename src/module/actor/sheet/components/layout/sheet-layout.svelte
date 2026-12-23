@@ -31,9 +31,7 @@
 </script>
 
 <div
-    class="sheet-layout"
-    class:with-sidebar={!!sidebar}
-    class:header-top={headerPlacement === "top"}
+    class={["sheet-layout", { "with-sidebar": !!sidebar, "header-top": headerPlacement === "top" }]}
     style:--sidebar-width={sidebarWidth}
     data-tooltip-class="pf2e"
 >

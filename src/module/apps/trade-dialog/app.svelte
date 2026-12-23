@@ -143,8 +143,7 @@
             <button
                 type="button"
                 id="{dialog.id}-self-accepted"
-                class="toggle-accepted"
-                class:accepted={dialog.selfAccepted}
+                class={["toggle-accepted", { accepted: dialog.selfAccepted }]}
                 data-tooltip
                 aria-label={dialog.selfAccepted ? localize("Acceptance.Rescind") : localize("Acceptance.Accept")}
                 onclick={toggleAccepted}
@@ -159,7 +158,7 @@
         />
         <ul class="flexcol scrollable">
             {#each selfItemsVisible as item (item.id)}
-                <li class="flexrow" class:marked={item.marked}>
+                <li class={["flexrow", { marked: item.marked }]}>
                     <img src={item.img} alt={localize("ImgAlt.Item", { item: item.name })} />
                     <span class="name">{item.name}</span>
                     <div
@@ -217,8 +216,7 @@
     <section class="panel trader flexcol">
         <header class="flexrow">
             <div
-                class="toggle-accepted"
-                class:accepted={dialog.traderAccepted}
+                class={["toggle-accepted", { accepted: dialog.traderAccepted }]}
                 data-tooltip
                 aria-label={localize(`Acceptance.${dialog.traderAccepted ? "" : "Not"}Accepted`, {
                     user: traderUser.name,
@@ -235,7 +233,7 @@
         <ul class="scrollable" tabindex="-1">
             {#each traderItemsVisible as item (item.id)}
                 {#if item.visible}
-                    <li class="flexrow" class:marked={item.marked > 0} data-item-id={item.id}>
+                    <li class={["flexrow", { marked: item.marked > 0 }]} data-item-id={item.id}>
                         <img src={item.img} alt={localize("ImgAlt.Item", { item: item.name })} />
                         <span class="name">{item.name}</span>
                         <span class="quantity flexrow">

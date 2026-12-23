@@ -48,7 +48,7 @@
                     {#if toggle.alwaysActive}
                         <span class="label">{toggle.label}</span>
                     {:else}
-                        <label class:unchecked-disabled={!toggle.checked && !toggle.enabled}>
+                        <label class={{ "unchecked-disabled": !toggle.checked && !toggle.enabled }}>
                             <input
                                 type="checkbox"
                                 id="{uid}-{index}-checked"
@@ -60,7 +60,8 @@
                                         event.currentTarget.checked,
                                         selected(toggle),
                                         event.currentTarget.closest("li") ?? event.currentTarget,
-                                    )}
+                                    )
+                                }
                             />
                             <span>{toggle.label}</span>
                         </label>
@@ -77,7 +78,8 @@
                                     toggle.checked,
                                     event.currentTarget.value,
                                     event.currentTarget.closest("li") ?? event.currentTarget,
-                                )}
+                                )
+                            }
                         >
                             {#each toggle.suboptions as suboption (suboption.value)}
                                 <option value={suboption.value}>{suboption.label}</option>

@@ -354,7 +354,7 @@
 <form class="scrollable" autocomplete="off" data-tooltip-class="pf2e">
     <div class="attribute-rows">
         <!-- Header Row -->
-        <header class="row" class:not-eligible={data.build.manual}>
+        <header class={["row", { "not-eligible": data.build.manual }]}>
             <div class="row-heading">
                 <h3>{_loc("PF2E.Actor.Character.AttributeBuilder.Title")}</h3>
             </div>
@@ -369,8 +369,7 @@
 
         <!-- Ancestry Boosts Section -->
         <section
-            class="row double-row"
-            class:not-eligible={data.build.manual}
+            class={["row double-row", { "not-eligible": data.build.manual }]}
             data-section="ancestry"
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.Aria.AncestrySection", {
@@ -433,8 +432,7 @@
 
         <!-- Voluntary Flaws Section -->
         <section
-            class="row double-row voluntary-flaw-row"
-            class:not-eligible={data.build.manual}
+            class={["row double-row voluntary-flaw-row", { "not-eligible": data.build.manual }]}
             data-section="voluntary"
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.VoluntaryFlaw.Title")}
@@ -477,12 +475,15 @@
                                         {attribute}
                                         button={buttonState.flaw}
                                         onclick={(attr) => foundryApp.handleVoluntaryFlaw(attr, "flaw")}
-                                        secondFlaw={buttonState.secondFlaw
-                                            ? {
-                                                  button: buttonState.secondFlaw,
-                                                  onclick: (attr) => foundryApp.handleVoluntaryFlaw(attr, "doubleFlaw"),
-                                              }
-                                            : undefined}
+                                        secondFlaw={
+                                            buttonState.secondFlaw
+                                                ? {
+                                                      button: buttonState.secondFlaw,
+                                                      onclick: (attr) =>
+                                                          foundryApp.handleVoluntaryFlaw(attr, "doubleFlaw"),
+                                                  }
+                                                : undefined
+                                        }
                                     />
                                 {/if}
                                 {#if buttonState.boost}
@@ -504,8 +505,7 @@
 
         <!-- Background Boosts Section -->
         <section
-            class="row"
-            class:not-eligible={data.build.manual}
+            class={["row", { "not-eligible": data.build.manual }]}
             data-section="background"
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.Aria.BackgroundSection", {
@@ -550,8 +550,7 @@
 
         <!-- Class Key Attribute Section -->
         <section
-            class="row"
-            class:not-eligible={data.build.manual}
+            class={["row", { "not-eligible": data.build.manual }]}
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.Aria.ClassSection", {
                 name: data.class?.name ?? "",
@@ -589,7 +588,7 @@
         <hr />
 
         <!-- Free Boosts Label -->
-        <div class="row" class:not-eligible={data.build.manual}>
+        <div class={["row", { "not-eligible": data.build.manual }]}>
             <div class="row-heading">
                 <div class="label">
                     <div class="title">{_loc("PF2E.AbilityFree")}</div>
@@ -600,8 +599,7 @@
         <!-- Level Boosts -->
         {#each levelBoosts as boosts}
             <section
-                class="row"
-                class:not-eligible={data.build.manual || !boosts.eligible}
+                class={["row", { "not-eligible": data.build.manual || !boosts.eligible }]}
                 data-section={boosts.isApex ? "apex" : undefined}
                 data-level={boosts.isApex ? undefined : boosts.level}
                 role="group"
