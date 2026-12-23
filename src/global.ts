@@ -158,7 +158,7 @@ interface GamePF2e extends Game<
     UserPF2e
 > {
     pf2e: {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+        // oxlint-disable-next-line typescript/no-unsafe-function-type
         actions: Record<string, Function> & Collection<string, Action>;
         compendiumBrowser: CompendiumBrowser;
         worldClock: WorldClock;
@@ -331,7 +331,6 @@ declare global {
             Hotbar<MacroPF2e>
         >;
 
-        // eslint-disable-next-line no-var
         var AutomaticBonusProgression: typeof ABP;
 
         // Add functions to the `Math` namespace for use in `Roll` formulas

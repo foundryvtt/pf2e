@@ -386,7 +386,7 @@ interface BaseData {
     critical: boolean | null;
     damageType: string | null;
     typeLabel: string | null;
-    category: DamageCategoryUnique | string | null;
+    category: DamageCategoryUnique | (string & {}) | null;
     icon: string;
 }
 

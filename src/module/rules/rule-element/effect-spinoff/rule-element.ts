@@ -64,7 +64,7 @@ class EffectSpinoffRuleElement extends RuleElement<EffectSpinoffSchema> {
     }
 
     /** Allow an effect spinoff to be available even if its parent is an unequipped physical item. */
-    protected override _initialize(options?: Record<string, unknown> | undefined): void {
+    protected override _initialize(options?: Record<string, unknown>): void {
         super._initialize(options);
 
         if (this.parent.isOfType("physical")) {

@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>This altered energy projection unit extends the lifetime of the exotic particles used by the weapon in lingering energy pools.</p>\n<p><strong>Activate—Reigning Fire</strong> <span class=\"action-glyph\">1</span> (manipulate)</p>\n<p><strong>Frequency</strong> once per 10 minutes</p>\n<p><strong>Effect</strong> If your next action is to Area Fire the installed weapon, the affected area becomes hazardous terrain for 1 minute. The hazardous terrain deals @Damage[1[untyped]] damage per weapon damage die of the same damage type as the installed weapon.</p>"
+            "value": "<p>This altered energy projection unit extends the lifetime of the exotic particles used by the weapon in lingering energy pools.</p>\n<p><strong>Activate—Reigning Fire</strong> <span class=\"action-glyph\">1</span> (manipulate)</p>\n<p><strong>Frequency</strong> once per 10 minutes</p>\n<p><strong>Effect</strong> If your next action is to @UUID[Compendium.sf2e.actions.Item.Area Fire] the installed weapon, the affected area becomes hazardous terrain for 1 minute. The hazardous terrain deals @Damage[(@item.parentItem.system.damage.dice)[@item.parentItem.system.damage.damageType]] damage per weapon damage die of the same damage type as the installed weapon.</p>"
         },
         "hardness": 0,
         "hp": {
@@ -35,7 +35,15 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "key": "Note",
+                "selector": [
+                    "{item|parentItem.id}-area-damage"
+                ],
+                "text": "@Damage[(@item.parentItem.system.damage.dice)[@item.parentItem.system.damage.damageType]]"
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

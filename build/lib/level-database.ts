@@ -88,7 +88,7 @@ class LevelDatabase extends ClassicLevel<string, DBEntry> {
             const embeddedKey = this.#embeddedKey;
             if (embeddedKey && source[embeddedKey] && this.#embeddedDb) {
                 const embeddedDocs = await this.#embeddedDb.getMany(
-                    source[embeddedKey]?.map((embeddedId) => `${docId}.${embeddedId}`) ?? [],
+                    source[embeddedKey]?.map((embeddedId) => `${docId}.${String(embeddedId)}`) ?? [],
                 );
                 source[embeddedKey] = embeddedDocs.filter(R.isTruthy);
             }

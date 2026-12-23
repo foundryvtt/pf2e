@@ -84,7 +84,7 @@ export class MigrationRunnerBase {
                 }
                 if (itemIsOfType(currentItem, "armor", "equipment", "shield", "weapon")) {
                     for (const subitem of currentItem.system.subitems) {
-                        migration.preUpdateItem?.(subitem);
+                        await migration.preUpdateItem?.(subitem);
                     }
                 }
             }
@@ -106,7 +106,7 @@ export class MigrationRunnerBase {
                     }
                     if (itemIsOfType(currentItem, "armor", "equipment", "shield", "weapon")) {
                         for (const subitem of currentItem.system.subitems) {
-                            migration.updateItem?.(subitem);
+                            await migration.updateItem?.(subitem);
                         }
                     }
                 } catch (error) {
@@ -142,7 +142,7 @@ export class MigrationRunnerBase {
             }
             if (itemIsOfType(current, "armor", "equipment", "shield", "weapon")) {
                 for (const subitem of current.system.subitems) {
-                    migration.preUpdateItem?.(subitem);
+                    await migration.preUpdateItem?.(subitem);
                 }
             }
         }
@@ -156,7 +156,7 @@ export class MigrationRunnerBase {
                 }
                 if (itemIsOfType(current, "armor", "equipment", "shield", "weapon")) {
                     for (const subitem of current.system.subitems) {
-                        migration.updateItem?.(subitem);
+                        await migration.updateItem?.(subitem);
                     }
                 }
             } catch (error) {

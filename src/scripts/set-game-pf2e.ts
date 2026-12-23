@@ -37,7 +37,7 @@ import { EarnIncomeDialog } from "./macros/earn-income.ts";
 /** Expose public game.pf2e interface */
 export const SetGamePF2e = {
     onInit: (): void => {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+        // oxlint-disable-next-line typescript/no-unsafe-function-type
         type ActionCollection = Record<string, Function> & Collection<string, Action>;
         const actions = new Collection<string, Action>(
             SystemActions.map((action) => [action.slug, action]),

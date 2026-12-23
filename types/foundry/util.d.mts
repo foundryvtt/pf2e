@@ -23,7 +23,7 @@ declare global {
                   : DeepReadonly<T[K]>;
     };
 
-    type CollectionValue<T> = T extends Collection<string, infer U> ? U : never;
+    type CollectionValue<T extends Collection<string, unknown>> = T["contents"][number];
     type AbstractConstructorOf<T> = abstract new (...args: any[]) => T;
     type ConstructorOf<T> = new (...args: any[]) => T;
     type DocumentConstructorOf<T extends foundry.abstract.Document> = {

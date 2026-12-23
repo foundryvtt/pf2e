@@ -12,7 +12,7 @@ If you would like to contribute to the project, we welcome all support. If you a
 
 ### Building
 
-This project uses Vite to bundle the ES modules and compile the Sass files needed for a build, and it can create a local distribution for your own Foundry server. Follow these steps to build it yourself:
+This project uses Vite to bundle the ES modules and stylesheets needed for a build, and it can create a local distribution for your own Foundry server. Follow these steps to build it yourself:
 
 - Clone the repository into a local folder (e.g. `git clone https://github.com/foundryvtt/pf2e.git`) and navigate to the created folder.
 
@@ -56,4 +56,4 @@ A PR may not contain any AI-written changes. PRs noticed as having any AI-writte
 
 #### Style
 
-We have integrated [Prettier](https://prettier.io/) into this project to enforce a consistent coding style, even if it's not one everybody likes. CI will block merges of any PR that fails the test suite, which includes style linting, or the type check. To check locally, run `pnpm lint` and `pnpm check`. To manually fix style issues, you can call `pnpm lint:fix` from the project environment.
+We have integrated [oxfmt](https://oxc.rs/docs/guide/usage/formatter) into this project to enforce a consistent coding style, even if it's not one everybody likes. CI will block merges of any PR that fails the test suite, which includes style linting, or the type check. To check locally, run `pnpm lint` and `pnpm check`. To manually fix style issues, you can call `pnpm lint:fix` from the project environment.

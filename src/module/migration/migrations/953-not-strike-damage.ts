@@ -99,7 +99,7 @@ export class Migration953NotStrikeDamage extends MigrationBase {
     }
 
     #simplifyModifierSelector<T>(value: T[]): T[] | T {
-        const reduced = R.unique(value).sort();
+        const reduced = R.sortBy(R.unique(value), (s) => String(s));
         return reduced.length === 1 ? reduced[0] : reduced;
     }
 }

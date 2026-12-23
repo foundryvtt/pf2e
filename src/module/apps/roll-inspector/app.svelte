@@ -106,10 +106,12 @@
             {/if}
 
             {#each dice as d, idx}
-                {@const value = [getDamageDiceValueLabel(d, { sign: true }), getDamageDiceOverrideLabel(d)]
-                    .filter(R.isTruthy)
-                    .join(" ")}
-                <li class="modifier" class:disabled={!d.enabled} data-type="dice" data-idx={idx}>
+                {const value = $derived(
+                    [getDamageDiceValueLabel(d, { sign: true }), getDamageDiceOverrideLabel(d)]
+                        .filter(R.isTruthy)
+                        .join(" "),
+                )}
+                <li class={["modifier", { disabled: !d.enabled }]} data-type="dice" data-idx={idx}>
                     <header>
                         <span class="label-slug">{d.label} ({d.slug})</span>
                         <span
@@ -132,7 +134,7 @@
             {/each}
 
             {#each modifiers as m, idx}
-                <li class="modifier" class:disabled={!m.enabled} data-type="modifier" data-idx={idx}>
+                <li class={["modifier", { disabled: !m.enabled }]} data-type="modifier" data-idx={idx}>
                     <header>
                         <span class="label-slug">{m.label} ({m.slug})</span>
                         <span

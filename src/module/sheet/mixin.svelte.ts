@@ -24,7 +24,7 @@ type SvelteAppProps<TContext extends SvelteApplicationRenderContext = SvelteAppl
     getState: () => Readonly<NonNullable<TContext["state"]>>;
 };
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+// oxlint-disable-next-line typescript/explicit-module-boundary-types
 function SvelteApplicationMixin<
     TBase extends AbstractConstructorOf<fa.api.ApplicationV2> & {
         DEFAULT_OPTIONS: DeepPartial<fa.ApplicationConfiguration>;
@@ -87,9 +87,17 @@ function SvelteApplicationMixin<
             svelte.flushSync();
         }
 
+        /** Whole pixels: fractional drag deltas would re-round the content's subpixel offsets as the window moves */
+        protected override _updatePosition(position: fa.ApplicationPosition): fa.ApplicationPosition {
+            const updated = super._updatePosition(position);
+            updated.left = Math.round(updated.left);
+            updated.top = Math.round(updated.top);
+            return updated;
+        }
+
         protected override _onClose(options: fa.ApplicationClosingOptions): void {
             super._onClose(options);
-            svelte.unmount(this.#mount);
+            void svelte.unmount(this.#mount);
         }
     }
 

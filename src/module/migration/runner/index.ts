@@ -259,7 +259,7 @@ export class MigrationRunner extends MigrationRunnerBase {
             const updatedMacro = await this.getUpdatedTable(table.toObject(), migrations);
             const changes = fu.diffObject(table.toObject(), updatedMacro);
             if (Object.keys(changes).length > 0) {
-                table.update(changes, { noHook: true });
+                await table.update(changes, { noHook: true });
             }
         } catch (error) {
             console.warn(error);

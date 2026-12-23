@@ -33,20 +33,77 @@
             {
                 "key": "Note",
                 "outcome": [
-                    "success",
-                    "criticalSuccess"
+                    "success"
                 ],
                 "predicate": [
-                    "ongoing",
+                    {
+                        "not": "item:trait:virulent"
+                    },
                     {
                         "or": [
-                            "disease",
-                            "poison"
+                            "item:trait:disease",
+                            "item:trait:poison"
                         ]
                     }
                 ],
                 "selector": "fortitude",
-                "text": "PF2E.SpecificRule.Feat.FastRecovery.Note",
+                "text": "PF2E.SpecificRule.Feat.FastRecovery.SuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    {
+                        "not": "item:trait:virulent"
+                    },
+                    {
+                        "or": [
+                            "item:trait:disease",
+                            "item:trait:poison"
+                        ]
+                    }
+                ],
+                "selector": "fortitude",
+                "text": "PF2E.SpecificRule.Feat.FastRecovery.CriticalSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "success"
+                ],
+                "predicate": [
+                    "item:trait:virulent",
+                    {
+                        "or": [
+                            "item:trait:disease",
+                            "item:trait:poison"
+                        ]
+                    }
+                ],
+                "selector": "fortitude",
+                "text": "PF2E.SpecificRule.Feat.FastRecovery.VirulentSuccessNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    "item:trait:virulent",
+                    {
+                        "or": [
+                            "item:trait:disease",
+                            "item:trait:poison"
+                        ]
+                    }
+                ],
+                "selector": "fortitude",
+                "text": "PF2E.SpecificRule.Feat.FastRecovery.VirulentCriticalSuccessNote",
                 "title": "{item|name}"
             },
             {

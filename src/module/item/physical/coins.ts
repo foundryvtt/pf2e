@@ -131,7 +131,7 @@ class Coins implements RawCoins {
         const result: RawCoins = {};
         for (const match of priceTag.matchAll(/(\d+)\s*([pgsc]p|credits|upb)/g)) {
             const [value, denominationRaw] = match.slice(1, 3);
-            const denomination = denominationRaw === "credits" ? "sp" : denominationRaw;
+            const denomination = denominationRaw === "credits" || denominationRaw === "upb" ? "sp" : denominationRaw;
             const computedValue = (Number(value) || 0) * quantity;
             if (tupleHasValue(COIN_DENOMINATIONS, denomination)) {
                 result[denomination] = computedValue;

@@ -667,7 +667,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
             "delete-item": async (event) => {
                 return this.deleteItem(await itemFromDOM(event), event);
             },
-            "item-to-chat": async (event): Promise<unknown | void> => {
+            "item-to-chat": async (event): Promise<unknown> => {
                 const item = await itemFromDOM(event);
                 if (item.isOfType("spell")) {
                     const castRank = Number(htmlClosest(event.target, "[data-cast-rank]")?.dataset.castRank ?? NaN);
@@ -1548,7 +1548,7 @@ interface ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.ActorShee
 
 type SheetClickActionHandlers = Record<
     string,
-    ((event: PointerEvent, actionTarget: HTMLElement) => Promise<void | unknown> | void | unknown) | undefined
+    ((event: PointerEvent, actionTarget: HTMLElement) => unknown) | undefined
 >;
 
 export { ActorSheetPF2e, type SheetClickActionHandlers };

@@ -1,8 +1,9 @@
 import { ActorPF2e } from "@actor";
+import { calculateMAPs } from "@actor/helpers.ts";
 import { Modifier, RawModifier, StatisticModifier } from "@actor/modifiers.ts";
 import { DCSlug } from "@actor/types.ts";
 import { SAVE_TYPES } from "@actor/values.ts";
-import type { ItemPF2e } from "@item";
+import type { ItemPF2e, WeaponPF2e } from "@item";
 import { TokenPF2e } from "@module/canvas/index.ts";
 import { RollNotePF2e, RollNoteSource } from "@module/notes.ts";
 import { ActionMacroHelpers } from "@system/action-macros/index.ts";
@@ -134,11 +135,6 @@ class SingleCheckActionVariant extends BaseActionVariant {
 
     override async use(options: Partial<SingleCheckActionUseOptions> = {}): Promise<CheckResultCallback[]> {
         const modifiers = this.modifiers.map((raw) => new Modifier(raw)).concat(options.modifiers ?? []);
-        if (options.multipleAttackPenalty) {
-            const map = options.multipleAttackPenalty;
-            const modifier = map > 0 ? Math.min(2, map) * -5 : map;
-            modifiers.push(new Modifier({ label: "PF2E.MultipleAttackPenalty", modifier }));
-        }
         const notes = (this.notes as SingleCheckActionRollNoteData[])
             .concat(options.notes ?? [])
             .map(toRollNoteSource)
@@ -158,7 +154,11 @@ class SingleCheckActionVariant extends BaseActionVariant {
             title,
             actionGlyph: getActionGlyph(this.cost ?? null) as ActionGlyph,
             callback: (result) => results.push(result),
-            checkContext: (opts) => this.checkContext(opts, { modifiers, rollOptions, slug }),
+            checkContext: (opts) => {
+                const penalty = options.multipleAttackPenalty;
+                const map = this.#createMAPModifier(opts.actor, { penalty, rollOptions, slug });
+                return this.checkContext(opts, { modifiers: map ? [...modifiers, map] : modifiers, rollOptions, slug });
+            },
             createMessage: options.message?.create,
             difficultyClass,
             event: options.event,
@@ -188,6 +188,31 @@ class SingleCheckActionVariant extends BaseActionVariant {
         data: CheckContextData<ItemType>,
     ): CheckMacroContext<ItemType> | undefined {
         return ActionMacroHelpers.defaultCheckContext(opts, data);
+    }
+
+    /** The weapon or unarmed attack this action is performed with, which sets its multiple attack penalty */
+    protected getWeapon(_actor: ActorPF2e, _statistic: string): WeaponPF2e<ActorPF2e> | null {
+        return null;
+    }
+
+    #createMAPModifier(
+        actor: ActorPF2e,
+        { penalty, rollOptions, slug }: { penalty?: number; rollOptions: string[]; slug: string },
+    ): Modifier | null {
+        if (!penalty) return null;
+        const label = "PF2E.MultipleAttackPenalty";
+        if (penalty < 0) return new Modifier({ label, modifier: penalty });
+
+        const increases = penalty >= 2 ? 2 : 1;
+        const weapon = this.getWeapon(actor, slug);
+        if (!weapon) return new Modifier({ label, modifier: increases * -5 });
+
+        const check = actor.getStatistic(slug)?.check;
+        const maps = calculateMAPs(weapon, {
+            domains: check?.domains ?? [],
+            options: check?.createRollOptions({ item: weapon, extraRollOptions: rollOptions }) ?? [],
+        });
+        return new Modifier({ label: maps.label, modifier: maps[`map${increases}`] });
     }
 
     protected toActionCheckPreview(args: {

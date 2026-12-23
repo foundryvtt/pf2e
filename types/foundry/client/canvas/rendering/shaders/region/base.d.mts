@@ -1,4 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import RegionMesh from "@client/canvas/placeables/regions/mesh.mjs";
 import AbstractBaseShader from "../base-shader.mjs";
 

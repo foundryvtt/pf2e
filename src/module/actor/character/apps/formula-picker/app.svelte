@@ -10,7 +10,6 @@
     const { actor, ability, mode, search, onSelect, onDeselect, getState }: SvelteAppProps<FormulaPickerContext> =
         $props();
     const data = $derived(getState());
-    const openStates: Record<string, boolean> = $state({});
 
     const filteredSections = $derived.by(() => {
         const matches = search.matches;
@@ -43,22 +42,15 @@
         <header>{_loc("PF2E.LevelN", { level: section.level })}</header>
         <ol class="items-list">
             {#each section.formulas as formula (formula.item.id)}
-                <li
-                    class="item"
-                    class:selected={formula.selected}
-                    class:faded={mode === "prepare" && !formula.selected}
-                >
+                {let open = $state(false)}
+                <li class={["item", { selected: formula.selected, faded: mode === "prepare" && !formula.selected }]}>
                     <HoverIconButton
                         class="item-image"
                         src={formula.item.img}
                         icon="fa-solid fa-message"
                         onclick={(event) => sendItemToChat(formula.item.uuid, { event, actor })}
                     />
-                    <button
-                        class="name flat"
-                        data-rarity={formula.item.rarity}
-                        onclick={() => (openStates[formula.item.uuid] = !openStates[formula.item.uuid])}
-                    >
+                    <button class="name flat" data-rarity={formula.item.rarity} onclick={() => (open = !open)}>
                         <span>{formula.item.name}</span>
                         <ItemTraits traits={formula.item.traits} rarity={formula.item.rarity} />
                     </button>
@@ -75,7 +67,7 @@
                                 <i class="fa-solid fa-minus"></i>
                             </button>
                             <input
-                                class:selected={formula.selected}
+                                class={{ selected: formula.selected }}
                                 type="number"
                                 placeholder="0"
                                 value={formula.quantity || null}
@@ -100,10 +92,10 @@
                     {:else}
                         <button
                             type="button"
-                            class="select"
-                            class:selected={formula.selected}
+                            class={["select", { selected: formula.selected }]}
                             onclick={() =>
-                                formula.selected ? onDeselect(formula.item.uuid) : onSelect(formula.item.uuid)}
+                                formula.selected ? onDeselect(formula.item.uuid) : onSelect(formula.item.uuid)
+                            }
                             aria-labelledby="tooltip"
                             data-tooltip={formula.selected ? "Cancel" : "Confirm"}
                         >
@@ -113,7 +105,7 @@
                     <ItemSummary
                         uuid={formula.item.uuid}
                         version={formula.item.updatedAt}
-                        open={!!openStates[formula.item.uuid]}
+                        {open}
                         exclude={["traits", "price"]}
                     />
                 </li>
@@ -162,7 +154,7 @@
     }
 
     .item {
-        align-items: top;
+        align-items: flex-start;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -228,7 +220,6 @@
                 &.selected {
                     font-weight: 600;
                     opacity: unset;
-                    color: var();
                 }
             }
         }

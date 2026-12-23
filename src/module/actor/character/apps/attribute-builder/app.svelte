@@ -354,7 +354,7 @@
 <form class="scrollable" autocomplete="off" data-tooltip-class="pf2e">
     <div class="attribute-rows">
         <!-- Header Row -->
-        <header class="row" class:not-eligible={data.build.manual}>
+        <header class={["row", { "not-eligible": data.build.manual }]}>
             <div class="row-heading">
                 <h3>{_loc("PF2E.Actor.Character.AttributeBuilder.Title")}</h3>
             </div>
@@ -369,8 +369,7 @@
 
         <!-- Ancestry Boosts Section -->
         <section
-            class="row double-row"
-            class:not-eligible={data.build.manual}
+            class={["row double-row", { "not-eligible": data.build.manual }]}
             data-section="ancestry"
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.Aria.AncestrySection", {
@@ -404,7 +403,7 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const buttonState = ancestryBoosts.buttons[attribute]}
+                        {const buttonState = $derived(ancestryBoosts.buttons[attribute])}
                         <div class="row-column">
                             {#if buttonState.flaw}
                                 <AttributeButton
@@ -433,8 +432,7 @@
 
         <!-- Voluntary Flaws Section -->
         <section
-            class="row double-row voluntary-flaw-row"
-            class:not-eligible={data.build.manual}
+            class={["row double-row voluntary-flaw-row", { "not-eligible": data.build.manual }]}
             data-section="voluntary"
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.VoluntaryFlaw.Title")}
@@ -469,7 +467,7 @@
                 {#if voluntaryFlaws}
                     <div class="attributes">
                         {#each attributeList as attribute}
-                            {@const buttonState = voluntaryFlaws.buttons[attribute]}
+                            {const buttonState = $derived(voluntaryFlaws.buttons[attribute])}
                             <div class="row-column">
                                 {#if buttonState.flaw}
                                     <AttributeButton
@@ -477,12 +475,15 @@
                                         {attribute}
                                         button={buttonState.flaw}
                                         onclick={(attr) => foundryApp.handleVoluntaryFlaw(attr, "flaw")}
-                                        secondFlaw={buttonState.secondFlaw
-                                            ? {
-                                                  button: buttonState.secondFlaw,
-                                                  onclick: (attr) => foundryApp.handleVoluntaryFlaw(attr, "doubleFlaw"),
-                                              }
-                                            : undefined}
+                                        secondFlaw={
+                                            buttonState.secondFlaw
+                                                ? {
+                                                      button: buttonState.secondFlaw,
+                                                      onclick: (attr) =>
+                                                          foundryApp.handleVoluntaryFlaw(attr, "doubleFlaw"),
+                                                  }
+                                                : undefined
+                                        }
                                     />
                                 {/if}
                                 {#if buttonState.boost}
@@ -504,8 +505,7 @@
 
         <!-- Background Boosts Section -->
         <section
-            class="row"
-            class:not-eligible={data.build.manual}
+            class={["row", { "not-eligible": data.build.manual }]}
             data-section="background"
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.Aria.BackgroundSection", {
@@ -527,7 +527,7 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const buttonState = backgroundBoosts.buttons[attribute]}
+                        {const buttonState = $derived(backgroundBoosts.buttons[attribute])}
                         <div class="row-column">
                             <AttributeButton
                                 type="boost"
@@ -550,8 +550,7 @@
 
         <!-- Class Key Attribute Section -->
         <section
-            class="row"
-            class:not-eligible={data.build.manual}
+            class={["row", { "not-eligible": data.build.manual }]}
             role="group"
             aria-label={_loc("PF2E.Actor.Character.AttributeBuilder.Aria.ClassSection", {
                 name: data.class?.name ?? "",
@@ -567,8 +566,8 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const isKeyOption = data.build.keyOptions?.includes(attribute)}
-                        {@const isSelected = data.build.boosts.class === attribute}
+                        {const isKeyOption = $derived(data.build.keyOptions?.includes(attribute))}
+                        {const isSelected = $derived(data.build.boosts.class === attribute)}
                         <div class="row-column">
                             {#if isKeyOption && !data.build.manual}
                                 <AttributeButton
@@ -589,7 +588,7 @@
         <hr />
 
         <!-- Free Boosts Label -->
-        <div class="row" class:not-eligible={data.build.manual}>
+        <div class={["row", { "not-eligible": data.build.manual }]}>
             <div class="row-heading">
                 <div class="label">
                     <div class="title">{_loc("PF2E.AbilityFree")}</div>
@@ -600,8 +599,7 @@
         <!-- Level Boosts -->
         {#each levelBoosts as boosts}
             <section
-                class="row"
-                class:not-eligible={data.build.manual || !boosts.eligible}
+                class={["row", { "not-eligible": data.build.manual || !boosts.eligible }]}
                 data-section={boosts.isApex ? "apex" : undefined}
                 data-level={boosts.isApex ? undefined : boosts.level}
                 role="group"
@@ -617,7 +615,7 @@
                 </div>
                 <div class="attributes">
                     {#each attributeList as attribute}
-                        {@const buttonState = boosts.buttons[attribute]}
+                        {const buttonState = $derived(boosts.buttons[attribute])}
                         <div class="row-column">
                             <AttributeButton
                                 type={boosts.isApex ? "apex" : "boost"}
@@ -651,7 +649,7 @@
             </div>
             <div class="attributes">
                 {#each attributeList as attribute}
-                    {@const attrData = data.attributeModifiers[attribute]}
+                    {const attrData = $derived(data.attributeModifiers[attribute])}
                     <div class="row-column">
                         {#if data.build.manual}
                             <AttributeButton
@@ -923,7 +921,7 @@
 
         .attributes {
             grid-template-rows: auto min-content;
-            grid-row-gap: var(--spacer-10);
+            row-gap: var(--spacer-10);
         }
 
         .row-column {

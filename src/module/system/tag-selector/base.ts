@@ -43,7 +43,7 @@ abstract class BaseTagSelector<TDocument extends ActorPF2e | ItemPF2e> extends a
 
     protected abstract get configTypes(): readonly SelectableTagField[];
 
-    override async getData(options?: Partial<TagSelectorOptions> | undefined): Promise<TagSelectorData<TDocument>> {
+    override async getData(options?: Partial<TagSelectorOptions>): Promise<TagSelectorData<TDocument>> {
         return {
             ...(await super.getData(options)),
             documentType: (this.document.constructor as typeof foundry.abstract.Document).metadata.label,

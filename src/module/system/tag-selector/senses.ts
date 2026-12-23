@@ -82,7 +82,7 @@ class SenseSelector<TActor extends ActorPF2e> extends BaseTagSelector<TActor> {
     /** Clear checkboxes with empty range inputs */
     protected override _onSubmit(
         event: Event,
-        options?: OnSubmitFormOptions | undefined,
+        options?: OnSubmitFormOptions,
     ): Promise<Record<string, unknown> | false> {
         for (const input of htmlQueryAll<HTMLInputElement>(this.element[0], "input[type=number]:not(:disabled)")) {
             const checkbox = htmlQuery<HTMLInputElement>(htmlClosest(input, "tr"), "input[type=checkbox]");

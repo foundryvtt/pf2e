@@ -25,7 +25,30 @@
             "remaster": true,
             "title": "Starfinder Tech Core"
         },
-        "rules": [],
+        "rules": [
+            {
+                "choices": [
+                    {
+                        "label": "PF2E.SpecificLore.LifeScience",
+                        "value": "life-science-lore"
+                    },
+                    {
+                        "label": "PF2E.SpecificLore.PhysicalScience",
+                        "value": "physical-science-lore"
+                    }
+                ],
+                "flag": "scienceLore",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Lore"
+            },
+            {
+                "key": "GrantItem",
+                "preselectChoices": {
+                    "lore": "{item|flags.system.rulesSelections.scienceLore}"
+                },
+                "uuid": "Compendium.sf2e.feats.Item.Additional Lore"
+            }
+        ],
         "subfeatures": {
             "proficiencies": {},
             "senses": {},

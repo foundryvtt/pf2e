@@ -1,33 +1,43 @@
 import type { CompendiumUUID } from "@client/utils/helpers.d.mts";
 import type { ConditionSource } from "@item/base/data/index.ts";
 import { svelte as sveltePlugin, vitePreprocess } from "@sveltejs/vite-plugin-svelte";
-import { execSync } from "child_process";
+import { execFile } from "child_process";
 import fs from "fs-extra";
 import { globSync } from "glob";
 import { minify } from "oxc-minify";
 import path from "path";
 import Peggy from "peggy";
+import { promisify } from "util";
 import * as Vite from "vite";
-import checker from "vite-plugin-checker";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import duplicates from "./build/duplicates.json" with { type: "json" };
+import { typecheckPlugin } from "./build/lib/typecheck-plugin.ts";
 import { sluggify } from "./src/util/misc.ts";
 import pf2eManifest from "./system.pf2e.json" with { type: "json" };
 import sf2eManifest from "./system.sf2e.json" with { type: "json" };
 
 const ROOT_DIR = import.meta.dirname;
+const execFileAsync = promisify(execFile);
 const [SYSTEM_ID, systemJSON] =
     process.env.SYSTEM_ID === "sf2e" ? (["sf2e", sf2eManifest] as const) : (["pf2e", pf2eManifest] as const);
-const CONDITION_SOURCES = ((): ConditionSource[] => {
-    const build = (systemId: "pf2e" | "sf2e"): ConditionSource[] => {
-        const output = execSync(`pnpm build:conditions --system=${systemId}`, { encoding: "utf-8" });
-        return JSON.parse(output.slice(output.indexOf("[")));
+// Started here and awaited at the end of the config, so the rest of the config loads while the conditions build
+const CONDITION_SOURCES_PROMISE = (async (): Promise<ConditionSource[]> => {
+    // A separate process per system: the condition build imports src through tsconfig path aliases, which the config
+    // loader can't resolve, and CompendiumPack keeps state that would mix two systems in one process
+    const build = async (systemId: "pf2e" | "sf2e"): Promise<ConditionSource[]> => {
+        const { stdout, stderr } = await execFileAsync(
+            process.execPath,
+            ["--import", "tsx", "build/conditions.ts", `--system=${systemId}`],
+            { cwd: ROOT_DIR, encoding: "utf-8", maxBuffer: 32 * 1024 * 1024 },
+        );
+        if (stderr) process.stderr.write(stderr);
+        return JSON.parse(stdout);
     };
-    const sources = build(SYSTEM_ID);
-    if (SYSTEM_ID === "sf2e") return sources;
+    if (SYSTEM_ID === "sf2e") return build("sf2e");
+    const [sources, sf2eSources] = await Promise.all([build("pf2e"), build("sf2e")]);
     // SF2e-only conditions can reach pf2e worlds through sf2e-anachronism
     const slugs = new Set(sources.map((s) => s.system.slug));
-    return [...sources, ...build("sf2e").filter((s) => !slugs.has(s.system.slug))];
+    return [...sources, ...sf2eSources.filter((s) => !slugs.has(s.system.slug))];
 })();
 const EN_JSON = JSON.parse(fs.readFileSync("./static/lang/en.json", { encoding: "utf-8" }));
 
@@ -36,16 +46,31 @@ function getUuidRedirects({ systemId }: { systemId: SystemId }): Record<Compendi
     const redirectJSON = JSON.parse(
         fs.readFileSync(path.resolve(ROOT_DIR, "build", "uuid-redirects", `${systemId}.json`), "utf-8"),
     );
+    // Documents in pack subfolders are found through one listing per pack instead of a glob per redirect
+    const subfolderFiles = new Map<string, Map<string, string>>();
+    const findInSubfolders = (dirPath: string, filename: string): string | undefined => {
+        let files = subfolderFiles.get(dirPath);
+        if (!files) {
+            files = new Map();
+            for (const filePath of globSync(path.resolve(dirPath, "**/*.json"), { windowsPathsNoEscape: true })) {
+                const basename = path.basename(filePath);
+                if (!files.has(basename)) files.set(basename, filePath);
+            }
+            subfolderFiles.set(dirPath, files);
+        }
+        return files.get(filename);
+    };
     for (const [from, to] of Object.entries<string>(redirectJSON)) {
         const [, , pack, documentType, name] = to.split(".", 5);
         const packDir = systemJSON.packs
             .find((p) => p.type === documentType && p.name === pack)
             ?.path.replace(/^packs/, `packs/${systemId}`);
-        const dirPath = path.resolve(ROOT_DIR, packDir ?? "");
+        if (!packDir) throw new Error(`No ${documentType} pack named ${pack} for UUID redirect ${from}`);
+        const dirPath = path.resolve(ROOT_DIR, packDir);
         const filename = `${sluggify(name)}.json`;
         const jsonPath = fs.existsSync(path.resolve(dirPath, filename))
             ? path.resolve(dirPath, filename)
-            : globSync(path.resolve(dirPath, "**", filename), { windowsPathsNoEscape: true }).at(0);
+            : findInSubfolders(dirPath, filename);
         if (!jsonPath) throw new Error(`Failure looking up pack JSON for ${to}`);
         const docJSON = JSON.parse(fs.readFileSync(jsonPath, "utf-8"));
         const id = docJSON._id;
@@ -82,7 +107,7 @@ function getSF2ePacks(): Record<string, { name: string; ids: Set<string> } | und
     );
 }
 
-const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
+const config = Vite.defineConfig(async ({ command, mode }): Promise<Vite.UserConfig> => {
     const buildMode = mode === "production" ? "production" : "development";
     const outDir = `dist/${SYSTEM_ID}`;
     const rollGrammar = fs.readFileSync("roll-grammar.peggy", { encoding: "utf-8" });
@@ -108,13 +133,19 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
     // sf2e styling is appended to the main stylesheet only. Svelte components are system-agnostic and theme
     // themselves through CSS custom properties.
     const stylesDir = path.resolve(ROOT_DIR, "src/styles").split(path.sep).join("/");
+    const staticDir = path.resolve(ROOT_DIR, "static").split(path.sep).join("/");
     const sf2eStyles: Vite.Plugin = {
         name: "sf2e-styles",
         enforce: "pre",
         transform: (code, id) => {
             if (SYSTEM_ID !== "sf2e") return;
-            if (id === `${stylesDir}/main.css`) return `${code}\n@import "./sf2e/index.css" layer(base);`;
-            if (id === `${stylesDir}/vite-hmr.css`) return `${code}\n@import "./sf2e/index.css" layer(system.base);`;
+            if (id === `${stylesDir}/main.css`) {
+                return `${code}\n@import "./sf2e/tokens.css" layer(tokens);\n@import "./sf2e/index.css" layer(base);`;
+            }
+            if (id === `${stylesDir}/vite-hmr.css`) {
+                const tokens = `@import "./sf2e/tokens.css" layer(system.tokens);`;
+                return `${code}\n${tokens}\n@import "./sf2e/index.css" layer(system.base);`;
+            }
             return;
         },
     };
@@ -128,8 +159,8 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         style: ({ content, filename }: { content: string; filename?: string }) =>
             filename?.includes("node_modules") ? undefined : { code: `@layer ${systemLayer}components { ${content} }` },
     };
-    // Third-party CSS keeps its place at the start of the base rules. It can end up ahead of layers.css in the
-    // bundle, so it repeats the layer order to keep its own layer from being declared first.
+    // Third-party CSS gets its own layer. It can end up ahead of layers.css in the bundle, so it repeats the layer
+    // order to keep its own layer from being declared first.
     const layerOrder = fs
         .readFileSync(path.resolve(ROOT_DIR, "src/styles/layers.css"), "utf-8")
         .match(/@layer [^;]+;/)?.[0];
@@ -137,7 +168,7 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         name: "vendor-layer",
         transform: (code, id) => {
             if (!/node_modules\/.+\.css$/.test(id)) return;
-            const layered = `${layerOrder}\n@layer base { ${code} }`;
+            const layered = `${layerOrder}\n@layer vendor { ${code} }`;
             return command === "serve" ? `@layer system { ${layered} }` : layered;
         },
     };
@@ -146,8 +177,9 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         sf2eStyles,
         vendorLayer,
         // CI type-checks in its own job with svelte-check, which also covers .ts files
-        checker({ typescript: true, enableBuild: !process.env.CI }),
+        typecheckPlugin({ root: ROOT_DIR, build: !process.env.CI }),
         sveltePlugin({
+            configFile: false,
             preprocess: [vitePreprocess(), componentLayer],
         }),
     ];
@@ -243,7 +275,8 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
                 name: "hmr-handler",
                 apply: "serve",
                 handleHotUpdate(context) {
-                    if (context.file.startsWith(path.resolve(outDir))) return;
+                    // Only static/ holds the system's lang files and templates
+                    if (!context.file.startsWith(`${staticDir}/`)) return;
                     if (context.file.endsWith("en.json")) {
                         const basePath = context.file.slice(context.file.indexOf("lang/"));
                         console.debug(`Updating lang file at ${basePath}`);
@@ -258,7 +291,7 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
                     } else if (context.file.endsWith(".hbs")) {
                         const basePath = context.file.slice(context.file.indexOf("templates/"));
                         console.debug(`Updating template file at ${basePath}`);
-                        fs.promises.copyFile(context.file, `${outDir}/${basePath}`).then(() => {
+                        void fs.promises.copyFile(context.file, `${outDir}/${basePath}`).then(() => {
                             context.server.ws.send({
                                 type: "custom",
                                 event: "template-update",
@@ -308,6 +341,9 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
               }
             : {};
 
+    const uuidRedirects = getUuidRedirects({ systemId: SYSTEM_ID });
+    const CONDITION_SOURCES = await CONDITION_SOURCES_PROMISE;
+
     return {
         base: command === "build" ? "./" : `/systems/${SYSTEM_ID}/`,
         publicDir: "static",
@@ -318,7 +354,7 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
             CONDITION_SOURCES: JSON.stringify(CONDITION_SOURCES),
             EN_JSON: JSON.stringify(EN_JSON),
             ROLL_PARSER: JSON.stringify(ROLL_PARSER),
-            UUID_REDIRECTS: JSON.stringify(getUuidRedirects({ systemId: SYSTEM_ID })),
+            UUID_REDIRECTS: JSON.stringify(uuidRedirects),
             fa: "foundry.applications",
             fav1: "foundry.appv1",
             fc: "foundry.canvas",
@@ -328,7 +364,11 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
         },
         resolve: { tsconfigPaths: true },
         // Pre-bundle dependencies before the first hot request since we don't have HTML for vite to scan
-        optimizeDeps: { entries: ["src/pf2e.ts"] },
+        optimizeDeps: {
+            entries: ["src/pf2e.ts"],
+            // Prebundling compiles a Svelte library's styles into an unlayered <style>, outranking all system CSS
+            exclude: ["svelecte"],
+        },
         build: {
             outDir,
             emptyOutDir: false, // Fails if world is running due to compendium locks: handled with `npm run clean`
@@ -366,7 +406,7 @@ const config = Vite.defineConfig(({ command, mode }): Vite.UserConfig => {
             watch: { ignored: ["dist", "packs", "packs-temp", "tests"].map((d) => path.resolve(ROOT_DIR, d, "**")) },
         },
         plugins,
-        css: { devSourcemap: buildMode === "development" },
+        dev: { sourcemap: { js: true, css: buildMode === "development" } },
     };
 });
 

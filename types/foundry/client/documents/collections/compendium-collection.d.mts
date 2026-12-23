@@ -5,7 +5,6 @@ import {
     DatabaseCreateOperation,
     DatabaseOperation,
     DatabaseUpdateOperation,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     Document,
 } from "@common/abstract/_module.mjs";
 import { DocumentOwnershipLevel, DocumentOwnershipNumber, ImageFilePath } from "@common/constants.mjs";
@@ -13,7 +12,6 @@ import Collection from "@common/utils/collection.mjs";
 import { ApplicationRenderOptions } from "../../applications/_types.mjs";
 import { CompendiumDocument, User } from "../_module.mjs";
 import DocumentCollection from "../abstract/document-collection.mjs";
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import WorldCollection from "../abstract/world-collection.mjs";
 
 /**

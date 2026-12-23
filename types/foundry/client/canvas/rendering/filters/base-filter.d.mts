@@ -24,5 +24,5 @@ export default abstract class AbstractBaseFilter extends BaseShaderMixin(PIXI.Fi
      * @param initialUniforms Initial uniform values which override filter defaults
      * @returns The constructed AbstractFilter instance.
      */
-    static create(initialUniforms?: object | undefined): AbstractBaseFilter;
+    static create(initialUniforms?: object): AbstractBaseFilter;
 }

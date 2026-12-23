@@ -93,10 +93,6 @@
                             color: var(--color-disabled);
                             text-decoration: line-through;
                         }
-
-                        .toggle-formula-expended {
-                            color: var(--color-pf-primary);
-                        }
                     }
 
                     .formula-header {
@@ -121,7 +117,6 @@
 
                         h3 {
                             margin: 0;
-                            padding: 0;
                             text-transform: capitalize;
                             font-size: var(--font-size-12);
                             font-weight: 500;
@@ -291,6 +286,8 @@
                         .item-controls {
                             grid-area: controls;
                             justify-self: end;
+                            display: flex;
+                            gap: var(--spacer-3);
                             font-size: var(--font-size-12);
                             margin-right: var(--spacer-4);
                         }
@@ -299,7 +296,7 @@
                             grid-column: 1 / 7;
                             padding: var(--spacer-8);
                             border-bottom: 1px solid var(--sub);
-                            border-top: 1px solid rgb(67.5716440422%, 64.5550527903%, 63.8009049774%);
+                            border-top: 1px solid hsl(from var(--sub) h s calc(l + 30));
                             background-color: rgba(248, 244, 241, 0.5);
                             width: 100%;
 
@@ -319,7 +316,7 @@
                 }
 
                 .crafting-entry {
-                    --controls-width: 3rem;
+                    --controls-width: 3.5rem;
                 }
 
                 .known-formulas {
@@ -329,7 +326,6 @@
                         align-items: center;
                         background: none;
                         border: none;
-                        display: flex;
                         min-height: 2em;
                         opacity: 0.85;
                         white-space: nowrap;

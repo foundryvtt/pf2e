@@ -31,7 +31,10 @@ export class Migration946RetirePotencyStrikingREs extends MigrationBase {
         const unarmedIndex = predicate.findIndex((p) => p === "unarmed");
         if (unarmedIndex !== undefined && unarmedIndex >= 0) {
             predicate.splice(unarmedIndex, 1, "item:category:unarmed");
-        } else if (/^unarmed-/.test(String(rule.selector)) && !predicate?.some((p) => p === "item:category:unarmed")) {
+        } else if (
+            String(rule.selector).startsWith("unarmed-") &&
+            !predicate?.some((p) => p === "item:category:unarmed")
+        ) {
             predicate?.unshift("item:category:unarmed");
         }
         if (predicate.length === 0) delete rule.predicate;

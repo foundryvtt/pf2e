@@ -1,0 +1,108 @@
+{
+    "_id": "aUZtHdYsmQOuM23u",
+    "img": "icons/commodities/flowers/blooms-pink.webp",
+    "name": "Effect: Foxglove Token - Armor",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.equipment-srd.Item.Foxglove Token], @UUID[Compendium.pf2e.equipment-srd.Item.Foxglove Token (Greater)], @UUID[Compendium.pf2e.equipment-srd.Item.Foxglove Token (Major)]</p>\n<p>You gain resistance to poison.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder #202: Severed at the Root"
+        },
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:foxglove-token",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Foxglove Token"
+                    },
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:foxglove-token-greater",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Foxglove Token (Greater)"
+                    },
+                    {
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:foxglove-token-major",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": "Compendium.pf2e.equipment-srd.Item.Foxglove Token (Major)"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
+                "rollOption": "foxglove-token"
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "foxglove-token:foxglove-token"
+                ],
+                "type": "poison",
+                "value": 2
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "foxglove-token:foxglove-token-greater"
+                ],
+                "type": "poison",
+                "value": 5
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "foxglove-token:foxglove-token-major"
+                ],
+                "type": "poison",
+                "value": 10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

@@ -28,6 +28,9 @@
                     "title": ""
                 },
                 "rules": [],
+                "showSlotlessLevels": {
+                    "value": false
+                },
                 "slots": {},
                 "slug": null,
                 "spelldc": {
@@ -37,7 +40,8 @@
                 },
                 "tradition": {
                     "value": "occult"
-                }
+                },
+                "traits": {}
             },
             "type": "spellcastingEntry"
         },
@@ -514,7 +518,7 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p>You transport the target into an extradimensional maze of eldritch origin and trap it there. Once each turn, the target can spend 1 action to attempt a Survival check or Perception check against your spell DC to escape the maze. The possible outcomes are as follows. Teleportation magic doesn't help the creature escape unless the magic can transport across planes, such as plane shift. When the spell ends, either because the target escaped or the duration ran out, the target returns to the space it occupied when it was banished, or to the nearest space if the original is now filled.</p>\n<hr /><p><strong>Critical Success</strong> The target escapes and the spell ends.</p>\n<p><strong>Success</strong> The target is on the right path to the exit. If the target was already on the right path, it escapes the maze and the spell ends.</p>\n<p><strong>Failure</strong> The target makes no progress toward escape.</p>\n<p><strong>Critical Failure</strong> The target makes no progress toward escape, and if it was on the right path, it no longer is.</p>"
+                    "value": "<p>You transport the target into an extradimensional maze of eldritch origin and trap it there. Once each turn, the target can spend 1 action to attempt a @Check[survival|against:spell|rollerRole:target] check or @Check[perception|against:spell|rollerRole:target] check against your spell DC to escape the maze. The possible outcomes are as follows. Teleportation magic doesn't help the creature escape unless the magic can transport across planes, such as @UUID[Compendium.pf2e.spells-srd.Item.Interplanar Teleport]{Plane Shift}. When the spell ends, either because the target escaped or the duration ran out, the target returns to the space it occupied when it was banished, or to the nearest space if the original is now filled.</p><hr /><p><strong>Critical Success</strong> The target escapes and the spell ends.</p>\n<p><strong>Success</strong> The target is on the right path to the exit. If the target was already on the right path, it escapes the maze and the spell ends.</p>\n<p><strong>Failure</strong> The target makes no progress toward escape.</p>\n<p><strong>Critical Failure</strong> The target makes no progress toward escape, and if it was on the right path, it no longer is.</p>"
                 },
                 "duration": {
                     "sustained": true,
@@ -827,22 +831,23 @@
                     }
                 },
                 "description": {
-                    "value": "<p>You cause any spells cast on the target to spill out their energy in harmful surges. The target must attempt a Will save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> Whenever the target becomes affected by a spell with a duration, the target takes @Damage[2d12[persistent,force]] damage. Each time it takes persistent force damage from spellwrack, it reduces the remaining duration of spells affecting it by 1 round. Only a successful Arcana check against your spell DC can help the target recover from the @UUID[Compendium.pf2e.conditionitems.Item.Persistent Damage]; the curse and the Persistent Damage end after 1 minute.</p>\n<p><strong>Failure</strong> As success, but the curse and Persistent Damage do not end on their own.</p>\n<p><strong>Critical Failure</strong> As failure, but the persistent force damage is 4d12.</p>"
+                    "value": "<p>You cause any spells cast on the target to spill out their energy in harmful surges. The target must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> Whenever the target becomes affected by a spell with a duration, the target takes @Damage[2d12[persistent,force]] damage. Each time it takes persistent force damage from <em>spellwrack</em>, it reduces the remaining duration of spells affecting it by 1 round. Only a successful @Check[arcana|against:spell|rollerRole:target] check against your spell DC can help the target recover from the persistent damage; the curse and the persistent damage end after 1 minute.</p>\n<p><strong>Failure</strong> As success, but the curse and persistent damage do not end on their own.</p>\n<p><strong>Critical Failure</strong> As failure, but the persistent force damage is @Damage[4d12[persistent,force]|shortLabel].</p>"
                 },
                 "duration": {
                     "sustained": false,
                     "value": ""
                 },
                 "level": {
-                    "value": 7
+                    "value": 6
                 },
                 "location": {
+                    "heightenedLevel": 7,
                     "value": "hw7F7aaLP2U1MYZy"
                 },
                 "publication": {
-                    "license": "OGL",
-                    "remaster": false,
-                    "title": ""
+                    "license": "ORC",
+                    "remaster": true,
+                    "title": "Pathfinder Player Core"
                 },
                 "range": {
                     "value": "30 feet"
@@ -1407,7 +1412,7 @@
                 },
                 "category": "offensive",
                 "description": {
-                    "value": "<p>Hala pulls back a portion of golden thread related to a creature within 100 feet. As the thread frays, the creature is forced to relive that instant of their life. The targeted creature attempts a @Check[will|dc:42] save. It then becomes temporarily immune to Reel Thread for 1 minute.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is momentarily distracted as the moment replays in their mind. They become @UUID[Compendium.pf2e.conditionitems.Item.Stupefied]{Stupefied 1} until the end of their turn.</p>\n<p><strong>Failure</strong> The target is compelled to relive their most recent moments. Whatever actions the target uses on their next turn, they must repeat on their following turn. The actions must be repeated in the same order and as close to the same specifics as possible. For example, if the target makes an attack, they must repeat the attack against the same creature, if possible, and if the target moves, they must move the same distance and direction, if possible, on their next turn. If the target can't repeat an action, such as Casting a Spell that has been exhausted or needing to target a creature that has died, they can act as they choose for that action but become stupefied 1 until the end of their turn.</p>\n<p><strong>Critical Failure</strong> As failure, except the creature takes a –2 circumstance penalty to all checks they attempts when they repeats their actions.</p>"
+                    "value": "<p>Hala pulls back a portion of golden thread related to a creature within 100 feet. As the thread frays, the creature is forced to relive that instant of their life. The targeted creature attempts a @Check[will|dc:42|options:inflicts:stupefied] save. It then becomes temporarily immune to Reel Thread for 1 minute.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is momentarily distracted as the moment replays in their mind. They become @UUID[Compendium.pf2e.conditionitems.Item.Stupefied]{Stupefied 1} until the end of their turn.</p>\n<p><strong>Failure</strong> The target is compelled to relive their most recent moments. Whatever actions the target uses on their next turn, they must repeat on their following turn. The actions must be repeated in the same order and as close to the same specifics as possible. For example, if the target makes an attack, they must repeat the attack against the same creature, if possible, and if the target moves, they must move the same distance and direction, if possible, on their next turn. If the target can't repeat an action, such as Casting a Spell that has been exhausted or needing to target a creature that has died, they can act as they choose for that action but become stupefied 1 until the end of their turn.</p>\n<p><strong>Critical Failure</strong> As failure, except the creature takes a –2 circumstance penalty to all checks they attempt when they repeat their actions.</p>"
                 },
                 "publication": {
                     "license": "OGL",

@@ -1,5 +1,4 @@
 import { ActorSourcePF2e } from "@actor/data/index.ts";
-import type { ImageFilePath } from "@common/constants.d.mts";
 import { ItemSourcePF2e } from "@item/base/data/index.ts";
 import { recursiveReplaceString } from "@util";
 import { MigrationBase } from "../base.ts";
@@ -51,7 +50,7 @@ export class Migration938RenameBroochesAndThroned extends MigrationBase {
         }
     }
 
-    #maybeReplace<T extends string | ImageFilePath>(img: T): T {
+    #maybeReplace<T extends string>(img: T): T {
         return img
             .replace(regex, (match) => match.replace("broach", "brooch"))
             .replace(

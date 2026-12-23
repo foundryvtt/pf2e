@@ -42,7 +42,7 @@ export default class ActorDelta<TParent extends TokenDocument | null> extends Cl
     override prepareEmbeddedDocuments(): void;
 
     override updateSource(
-        changes?: Record<string, unknown> | undefined,
+        changes?: Record<string, unknown>,
         options?: DocumentSourceUpdateContext,
     ): DeepPartial<this["_source"]>;
 

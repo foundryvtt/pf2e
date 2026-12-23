@@ -46,7 +46,7 @@ class TokenLayerPF2e<TObject extends TokenPF2e> extends fc.layers.TokenLayer<TOb
                 window: {
                     title: _loc("DOCUMENT.Delete", { type: _loc(TokenDocument.metadata.label) }),
                 },
-                content: `<p><strong>${_loc("COMMON.AreYouSure")}</strong></p>${warnings.map((w) => `<p>${_loc(w)}</p>`)}`,
+                content: `<p><strong>${_loc("COMMON.AreYouSure")}</strong></p>${warnings.map((w) => `<p>${_loc(w)}</p>`).join("")}`,
             })) ?? false
         );
     }

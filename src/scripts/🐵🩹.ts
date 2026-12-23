@@ -9,9 +9,11 @@ function monkeyPatchFoundry(): void {
     foundry.prosemirror.ProseMirrorMenu.prototype._toggleTextBlock = toggleTextBlock;
 }
 
-// ProseMirrorMenu functions
+// ProseMirrorMenu functions, invoked with `call` below
+/* oxlint-disable typescript/unbound-method */
 const superIsMarkActive = foundry.prosemirror.ProseMirrorMenu.prototype._isMarkActive;
 const superIsNodeActive = foundry.prosemirror.ProseMirrorMenu.prototype._isNodeActive;
+/* oxlint-enable typescript/unbound-method */
 
 function isMarkActive(this: ProseMirrorMenu, item: ProseMirrorMenuItem): boolean {
     if (!item.action.startsWith("pf2e-")) superIsMarkActive.call(this, item);

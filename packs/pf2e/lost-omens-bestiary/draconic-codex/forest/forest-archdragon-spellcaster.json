@@ -554,7 +554,7 @@
                 "compendiumSource": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
             },
             "folder": "fi1AYNmuCRvoT15b",
-            "img": "icons/magic/nature/root-vine-entangle-foot-green.webp",
+            "img": "icons/magic/nature/root-vine-thorned-coil-green.webp",
             "name": "Nature's Enmity",
             "sort": 700000,
             "system": {
@@ -566,15 +566,26 @@
                     "value": ""
                 },
                 "counteraction": false,
-                "damage": {},
+                "damage": {
+                    "EkeTnQSY3d3aBkhJ": {
+                        "applyMod": false,
+                        "category": null,
+                        "formula": "2d10",
+                        "kinds": [
+                            "damage"
+                        ],
+                        "materials": [],
+                        "type": "slashing"
+                    }
+                },
                 "defense": {
                     "save": {
-                        "basic": false,
+                        "basic": true,
                         "statistic": "reflex"
                     }
                 },
                 "description": {
-                    "value": "<p>Animals, plants, and fungi in the area turn against the targets. Each target suffers from the following effects as long as it remains in the area.</p><ul><li>Vegetation springs up from every surface, giving each target a –10-foot circumstance penalty to its Speed any time it's adjacent to the plants and fungi.</li><li>Aggressive animals attack unpredictably. At the start of its turn, each target rolls a @Check[flat|dc:8]. On a failure, it's attacked by creatures that deal @Damage[2d10[slashing]] damage. The target attempts a basic Reflex save and is @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard] for 1 round on any outcome other than a critical success.</li><li><p>The target loses any connection to nature or natural creatures. The target must succeed at a @Check[flat|dc:5] when casting any primal spell or the spell fails. Furthermore, animal, fungus, and plant creatures become hostile to it, even one with a strong bond to the target, such as an animal companion.</p></li></ul><p>The GM might decide that you can't subject some creatures, such as an emissary of a nature deity, to the ire of nature.</p>"
+                    "value": "<p>Animals, plants, and fungi in the area turn against the targets. Each target suffers from the following effects as long as it remains in the area.</p><ul><li><p>Vegetation springs up from every surface, giving each target a –10-foot circumstance penalty to its Speed any time it's adjacent to the plants and fungi.</p></li><li><p>Aggressive animals attack unpredictably. At the start of its turn, each target rolls a @Check[flat|dc:8|showDC:all]. On a failure, it's attacked by creatures that deal 2d10 slashing damage. The target attempts a basic Reflex save and is @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard] for 1 round on any outcome other than a critical success.</p></li><li><p>The target loses any connection to nature or natural creatures. The target must succeed at a @Check[flat|dc:5|showDC:all] when casting any primal spell or the spell fails. Furthermore, animal, fungus, and plant creatures become hostile to it, even one with a strong bond to the target, such as an animal companion.</p></li></ul><p>The GM might decide that you can't subject some creatures, such as an emissary of a nature deity, to the ire of nature.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Spell Effect: Nature's Enmity]</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -1151,7 +1162,7 @@
                     }
                 },
                 "description": {
-                    "value": "<p>You transform the target creature into a harmless animal appropriate to the area, with effects based on its Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target's body gains minor features of the harmless animal. Its insides churn as they partially transform, causing it to be @UUID[Compendium.pf2e.conditionitems.Item.Sickened]{Sickened 1}. When it recovers from the sickened condition, its features revert to normal.</p>\n<p><strong>Failure</strong> The target transforms for 1 minute but keeps its mind. If it spends all its actions on its turn concentrating on its original form, it can attempt a @Check[will] save to end the effect immediately.</p>\n<p><strong>Critical Failure</strong> The target is transformed into the chosen harmless animal, body and mind, for an unlimited duration.</p>"
+                    "value": "<p>You transform the target creature into a harmless animal appropriate to the area, with effects based on its Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target's body gains minor features of the harmless animal. Its insides churn as they partially transform, causing it to be @UUID[Compendium.pf2e.conditionitems.Item.Sickened]{Sickened 1}. When it recovers from the sickened condition, its features revert to normal.</p>\n<p><strong>Failure</strong> The target transforms for 1 minute but keeps its mind. If it spends all its actions on its turn concentrating on its original form, it can attempt a @Check[will|against:spell] save to end the effect immediately.</p>\n<p><strong>Critical Failure</strong> The target is transformed into the chosen harmless animal, body and mind, for an unlimited duration.</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -2293,7 +2304,7 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p>You can either transform into a plant or merge with plant matter. While transformed, you can't move or affect anything outside the plant, but you can cast spells as long as they don't require line of effect beyond the plant. You can Dismiss this spell.</p>\n<ul>\n<li><strong>Merge with Plants</strong> The spell's duration is 10 minutes. While casting the spell, you must touch a plant with enough volume to fit you and your possessions or the spell is disrupted. While merged, you can hear, but not see, what's going on outside the plant. If the plant takes damage while you're inside it, you're expelled from the plant and take 10d6 damage. <em>Magic passage</em> expels you without dealing damage. The spell ends if you're ever outside the plant.</li>\n<li><strong>Turn into a Plant</strong> The spell's duration is 8 hours. You become a Large plant—typically a tree. Perception checks don't reveal your true nature, but a successful Nature or Survival check against your spell DC reveals that you appear to be a plant that is strangely new to the area. While in this form, you can observe everything around you, using your normal senses. As a plant, your AC is 20, and only status bonuses, status penalties, circumstance bonuses, and circumstance penalties affect you. Any successes and critical successes you roll on Reflex saves are failures\n</li>\n</ul>"
+                    "value": "<p>You can either transform into a plant or merge with plant matter. While transformed, you can't move or affect anything outside the plant, but you can cast spells as long as they don't require line of effect beyond the plant. You can Dismiss this spell.</p>\n<ul>\n<li><strong>Merge with Plants</strong> The spell's duration is 10 minutes. While casting the spell, you must touch a plant with enough volume to fit you and your possessions or the spell is disrupted. While merged, you can hear, but not see, what's going on outside the plant. If the plant takes damage while you're inside it, you're expelled from the plant and take 10d6 damage. <em>Magic passage</em> expels you without dealing damage. The spell ends if you're ever outside the plant.</li>\n<li><strong>Turn into a Plant</strong> The spell's duration is 8 hours. You become a Large plant—typically a tree. Perception checks don't reveal your true nature, but a successful Nature or Survival check against your spell DC reveals that you appear to be a plant that is strangely new to the area. While in this form, you can observe everything around you, using your normal senses. As a plant, your AC is 20, and only status bonuses, status penalties, circumstance bonuses, and circumstance penalties affect you. Any successes and critical successes you roll on Reflex saves are failures.</li>\n</ul>"
                 },
                 "duration": {
                     "sustained": false,
@@ -2997,7 +3008,7 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p>You obscure the tracks you leave behind. The DC of checks to Track you gains a +4 status bonus or is equal to your spell DC, whichever results in a higher DC.</p>\n<hr />\n<p><strong>Heightened (2nd)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (4th)</strong> The duration increases to 8 hours. The spell has a range of 20 feet and an area of a 20-foot-emanation, affecting up to 10 creatures of your choice within that area.</p>"
+                    "value": "<p>You obscure the tracks you leave behind. The DC of checks to @UUID[Compendium.pf2e.actionspf2e.Item.Track] you gains a +4 status bonus or is equal to your spell DC, whichever results in a higher DC.</p><hr /><p><strong>Heightened (2nd)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (4th)</strong> The duration increases to 8 hours. The spell has a range of 20 feet and targets up to 10 creatures.</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -3006,13 +3017,11 @@
                 "heightening": {
                     "levels": {
                         "4": {
-                            "area": {
-                                "areaType": "emanation",
-                                "type": "burst",
-                                "value": 20
-                            },
                             "range": {
                                 "value": "20 feet"
+                            },
+                            "target": {
+                                "value": "up to 10 creatures"
                             }
                         }
                     },

@@ -5,7 +5,8 @@ import User from "@client/documents/user.mjs";
 import { ElevatedPoint, Point, Rectangle } from "@common/_types.mjs";
 import { CanvasQuadtree } from "../geometry/_module.mjs";
 import { Token } from "../placeables/_module.mjs";
-import { CanvasHistoryEvent, PlaceablesLayerOptions } from "./_types.mjs";
+import { TokenSource } from "@common/documents/token.mjs";
+import { CanvasHistoryEvent, PlaceablesLayerOptions, TokenPlacementOptions } from "./_types.mjs";
 import PlaceablesLayer, { MinusOneToOne, PlaceablesLayerPointerEvent } from "./base/placeables-layer.mjs";
 
 export type TokenOcclusionMode = (typeof CONST.TOKEN_OCCLUSION_MODES)[keyof typeof CONST.TOKEN_OCCLUSION_MODES];
@@ -156,6 +157,25 @@ export default class TokenLayer<TObject extends Token = Token> extends Placeable
     static override prepareSceneControls(): SceneControl;
 
     protected override _highlightObjects(active: boolean): void;
+
+    /* -------------------------------------------- */
+    /*  Public API                                  */
+    /* -------------------------------------------- */
+
+    /**
+     * Place Tokens at the cursor.
+     * Each Token is placed one after the other in the given order.
+     * The placed Tokens can be rotated with the mouse wheel unless the `allowRotation` is false.
+     * @param data    The data of the Tokens to place
+     * @param options Additional options
+     * @returns The Token documents that were placed and not rejected by preCreate.
+     *   If the dismiss key was pressed, the placement was rejected by `preCommit`, or the game was paused, the user is
+     *   not a GM, and the `create` option is true, and empty array is returned.
+     */
+    placeTokens(
+        data: Iterable<DeepPartial<TokenSource>>,
+        options?: TokenPlacementOptions<TObject>,
+    ): Promise<TObject["document"][]>;
 
     /* -------------------------------------------- */
     /*  Event Listeners and Handlers                */

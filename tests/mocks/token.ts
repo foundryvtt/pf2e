@@ -33,6 +33,6 @@ export class MockToken {
         context: Partial<DatabaseUpdateOperation<NonNullable<this["parent"]>>> = {},
     ): void {
         changes._id = this.id;
-        this.scene?.updateEmbeddedDocuments("Token", [changes], context);
+        void this.scene?.updateEmbeddedDocuments("Token", [changes], context);
     }
 }

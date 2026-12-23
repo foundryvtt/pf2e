@@ -4,7 +4,7 @@ export class MockScene {
     _source: foundry.documents.SceneSource;
 
     constructor(data: Partial<foundry.documents.SceneSource>) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         this._source = { _id: fu.randomID(), name: "", ...data } as any;
         this._source.tokens = [];
     }

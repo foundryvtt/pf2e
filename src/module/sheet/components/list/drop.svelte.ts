@@ -1,6 +1,6 @@
 import { getActiveDrag, watchDragSource, type ActiveDrag } from "@module/sheet/drag-source.ts";
 import { markDropHandled } from "@module/sheet/drop-target.ts";
-import { getContext, setContext } from "svelte";
+import { createContext } from "svelte";
 import type { Attachment } from "svelte/attachments";
 import { GapIndex, type GapList } from "./drop-gaps.ts";
 import { isNoopHit, resolveRowHit, sameBoundary, type ListHit } from "./drop-hit.ts";
@@ -29,7 +29,7 @@ interface ListDropSource {
     onDrop?: (event: DragEvent, hit: ListHit, index: GapIndex) => void;
 }
 
-const CONTEXT_KEY = "pf2e:list-drop";
+const [getListDrop, setListDrop, hasListDrop] = createContext<ListDrop>();
 
 /**
  * A list's drop state: one target for the whole list, found from the pointer on each dragover. Every gap between
@@ -195,11 +195,11 @@ class ListDrop {
 }
 
 function provideListDrop(drop: ListDrop): void {
-    setContext(CONTEXT_KEY, drop);
+    setListDrop(drop);
 }
 
 function useListDrop(): ListDrop | null {
-    return getContext<ListDrop | undefined>(CONTEXT_KEY) ?? null;
+    return hasListDrop() ? getListDrop() : null;
 }
 
 export { ListDrop, provideListDrop, useListDrop };

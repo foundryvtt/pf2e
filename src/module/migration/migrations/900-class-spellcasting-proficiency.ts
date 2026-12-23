@@ -49,7 +49,7 @@ export class Migration900ClassSpellcastingProficiency extends MigrationBase {
                     const rule = { ...baseRule, value: 2 };
                     source.system.rules = [rule];
                     source.system.publication = {
-                        ...(source.system.publication ?? {}),
+                        ...source.system.publication,
                         license: "ORC",
                         remaster: true,
                         title: "Pathfinder Player Core",
@@ -65,7 +65,7 @@ export class Migration900ClassSpellcastingProficiency extends MigrationBase {
                     const rule = { ...baseRule, value: 3 };
                     source.system.rules = [rule];
                     source.system.publication = {
-                        ...(source.system.publication ?? {}),
+                        ...source.system.publication,
                         license: "ORC",
                         remaster: true,
                         title: "Pathfinder Player Core",
@@ -81,7 +81,7 @@ export class Migration900ClassSpellcastingProficiency extends MigrationBase {
                     const rule = { ...baseRule, value: 4 };
                     source.system.rules = [rule];
                     source.system.publication = {
-                        ...(source.system.publication ?? {}),
+                        ...source.system.publication,
                         license: "ORC",
                         remaster: true,
                         title: "Pathfinder Player Core",

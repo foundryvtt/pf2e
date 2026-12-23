@@ -4,6 +4,7 @@ import { LANGUAGES_BY_RARITY } from "@actor/creature/values.ts";
 import { ItemSourcePF2e } from "@item/base/data/index.ts";
 import { itemIsOfType } from "@item/helpers.ts";
 import { ancestryTraits, classTraits } from "@scripts/config/traits.ts";
+import { SPECIFIC_LORE_BY_SYSTEM } from "@scripts/config/specific-lore.ts";
 import { SPELL_CONSUMABLES_BY_SYSTEM } from "@scripts/config/spell-consumables.ts";
 import { objectHasKey, recursiveReplaceString, sluggify } from "@util/misc.ts";
 import fs from "fs";
@@ -44,7 +45,7 @@ const logsDir = path.join(__dirname, "../logs");
 const distDir = path.resolve(__dirname, "../..", "dist");
 const contentSystems: SystemId[] =
     args.module === "both" ? (["pf2e", "sf2e"] as const) : [args.module === "pf2e-anachronism" ? "pf2e" : "sf2e"];
-console.log(`Building Modules: ${contentSystems.map((c) => `${c}-anachronism`)}`);
+console.log(`Building Modules: ${contentSystems.map((c) => `${c}-anachronism`).join(", ")}`);
 
 /** Root module file contents of anachronism. This should be moved to a file somewhere. */
 const moduleSourceContents = String.raw`
@@ -374,6 +375,7 @@ for (const contentSystem of contentSystems) {
                             R.mapToObj((l) => [l, `PF2E.Actor.Creature.Language.${l}`]),
                         ),
                     },
+                    specificLore: SPECIFIC_LORE_BY_SYSTEM[contentSystem],
                 },
             },
         },

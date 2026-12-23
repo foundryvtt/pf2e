@@ -260,7 +260,7 @@
             "_stats": {
                 "compendiumSource": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
             },
-            "img": "icons/magic/nature/root-vine-entangle-foot-green.webp",
+            "img": "icons/magic/nature/root-vine-thorned-coil-green.webp",
             "name": "Nature's Enmity",
             "sort": 300000,
             "system": {
@@ -272,10 +272,26 @@
                     "value": ""
                 },
                 "counteraction": false,
-                "damage": {},
-                "defense": null,
+                "damage": {
+                    "EkeTnQSY3d3aBkhJ": {
+                        "applyMod": false,
+                        "category": null,
+                        "formula": "2d10",
+                        "kinds": [
+                            "damage"
+                        ],
+                        "materials": [],
+                        "type": "slashing"
+                    }
+                },
+                "defense": {
+                    "save": {
+                        "basic": true,
+                        "statistic": "reflex"
+                    }
+                },
                 "description": {
-                    "value": "<p>Animals and plants in the area turn against the targets. Each target suffers from the following effects as long as it remains in the area.</p>\n<ul>\n<li>Vegetation springs up from every surface, giving each target a –10-foot circumstance penalty to its Speed any time it's adjacent to the plants.</li>\n<li>Aggressive animals attack unpredictably. At the start of its turn, each target rolls a @Check[flat|dc:8]. On a failure, it's attacked by swarming creatures that deal 2d10 slashing damage. The target attempts a basic Reflex save, and it is @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard] for 1 round on any outcome other than a critical success.</li>\n<li>The target loses any connection to nature or natural creatures. The target has to succeed at a @Check[flat|dc:5] when casting any primal spell or the spell fails. Furthermore, animal or plant creatures become hostile to it, even one with a strong bond to the target, such as an animal companion.</li>\n</ul>\n<p>The GM might decide that you can't subject some creatures, such as an emissary of a nature deity, to the ire of nature.</p>"
+                    "value": "<p>Animals, plants, and fungi in the area turn against the targets. Each target suffers from the following effects as long as it remains in the area.</p><ul><li><p>Vegetation springs up from every surface, giving each target a –10-foot circumstance penalty to its Speed any time it's adjacent to the plants and fungi.</p></li><li><p>Aggressive animals attack unpredictably. At the start of its turn, each target rolls a @Check[flat|dc:8|showDC:all]. On a failure, it's attacked by creatures that deal 2d10 slashing damage. The target attempts a basic Reflex save and is @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard] for 1 round on any outcome other than a critical success.</p></li><li><p>The target loses any connection to nature or natural creatures. The target must succeed at a @Check[flat|dc:5|showDC:all] when casting any primal spell or the spell fails. Furthermore, animal, fungus, and plant creatures become hostile to it, even one with a strong bond to the target, such as an animal companion.</p></li></ul><p>The GM might decide that you can't subject some creatures, such as an emissary of a nature deity, to the ire of nature.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Spell Effect: Nature's Enmity]</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -288,9 +304,9 @@
                     "value": "ZCRPiM67zKzhZk7Y"
                 },
                 "publication": {
-                    "license": "OGL",
-                    "remaster": false,
-                    "title": "Pathfinder Core Rulebook"
+                    "license": "ORC",
+                    "remaster": true,
+                    "title": "Pathfinder Player Core 2"
                 },
                 "range": {
                     "value": "120 feet"
@@ -311,7 +327,9 @@
                     ],
                     "value": [
                         "concentrate",
-                        "manipulate"
+                        "manipulate",
+                        "plant",
+                        "wood"
                     ]
                 }
             },
@@ -899,7 +917,7 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p><strong>Area</strong> varies</p>\n<p><strong>Defense</strong> @Check[reflex|basic|options:area-effect] or @Check[will|basic|options:area-effect] (target's choice)</p><hr /><p>You shape the shadow substance of the Netherworld into a blast. Choose @Damage[(@item.rank+1)d8[acid]|options:area-damage], @Damage[(@item.rank+1)d8[bludgeoning]|options:area-damage], @Damage[(@item.rank+1)d8[cold]|options:area-damage], @Damage[(@item.rank+1)d8[electricity]|options:area-damage], @Damage[(@item.rank+1)d8[fire]|options:area-damage], @Damage[(@item.rank+1)d8[force]|options:area-damage], @Damage[(@item.rank+1)d8[piercing]|options:area-damage], @Damage[(@item.rank+1)d8[slashing]|options:area-damage], @Damage[(@item.rank+1)d8[sonic]|options:area-damage], or @Damage[(@item.rank+1)d8[spirit]|options:area-damage] damage, and choose a @Template[cone|distance:30], a @Template[burst|distance:15] within 120 feet, or a @Template[line|distance:50]. The blast deals 6d8 damage of the type you chose to each creature in the area.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>"
+                    "value": "<p><strong>Area</strong> varies</p>\n<p><strong>Defense</strong> @Check[reflex|against:spell|basic|options:area-effect] or @Check[will|against:spell|basic|options:area-effect] (target's choice)</p><hr /><p>You shape the shadow substance of the Netherworld into a blast. Choose @Damage[(@item.rank+1)d8[acid]|options:area-damage], @Damage[(@item.rank+1)d8[bludgeoning]|options:area-damage], @Damage[(@item.rank+1)d8[cold]|options:area-damage], @Damage[(@item.rank+1)d8[electricity]|options:area-damage], @Damage[(@item.rank+1)d8[fire]|options:area-damage], @Damage[(@item.rank+1)d8[force]|options:area-damage], @Damage[(@item.rank+1)d8[piercing]|options:area-damage], @Damage[(@item.rank+1)d8[slashing]|options:area-damage], @Damage[(@item.rank+1)d8[sonic]|options:area-damage], or @Damage[(@item.rank+1)d8[spirit]|options:area-damage] damage, and choose a @Template[cone|distance:30], a @Template[burst|distance:15] within 120 feet, or a @Template[line|distance:50]. The blast deals 6d8 damage of the type you chose to each creature in the area.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -2052,14 +2070,9 @@
                 },
                 "counteraction": false,
                 "damage": {},
-                "defense": {
-                    "save": {
-                        "basic": false,
-                        "statistic": "reflex"
-                    }
-                },
+                "defense": null,
                 "description": {
-                    "value": "<p>You conjure grease, with effects based on choosing area or target.</p>\n<ul>\n<li><strong>Area</strong> <strong>[4 contiguous 5-foot squares]</strong> All solid ground in the area is covered with grease. Each creature standing on the greasy surface must succeed at a Reflex save or an Acrobatics check against your spell DC or fall @UUID[Compendium.pf2e.conditionitems.Item.Prone]. Creatures using an action to move onto the greasy surface during the spell's duration must attempt either a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't have to attempt a check or save.</li>\n<li><strong>Target</strong> <strong>[1 object of Bulk 1 or less]</strong> If you cast the spell on an unattended object, anyone trying to pick up the object must succeed at an Acrobatics check or Reflex save against your spell DC to do so. If you target an attended object, the creature that has the object must attempt an Acrobatics check or Reflex save. On a failure, the holder or wielder takes a -2 circumstance penalty to all checks that involve using the object; on a critical failure, the holder or wielder releases the item. The object lands in an adjacent square of the GM's choice. If you cast this spell on a worn object, the wearer gains a +2 circumstance bonus to Fortitude saves against attempts to grapple them.</li>\n</ul>"
+                    "value": "<p>You conjure grease, choosing an area or target.</p><ul><li><p><strong>Area</strong> <strong>[4 contiguous @Template[square|distance:5]{5-foot squares}]</strong> All solid ground in the area is covered with grease. Each creature standing on the greasy surface must succeed at a @Check[reflex|against:spell|options:area-effect,inflicts:prone] save or an @Check[acrobatics|against:spell|rollerRole:target|options:area-effect,inflicts:prone] check against your spell DC or fall @UUID[Compendium.pf2e.conditionitems.Item.Prone]. Creatures using an action to move onto the greasy surface during the spell's duration must attempt either a @Check[reflex|against:spell|options:area-effect,action:balance] save or an @Check[acrobatics|against:spell|rollerRole:target|options:area-effect,action:balance] check to @UUID[Compendium.pf2e.actionspf2e.Item.Balance]. A creature that Steps or Crawls doesn't have to attempt a check or save.</p></li><li><p><strong>Target</strong> <strong>[1 object of Bulk 1 or less]</strong> If you Cast the Spell on an unattended object, anyone trying to pick up the object must succeed at an @Check[acrobatics|against:spell|rollerRole:target] check or @Check[reflex|against:spell] save against your spell DC to do so. If you target an attended object, the creature that has the object must attempt an Acrobatics check or Reflex save. On a failure, the holder or wielder takes a –2 circumstance penalty to all checks that involve using the object; on a critical failure, the holder or wielder releases the item. The object lands in an adjacent square of the GM's choice. If you Cast this Spell on a worn object, the wearer gains a +2 circumstance bonus to Fortitude saves against attempts to @UUID[Compendium.pf2e.actionspf2e.Item.Grapple] them.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Spell Effect: Grease]</p></li></ul>"
                 },
                 "duration": {
                     "sustained": false,
@@ -2072,9 +2085,9 @@
                     "value": "ZCRPiM67zKzhZk7Y"
                 },
                 "publication": {
-                    "license": "OGL",
-                    "remaster": false,
-                    "title": "Pathfinder Core Rulebook"
+                    "license": "ORC",
+                    "remaster": true,
+                    "title": "Pathfinder Player Core"
                 },
                 "range": {
                     "value": "30 feet"
@@ -2083,7 +2096,7 @@
                 "rules": [],
                 "slug": "grease",
                 "target": {
-                    "value": "1 object of Bulk 1 or less"
+                    "value": "4 contiguous 5-foot squares or 1 object of 1 Bulk or less"
                 },
                 "time": {
                     "value": "2"

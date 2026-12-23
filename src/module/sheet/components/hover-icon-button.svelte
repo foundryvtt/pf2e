@@ -37,6 +37,7 @@
             position: absolute;
             display: none;
             inset: 0;
+            width: auto;
             font-size: calc(var(--image-size) * 0.6);
             color: var(--text-dark);
         }

@@ -57,6 +57,10 @@ class GrappleActionVariant extends SingleCheckActionVariant {
     ): CheckMacroContext<ItemType> | undefined {
         return grappleCheckContext(opts, data);
     }
+
+    protected override getWeapon(actor: ActorPF2e, statistic: string): WeaponPF2e<ActorPF2e> | null {
+        return ActionMacroHelpers.getManeuverWeapon(actor, ["grapple"], statistic);
+    }
 }
 
 class GrappleAction extends SingleCheckAction {

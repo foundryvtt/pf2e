@@ -10,7 +10,7 @@ import { createHTMLElement, ErrorPF2e, htmlQuery } from "@util";
 import type { TokenDocumentPF2e } from "../document.ts";
 import type { PrototypeTokenConfigPF2e } from "./prototype-config.ts";
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+// oxlint-disable-next-line typescript/explicit-module-boundary-types
 function TokenConfigMixinPF2e<TBase extends ReturnType<typeof TokenApplicationMixin>>(Base: TBase) {
     abstract class TokenConfigMixin extends Base {
         static #SIGHT_INPUT_NAMES = (["angle", "brightness", "range", "saturation", "visionMode"] as const).map(

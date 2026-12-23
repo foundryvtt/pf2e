@@ -64,13 +64,13 @@ class AELikeRuleElement<TSchema extends AELikeSchema> extends RuleElement<TSchem
 
     #pathIsValid(path: string): boolean {
         const actor = this.item.actor;
+        const parts = path.split(".");
+        if (parts[0] === "data" || parts.includes("") || parts.includes("null")) return false;
+        if (parts[0] === "flags") return parts.length > 2;
         return (
-            !path.startsWith("data.") &&
-            !/\bnull\b/.test(path) &&
-            (path.startsWith("flags.") ||
-                [path, path.replace(/\.[-\w]+$/, ""), path.replace(/\.?[-\w]+\.[-\w]+$/, "")].some(
-                    (path) => fu.getProperty(actor, path) !== undefined,
-                ))
+            fu.hasProperty(actor, path) ||
+            fu.hasProperty(actor, parts.slice(0, -1).join(".")) ||
+            fu.hasProperty(actor, parts.slice(0, -2).join("."))
         );
     }
 
@@ -210,7 +210,7 @@ class AELikeRuleElement<TSchema extends AELikeSchema> extends RuleElement<TSchem
                 if (merge && R.isObjectType(current) && R.isObjectType(change)) {
                     return fu.mergeObject(current, change);
                 } else if (!isOverridable) {
-                    const message = `${change} cannot override ${current}`;
+                    const message = `value of type ${typeof change} cannot override one of type ${typeof current}`;
                     return new DataModelValidationFailure(message, { invalidValue: change });
                 }
                 return change;

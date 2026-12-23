@@ -26,7 +26,7 @@ export default class EmbeddedCollection<TDocument extends Document<Document>> ex
     protected _initialized: boolean;
 
     /** The source data array from which the embedded collection is created */
-    private _source: PreCreate<TDocument["_source"]>[];
+    public _source: PreCreate<TDocument["_source"]>[];
 
     /** Record the set of document ids where the Document was not initialized because of invalid source data */
     invalidDocumentIds: Set<string>;

@@ -142,7 +142,9 @@ abstract class BaseAction<TData extends BaseActionVariantData, TAction extends B
         if (this.#variants.length === 1) {
             return this.#variants[0].glyph;
         }
-        const numbers = this.#variants.filter((variant) => typeof variant.cost === "number").sort();
+        const numbers = this.#variants
+            .filter((variant) => typeof variant.cost === "number")
+            .sort((a, b) => Number(a.cost) - Number(b.cost));
         if (this.#variants.length === numbers.length && numbers.length > 1) {
             const first = numbers.shift()?.cost;
             const last = numbers.pop()?.cost;

@@ -626,11 +626,15 @@ const ITEM_ALTERATION_HANDLERS = {
             const group = alteration.value;
             if (item.type === "armor") {
                 if (group !== null && !objectHasKey(CONFIG.PF2E.armorGroups, group)) {
-                    return new validation.DataModelValidationFailure(`${group} is not a valid armor group`);
+                    return new validation.DataModelValidationFailure(
+                        `${JSON.stringify(group)} is not a valid armor group`,
+                    );
                 }
             } else if (item.type === "weapon") {
                 if (group !== null && !objectHasKey(CONFIG.PF2E.weaponGroups, group)) {
-                    return new validation.DataModelValidationFailure(`${group} is not a valid weapon group`);
+                    return new validation.DataModelValidationFailure(
+                        `${JSON.stringify(group)} is not a valid weapon group`,
+                    );
                 }
 
                 const weapon = item as WeaponPF2e;
@@ -1129,7 +1133,7 @@ const ITEM_ALTERATION_HANDLERS = {
             if (!this.isValid(data)) return;
             const { item, alteration, rule } = data;
             const resolvedTrait = R.isPlainObject(alteration.value)
-                ? `${alteration.value.trait}-${rule.resolveValue(alteration.value.annotation)}`
+                ? `${alteration.value.trait}-${String(rule.resolveValue(alteration.value.annotation))}`
                 : alteration.value;
             const documentClasses: Record<string, typeof ItemPF2e> = CONFIG.PF2E.Item.documentClasses;
             const validTraits = documentClasses[item.type].validTraits;

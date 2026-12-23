@@ -350,6 +350,7 @@
         padding-inline: var(--_padding-inline);
         /* A list can move the start edge alone, to sit its images against a frame */
         padding-inline-start: var(--list-row-padding-inline-start, var(--_padding-inline));
+        font-size: var(--font-size-13);
 
         .subgrid > & {
             grid-template-columns: subgrid;
@@ -399,6 +400,7 @@
         min-width: 0;
         padding-block: var(--spacer-2);
         padding-inline: 0;
+        font-size: var(--font-size-14);
         text-align: start;
 
         > span:first-child {
@@ -406,20 +408,15 @@
         }
 
         > :global(.rarity-uncommon) {
-            --rarity-color: var(--color-rarity-uncommon);
+            color: var(--color-text-rarity-uncommon);
         }
 
         > :global(.rarity-rare) {
-            --rarity-color: var(--color-rarity-rare);
+            color: var(--color-text-rarity-rare);
         }
 
         > :global(.rarity-unique) {
-            --rarity-color: var(--color-rarity-unique);
-        }
-
-        /* Normal rarity colors are too dark to read on dark mode */
-        > :global(:is(.rarity-uncommon, .rarity-rare, .rarity-unique)) {
-            color: light-dark(var(--rarity-color), oklch(from var(--rarity-color) 0.78 c h));
+            color: var(--color-text-rarity-unique);
         }
     }
 </style>

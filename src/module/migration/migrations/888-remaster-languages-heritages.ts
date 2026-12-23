@@ -30,11 +30,11 @@ export class Migration888RemasterLanguagesHeritages extends MigrationBase {
             const traits: unknown = source.system.traits;
             if (R.isPlainObject(traits)) {
                 if (Array.isArray(traits.value)) {
-                    traits.value = traits.value.map((t) => this.#TRAITS_RENAMES[t] ?? t).sort();
+                    traits.value = traits.value.map((t): string => this.#TRAITS_RENAMES[t] ?? t).sort();
                 }
                 const languages = traits.languages;
                 if (R.isPlainObject(languages) && Array.isArray(languages.value)) {
-                    languages.value = languages.value.map((l) => this.#LANGUAGE_RENAMES[l] ?? l).sort();
+                    languages.value = languages.value.map((l): string => this.#LANGUAGE_RENAMES[l] ?? l).sort();
                 }
             }
         }
