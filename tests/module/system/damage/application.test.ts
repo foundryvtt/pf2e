@@ -11,6 +11,42 @@ import {
     weakness,
 } from "./fixtures.ts";
 
+vi.mock("@module/rules/helpers.ts", () => ({
+    extractDamageDice: () => {
+        const dice = (globalThis as { pf2eTestHealingDice?: number }).pf2eTestHealingDice ?? 0;
+        if (dice === 0) return [];
+        return [
+            {
+                critical: null,
+                diceNumber: dice,
+                dieSize: "",
+                label: "healing",
+                predicate: { test: () => true },
+            },
+        ];
+    },
+    extractModifiers: () => {
+        const modifier = (globalThis as { pf2eTestHealingModifier?: number }).pf2eTestHealingModifier ?? 0;
+        if (modifier === 0) return [];
+        return [
+            {
+                critical: null,
+                enabled: true,
+                label: "healing",
+                modifier,
+                predicate: { test: () => true },
+            },
+        ];
+    },
+}));
+
+vi.mock("@actor/modifiers.ts", () => ({
+    applyStackingRules: (modifiers: { enabled?: boolean; modifier: number }[]) => {
+        for (const modifier of modifiers) modifier.enabled = true;
+        return modifiers.reduce((sum, modifier) => sum + modifier.modifier, 0);
+    },
+}));
+
 describe("applied damage calculation", () => {
     describe("unaffected and immunities", () => {
         test("damage type the target is unaffected by is removed before weaknesses", async () => {

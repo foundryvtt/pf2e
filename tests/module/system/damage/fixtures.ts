@@ -1,9 +1,9 @@
+import type { ActorPF2e } from "@actor";
 import type { ApplyDamageParams, ImmunityType, ResistanceType, WeaknessType } from "@actor/types.ts";
 import {
     calculateAppliedDamage,
     type AppliedDamage,
     type Bypass,
-    type DamageApplicationActor,
     type DamageInstanceData,
     type ImmunityData,
     type IWRApplicationData,
@@ -244,28 +244,16 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
             weaknesses: prepared?.weaknesses ?? [],
         },
         hardness: options.baseActorHardness ?? 0,
-        healingReceived: {
-            diceAdjustment: options.diceAdjustment ?? 0,
-            modifierAdjustment: options.modifierAdjustment ?? 0,
-        },
         heldShield: null,
         hitPoints: options.hitPoints ?? { max: 30, value: 30, temp: 0 },
-        iwr: prepared
-            ? {
-                  ignoredResistances: prepared.ignoredResistances,
-                  immunities,
-                  immunityTypeLabel: prepared.immunityTypeLabel,
-                  isAffectedBy: prepared.isAffectedBy,
-                  resistances: prepared.resistances,
-                  resistanceTypeLabel: prepared.resistanceTypeLabel,
-                  weaknesses: prepared.weaknesses,
-              }
-            : undefined,
         isOfType: (...types: string[]) =>
             types.some((type) => (type === "character" && isCharacter) || (type === "npc" && isNpc)),
         modeOfBeing: options.isUndeadNPC ? "undead" : "living",
+        isAffectedBy: prepared?.isAffectedBy ?? (() => true),
+        isDead: false,
+        synthetics: { damageDice: {} },
         system: { attributes: { hp: { thresholds: options.thresholds ?? null } } },
-    } as unknown as DamageApplicationActor;
+    } as unknown as ActorPF2e;
     const damage: ApplyDamageParams["damage"] =
         "finalDamage" in incoming
             ? options.damageHasAdamantine
@@ -276,7 +264,22 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
                       total: incoming.finalDamage,
                   } as unknown as ApplyDamageParams["damage"])
                 : incoming.finalDamage
-            : (incoming.roll as ApplyDamageParams["damage"]);
+            : ({
+                  ...incoming.roll,
+                  options: {
+                      ...incoming.roll.options,
+                      bypass: {
+                          immunity: { redirect: incoming.roll.options.bypass?.immunity.redirect ?? [] },
+                          resistance: {
+                              ignore: incoming.ignoredResistances.map((resistance) => ({
+                                  max: resistance.value,
+                                  type: resistance.type,
+                              })),
+                              redirect: incoming.roll.options.bypass?.resistance.redirect ?? [],
+                          },
+                      },
+                  },
+              } as unknown as ApplyDamageParams["damage"]);
     const item = (
         options.damageHasAdamantine
             ? {
@@ -287,7 +290,12 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
     ) as ApplyDamageParams["item"];
     const variants = game.pf2e.settings.variants;
     const previousStamina = variants.stamina;
+    const previousIWR = game.pf2e.settings.iwr;
+    const healingGlobals = globalThis as { pf2eTestHealingDice?: number; pf2eTestHealingModifier?: number };
     variants.stamina = options.staminaVariant ?? false;
+    game.pf2e.settings.iwr = true;
+    healingGlobals.pf2eTestHealingDice = options.diceAdjustment ?? 0;
+    healingGlobals.pf2eTestHealingModifier = options.modifierAdjustment ?? 0;
     const applied = await calculateAppliedDamage(actor, {
         breakdown: [],
         damage,
@@ -300,6 +308,9 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
         token: { name: "Target" } as ApplyDamageParams["token"],
     }).finally(() => {
         variants.stamina = previousStamina;
+        game.pf2e.settings.iwr = previousIWR;
+        healingGlobals.pf2eTestHealingDice = 0;
+        healingGlobals.pf2eTestHealingModifier = 0;
     });
     if (!applied) throw new Error("Mock actor has no hit points.");
     return applied;
