@@ -1,9 +1,12 @@
 import type { ActorPF2e } from "@actor";
 import type { Immunity, Resistance, Weakness } from "@actor/data/iwr.ts";
+import { applyStackingRules } from "@actor/modifiers.ts";
 import type { ApplyDamageParams, ResistanceType } from "@actor/types.ts";
+import { extractDamageDice, extractModifiers } from "@module/rules/helpers.ts";
 import { DEGREE_OF_SUCCESS } from "@system/degree-of-success.ts";
 import { signedInteger, tupleHasValue } from "@util/misc.ts";
 import * as R from "remeda";
+import { applyIWR } from "./iwr.ts";
 import type { DamageType, ImmunityRedirect, ResistanceRedirect } from "./types.ts";
 import { BASE_DAMAGE_TYPES_TO_CATEGORIES } from "./values.ts";
 
@@ -13,12 +16,9 @@ type CalculateAppliedDamageParams = Omit<ApplyDamageParams, "notes"> &
         Pick<ApplyDamageParams, "breakdown" | "final" | "outcome" | "rollOptions" | "shieldBlockRequest" | "skipIWR">
     >;
 
-/**
- * Damage application for an actor, minus the document updates.
- * A test actor may set `iwr` and `healingReceived` instead of building Foundry IWR or rolling healing dice.
- */
+/** Damage application for an actor, minus the document updates. */
 async function calculateAppliedDamage(
-    actor: DamageApplicationActor,
+    actor: ActorPF2e,
     {
         damage,
         token,
@@ -38,17 +38,13 @@ async function calculateAppliedDamage(
     const blockWithShield = !final && shieldBlockRequest;
 
     // Round damage and healing (negative values) toward zero
-    const result = await (async (): Promise<IWRApplicationData> => {
+    const result = ((): IWRApplicationData => {
         if (typeof damage === "number") {
             return { finalDamage: Math.trunc(damage), applications: [], persistent: [] };
         }
         if (skip) {
             return { finalDamage: damage.total, applications: [], persistent: [] };
         }
-        if (actor.iwr) {
-            return applyIWRToInput({ ...actor.iwr, roll: damage }, rollOptions);
-        }
-        const { applyIWR } = await import("./iwr.ts");
         return applyIWR(actor, damage, rollOptions);
     })();
 
@@ -59,7 +55,6 @@ async function calculateAppliedDamage(
         modifierAdjustment: number;
     }> => {
         if (final || isDamage) return { diceAdjustment: 0, modifierAdjustment: 0 };
-        if (actor.healingReceived) return actor.healingReceived;
 
         // Extract Target-specific healing adjustments (unless final)
         // Currently only healing modifiers are implemented
@@ -69,8 +64,6 @@ async function calculateAppliedDamage(
             if (item?.isOfType("weapon")) return { weapon: item };
             return {};
         })();
-        const { extractDamageDice, extractModifiers } = await import("@module/rules/helpers.ts");
-        const { applyStackingRules } = await import("@actor/modifiers.ts");
         const damageDice = extractDamageDice(actor.synthetics.damageDice, {
             selectors: ["healing-received"],
             resolvables,
@@ -678,14 +671,6 @@ interface IWRInput<T extends DamageInstanceData = DamageInstanceData> {
     resistanceTypeLabel: (type: Exclude<DamageType, "untyped">) => string;
 }
 
-/** `ActorPF2e`, plus stand-ins tests set where Foundry would build IWR or roll healing dice. */
-interface DamageApplicationActor extends ActorPF2e {
-    /** Prepared IWR lists. Unset on a real actor, which goes through `applyIWR`. */
-    iwr?: Omit<IWRInput, "roll">;
-    /** Already-totaled healing dice and modifiers. Unset on a real actor, which rolls them. */
-    healingReceived?: { diceAdjustment: number; modifierAdjustment: number };
-}
-
 interface AppliedDamage {
     applications: IWRApplication[];
     persistent: DamageInstanceData[];
@@ -754,7 +739,6 @@ export { applyIWRToInput, calculateAppliedDamage };
 export type {
     AppliedDamage,
     Bypass,
-    DamageApplicationActor,
     DamageInstanceData,
     ImmunityData,
     IWRApplication,
