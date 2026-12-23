@@ -62,7 +62,7 @@ export class MigrationRunner extends MigrationRunnerBase {
                     }
 
                     const itemSources = document._source.items;
-                    for (const itemSource of itemSources.slice()) {
+                    for (const itemSource of [...itemSources]) {
                         if (!updated.items.some((i) => i._id === itemSource._id)) {
                             itemSources.splice(itemSources.indexOf(itemSource), 1);
                         }

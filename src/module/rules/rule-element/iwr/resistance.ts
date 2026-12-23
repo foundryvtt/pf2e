@@ -28,7 +28,7 @@ class ResistanceRuleElement extends IWRRuleElement<ResistanceRuleSchema> {
         if (value <= 0) return [];
 
         const resistances = this.property;
-        for (const resistanceType of this.type.slice()) {
+        for (const resistanceType of [...this.type]) {
             const current = resistances.find(
                 (r) =>
                     r.type === resistanceType &&

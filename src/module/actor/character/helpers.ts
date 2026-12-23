@@ -17,7 +17,7 @@ import type { MartialProficiency } from "./data.ts";
 class PCAttackTraitHelpers extends AttackTraitHelpers {
     static adjustWeapon(weapon: WeaponPF2e): void {
         const traits = weapon.system.traits.value;
-        for (const trait of traits.slice()) {
+        for (const trait of [...traits]) {
             switch (trait.replace(/-d?\d{1,3}$/, "")) {
                 case "fatal-aim": {
                     if (weapon.range?.increment && weapon.handsHeld === 2) {

@@ -24,6 +24,8 @@
                 // Mostly String() on loosely typed form data and old migrations. Try again once `rules` and form data are strictly typed
                 "typescript/no-base-to-string": "off",
                 "typescript/restrict-template-expressions": ["error", { "allowNever": true }],
+                // Flags copying an array to loop over it, which we need when the loop changes it
+                "unicorn/no-useless-spread": "off",
                 "no-case-declarations": "error",
                 "no-empty": "error",
                 "no-fallthrough": "error",
