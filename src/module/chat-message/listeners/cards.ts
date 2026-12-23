@@ -288,7 +288,7 @@ class ChatCards {
 
                 ChatMessagePF2e.create({
                     author: game.user.id,
-                    content: _loc("PF2E.Actions.Craft.Information.LoseMaterials", {
+                    content: _loc("PF2E.Actions.Craft.Information.PayAndReceive", {
                         actorName: actor.name,
                         cost: coinsToRemove.toString(),
                         quantity: quantity,
@@ -305,7 +305,7 @@ class ChatCards {
                 } else {
                     ChatMessagePF2e.create({
                         author: game.user.id,
-                        content: _loc("PF2E.Actions.Craft.Information.PayAndReceive", {
+                        content: _loc("PF2E.Actions.Craft.Information.LoseMaterials", {
                             actorName: actor.name,
                             cost: coinsToRemove.toString(),
                         }),
