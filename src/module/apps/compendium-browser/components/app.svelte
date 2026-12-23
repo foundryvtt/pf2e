@@ -32,7 +32,7 @@
                 aria-selected={browser.activeTabName === tab.tabName}
                 aria-controls={panelId}
                 onclick={onClickNav as MouseEventHandler<EventTarget>}
-                class:active={browser.activeTabName === tab.tabName}
+                class={{ active: browser.activeTabName === tab.tabName }}
                 data-tab-name={tab.tabName}
             >
                 {tab.label}

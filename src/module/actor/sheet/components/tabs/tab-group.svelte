@@ -37,8 +37,7 @@
     <SheetTabs {tabs} {active} {onSelect} {idPrefix} {label} {showTitle} {controls} />
     <!-- data-keyboard-focus: core treats a focused non-form element as unfocused and takes Tab for cycleView -->
     <div
-        class="tab-panel"
-        class:padded
+        class={["tab-panel", { padded }]}
         id="{idPrefix}-panel"
         role="tabpanel"
         aria-labelledby="{idPrefix}-tab-{active}"

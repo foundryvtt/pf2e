@@ -151,8 +151,7 @@
 </script>
 
 <div
-    class="popover-menu"
-    class:at-pointer={!!position}
+    class={["popover-menu", { "at-pointer": !!position }]}
     popover="manual"
     role="menu"
     aria-labelledby="{uid}-label"

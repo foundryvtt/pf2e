@@ -8,13 +8,13 @@
     const data = $derived(getState());
 </script>
 
-<div class="choices flexcol" class:empty={!data.compatible.length}>
+<div class={["choices flexcol", { empty: !data.compatible.length }]}>
     {#if !data.compatible.length}
         {_loc("PF2E.Item.Weapon.Reloader.EmptyMessage")}
     {/if}
     {#each data.compatible as ammo (ammo.uuid)}
         {let open = $state(false)}
-        <div class="choice" class:depleted={ammo.depleted}>
+        <div class={["choice", { depleted: ammo.depleted }]}>
             <button
                 type="button"
                 class="icon fa-solid fa-check select"
@@ -33,7 +33,7 @@
                     {@html HeavyBullets}
                 </button>
             {/if}
-            <img src={ammo.img} alt="Item" class:svg={ammo.img.endsWith(".svg")} />
+            <img src={ammo.img} alt="Item" class={{ svg: ammo.img.endsWith(".svg") }} />
             <button type="button" class="name flat" data-rarity={ammo.rarity} onclick={() => (open = !open)}>
                 <span>
                     {ammo.name}

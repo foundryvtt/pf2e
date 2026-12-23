@@ -12,7 +12,7 @@
 </script>
 
 <!-- Columns come from `--list-columns` on an ancestor, so rows and header share one template -->
-<header class={["list-header", className]} class:sticky>
+<header class={["list-header", className, { sticky }]}>
     {@render children()}
 </header>
 

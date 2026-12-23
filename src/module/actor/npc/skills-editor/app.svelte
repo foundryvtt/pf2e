@@ -175,7 +175,8 @@
                                         value={special.label}
                                         {@attach focusOnDemand}
                                         onchange={(e) =>
-                                            foundryApp.updateSpecialLabel(skill.slug, idx, e.currentTarget.value)}
+                                            foundryApp.updateSpecialLabel(skill.slug, idx, e.currentTarget.value)
+                                        }
                                     />
                                     <input
                                         type="text"
@@ -191,11 +192,8 @@
                                         aria-label="{skill.label}: {_loc('PF2E.ModifierTitle')}"
                                         value={special.base}
                                         onchange={(e) =>
-                                            foundryApp.updateSpecialBase(
-                                                skill.slug,
-                                                idx,
-                                                Number(e.currentTarget.value),
-                                            )}
+                                            foundryApp.updateSpecialBase(skill.slug, idx, Number(e.currentTarget.value))
+                                        }
                                     />
                                     <InlineIconButton
                                         icon="fa-solid fa-trash"

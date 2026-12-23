@@ -155,7 +155,7 @@
     {/snippet}
     {#snippet cells()}
         {#if showValue}
-            <div class="value" class:gm-only={row.valueGMOnly}>
+            <div class={["value", { "gm-only": row.valueGMOnly }]}>
                 {#if row.hasCredits}
                     <Stepper
                         value={row.credits ?? row.value ?? ""}
@@ -176,9 +176,11 @@
                 value={row.quantity}
                 field={columns.quantity}
                 subject={row.name}
-                onStep={row.canEditQuantity && actions.adjustQuantity
-                    ? (delta) => actions.adjustQuantity?.(row.uuid, delta)
-                    : undefined}
+                onStep={
+                    row.canEditQuantity && actions.adjustQuantity
+                        ? (delta) => actions.adjustQuantity?.(row.uuid, delta)
+                        : undefined
+                }
                 onSet={row.canEditQuantity && actions.adjustQuantity ? setQuantity : undefined}
                 min={0}
             />
@@ -193,8 +195,7 @@
             {const full = $derived(Math.min(row.container.percentFull, 100))}
             <!-- V1's bar on its own line under the container -->
             <div
-                class="capacity"
-                class:over={row.container.percentFull > 100}
+                class={["capacity", { over: row.container.percentFull > 100 }]}
                 role="meter"
                 aria-label={_loc("PF2E.CapacityBarLabel")}
                 aria-valuemin={0}

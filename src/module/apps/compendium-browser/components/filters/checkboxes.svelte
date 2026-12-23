@@ -56,9 +56,12 @@
         </label>
     {/if}
     {#each R.entries(checkbox.options) as [name, option] (name)}
-        {#if !searchable || !searchTerm || option.selected || option.label
-                .toLocaleLowerCase(game.i18n.lang)
-                .includes(searchTerm)}
+        {#if
+            !searchable ||
+            !searchTerm ||
+            option.selected ||
+            option.label.toLocaleLowerCase(game.i18n.lang).includes(searchTerm)
+        }
             <label>
                 <input
                     type="checkbox"

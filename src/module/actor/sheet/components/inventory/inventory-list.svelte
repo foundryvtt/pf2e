@@ -144,8 +144,7 @@
             {#each sections as section (section.id)}
                 {const empty = $derived(section.rows.length === 0)}
                 <section
-                    class:no-value={!section.showValue}
-                    class:empty
+                    class={{ "no-value": !section.showValue, empty }}
                     data-section-id={section.id}
                     aria-labelledby="{uid}-{section.id}"
                 >

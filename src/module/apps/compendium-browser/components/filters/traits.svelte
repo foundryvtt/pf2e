@@ -82,7 +82,7 @@
     {#each options as opt, index (opt.value)}
         <div class="sv-item--container">
             <div class="sv-item--wrap in-selection is-multi">
-                <div class="sv-item--content" class:not={exclude.has(opt.value)}>{opt.label}</div>
+                <div class={["sv-item--content", { not: exclude.has(opt.value) }]}>{opt.label}</div>
             </div>
             <button
                 class="sv-item--btn"
