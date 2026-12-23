@@ -72,6 +72,8 @@ class RegionDocumentPF2e<TParent extends ScenePF2e | null = ScenePF2e | null> ex
         // Foundry doesn't give cone/line a literal `type`, so the union won't narrow without a cast
         const area = areaCoverage(this.shapes[0] as Parameters<typeof areaCoverage>[0]);
 
+        // Effect areas always need line of effect, other regions only if they're set to be restricted by walls
+        const blockedByWalls = this.isEffectArea || this.restriction.enabled;
         const { size } = canvas.dimensions;
         const grid = canvas.grid;
         const { i: col0, j: row0 } = grid.getOffset(grid.getCenterPoint(area.searchCenter));
@@ -91,11 +93,13 @@ class RegionDocumentPF2e<TParent extends ScenePF2e | null = ScenePF2e | null> ex
 
                 // A wall between the origin and the cell center means no line of effect: blocked, not covered
                 const offset = { i: col0 + a, j: row0 + b };
-                const hasLineOfEffect = !CONFIG.Canvas.polygonBackends.move.testCollision(area.origin, destination, {
-                    type: "move",
-                    mode: "any",
-                    level,
-                });
+                const hasLineOfEffect =
+                    !blockedByWalls ||
+                    !CONFIG.Canvas.polygonBackends.move.testCollision(area.origin, destination, {
+                        type: "move",
+                        mode: "any",
+                        level,
+                    });
                 if (hasLineOfEffect) {
                     covered.push(offset);
                     coveredKeys.add(key(offset));
