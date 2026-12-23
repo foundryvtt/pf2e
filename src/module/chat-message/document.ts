@@ -165,8 +165,10 @@ class ChatMessagePF2e extends ChatMessage<UserPF2e | null> {
         if (!actionOrMeleeRanged) return null;
 
         const strikeData = actor.system.actions?.find((s) => s.slug === slug && s.item.id === itemId);
+        const combinationUsage =
+            strikeData?.type === "strike" && "combinationUsage" in strikeData ? strikeData.combinationUsage : null;
         return (
-            [strikeData, ...(strikeData?.altUsages ?? [])].find((attack) => {
+            [strikeData, ...(strikeData?.altUsages ?? []), combinationUsage].find((attack) => {
                 if (!attack) return false;
                 if (attack.type !== "strike") {
                     return attack.type === actionOrMeleeRanged;
@@ -284,6 +286,7 @@ class ChatMessagePF2e extends ChatMessage<UserPF2e | null> {
 
         await Listeners.DamageTaken.listen(this, html);
         CriticalHitAndFumbleCards.appendButtons(this, html);
+        Listeners.ChatCards.appendCombinationActions(this, html);
         Listeners.ChatCards.listen(this, html);
         this.#highlightDoS(this, html);
         if (canvas.ready || !game.settings.get("core", "noCanvas")) this.#appendSetAsInitiative(html);

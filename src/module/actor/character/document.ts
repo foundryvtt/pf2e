@@ -52,7 +52,7 @@ import {
 } from "@item/physical/runes.ts";
 import type { EffectAreaShape, ItemType } from "@item/types.ts";
 import type { WeaponRuneSource, WeaponSource } from "@item/weapon/data.ts";
-import { processTwoHandTrait } from "@item/weapon/helpers.ts";
+import { getCombinationFirearm, isCombinationFirearmLoaded, processTwoHandTrait } from "@item/weapon/helpers.ts";
 import { PROFICIENCY_RANKS, ZeroToFour, ZeroToTwo } from "@module/data.ts";
 import {
     extractModifierAdjustments,
@@ -1088,15 +1088,51 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
             .sort((a, b) => (a.ready === b.ready ? 0 : a.ready ? -1 : 1));
 
         // Create alt usages for each strike, based on traits and such
-        for (const attack of attacks) {
+        for (const [index, attack] of attacks.entries()) {
             const weapon = attack.item;
-            attack.altUsages.push(...weapon.getAltUsages().map((w) => this.prepareStrike(w, { handsReallyFree })));
+            const altUsages = weapon.getAltUsages().map((w) => this.prepareStrike(w, { handsReallyFree }));
             if (attack.type === "area-fire" && weapon.baseType !== "grenade") {
                 // If this was an area fire, add the normal strike as a secondary usage at the front
                 attack.altUsages.unshift(this.prepareStrike(weapon, { handsReallyFree }));
             } else if (weapon.system.traits.value.includes("automatic")) {
                 // If this is an automatic weapon, add the area usage at the very end
                 attack.altUsages.push(this.prepareAreaAttack(weapon, { handsReallyFree }));
+            }
+
+            if (attack.type === "strike") {
+                const comboMode = weapon.system.traits.toggles.combination?.selected;
+                if (comboMode === "melee") {
+                    const melee = altUsages.find(
+                        (usage) => usage.type === "strike" && usage.item.altUsageType === "melee",
+                    );
+                    if (melee) {
+                        melee.ammunition = attack.ammunition;
+                        melee.combinationUsage = attack;
+                        melee.altUsages = [
+                            ...altUsages.filter((usage) => usage.item.altUsageType === "thrown"),
+                            ...attack.altUsages,
+                        ];
+                        attacks[index] = melee;
+                    } else {
+                        attack.altUsages.push(...altUsages);
+                    }
+                } else if (comboMode === "ranged") {
+                    const melee = altUsages.find(
+                        (usage) => usage.type === "strike" && usage.item.altUsageType === "melee",
+                    );
+                    if (melee) attack.combinationUsage = melee;
+                    attack.altUsages.push(
+                        ...altUsages.filter(
+                            (usage) =>
+                                usage.item.altUsageType !== "melee" &&
+                                !(usage.item.isThrown && usage.item.comboSibling),
+                        ),
+                    );
+                } else {
+                    attack.altUsages.push(...altUsages);
+                }
+            } else {
+                attack.altUsages.push(...altUsages);
             }
         }
 
@@ -1402,6 +1438,16 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
             (weapon.isThrown && weapon.reload === "0" && weapon.isWorn && handsReallyFree > 0);
 
         const traitToggles = weapon.system.traits.toggles;
+        const combination = weapon.altUsageType === "thrown" ? null : traitToggles.combination;
+        const combinationOptions = combination
+            ? combination.options.map((value) => ({
+                  value,
+                  selected: value === combination.selected,
+                  label: _loc(
+                      value === "melee" ? "PF2E.Item.Weapon.MeleeUsage.Label" : "PF2E.Item.Weapon.RangedUsage.Label",
+                  ),
+              }))
+            : [];
         const doubleBarrel = weaponTraits.includes("double-barrel") ? traitToggles.doubleBarrel : null;
         const versatileOptions =
             weapon.altUsageType === "thrown"
@@ -1435,6 +1481,8 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
             selectedAmmoId: weapon.system.selectedAmmoId,
             canAttack: true,
             altUsages: [],
+            combinationUsage: null,
+            combinationOptions,
             auxiliaryActions: getWeaponAuxiliaryActions(weapon),
             doubleBarrel,
             versatileOptions,
@@ -1653,6 +1701,26 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
                         return null;
                     }
                     return "";
+                }
+
+                const fusionOption = [...params.options].find((o) => o.startsWith("critical-fusion:"));
+                const fusion =
+                    fusionOption === "critical-fusion:ranged"
+                        ? "ranged"
+                        : fusionOption === "critical-fusion:momentum"
+                          ? "momentum"
+                          : null;
+                if (method === "critical" && fusion) {
+                    const firearm = getCombinationFirearm(weapon);
+                    if (!firearm || !isCombinationFirearmLoaded(firearm)) {
+                        if (!params.getFormula) {
+                            ui.notifications.warn(
+                                _loc("PF2E.Strike.Ranged.NoAmmo", { weapon: weapon.name, actor: this.name }),
+                            );
+                        }
+                        return null;
+                    }
+                    if (!params.getFormula) this.consumeAmmo(firearm, params);
                 }
 
                 const outcome = method === "damage" ? "success" : "criticalSuccess";

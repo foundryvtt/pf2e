@@ -31,6 +31,7 @@ import { ArmorCategory } from "@item/armor/types.ts";
 import { ProficiencyRank } from "@item/base/data/index.ts";
 import { DeitySystemData } from "@item/deity/data.ts";
 import { DeityDomain } from "@item/deity/types.ts";
+import type { CombinationWeaponMode } from "@item/weapon/data.ts";
 import { BaseWeaponType, WeaponCategory, WeaponGroup } from "@item/weapon/types.ts";
 import { ValueAndMax, ZeroToFour } from "@module/data.ts";
 import { DamageType } from "@system/damage/types.ts";
@@ -402,6 +403,8 @@ interface CharacterStrike extends StrikeData, BasicAttackData {
     /** Domains/selectors from which modifiers are drawn */
     domains: string[];
     altUsages: CharacterAttack[];
+    combinationUsage: CharacterStrike | null;
+    combinationOptions: CombinationWeaponOption[];
     doubleBarrel: { selected: boolean } | null;
     versatileOptions: VersatileWeaponOption[];
 }
@@ -413,6 +416,12 @@ interface CharacterAreaAttack extends AreaAttack, BasicAttackData {
 }
 
 type CharacterAttack = CharacterStrike | CharacterAreaAttack;
+
+interface CombinationWeaponOption {
+    value: CombinationWeaponMode;
+    selected: boolean;
+    label: string;
+}
 
 interface VersatileWeaponOption {
     value: DamageType;

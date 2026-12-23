@@ -5,6 +5,7 @@ import type { MeleePF2e, WeaponPF2e } from "@item";
 import type { NPCAttackDamage } from "@item/melee/data.ts";
 import { RUNE_DATA, getPropertyRuneDamage, getPropertyRuneModifierAdjustments } from "@item/physical/runes.ts";
 import type { WeaponDamage } from "@item/weapon/data.ts";
+import { getCombinationFirearm } from "@item/weapon/helpers.ts";
 import type { ZeroToFour } from "@module/data.ts";
 import { RollNotePF2e } from "@module/notes.ts";
 import {
@@ -182,21 +183,46 @@ class WeaponDamagePF2e {
         }
 
         // Critical specialization effects
+        const hasCritSpec = actor.synthetics.criticalSpecializations.standard.some((cs) => cs(weapon, options));
+        const fusion = !hasCritSpec
+            ? null
+            : options.has("critical-fusion:ranged")
+              ? "ranged"
+              : options.has("critical-fusion:momentum")
+                ? "momentum"
+                : null;
+        if (fusion) options.add("critical-fusion");
+        const rangedUsage = weapon.isOfType("weapon") ? getCombinationFirearm(weapon) : null;
+        const critSpecWeapon =
+            fusion === "ranged" && weapon.isOfType("weapon") && rangedUsage?.group
+                ? weapon.clone({ system: { group: rangedUsage.group } }, { keepId: true })
+                : weapon;
         const critSpecEffect = ((): CritSpecEffect => {
+            if (fusion === "momentum") return [];
             // If an alternate critical specialization effect is available, apply it only if there is also a
             // qualifying non-alternate
             const critSpecs = actor.synthetics.criticalSpecializations;
             const standard = critSpecs.standard.reduceRight(
-                (result: CritSpecEffect | null, cs) => result ?? cs?.(weapon, options),
+                (result: CritSpecEffect | null, cs) => result ?? cs?.(critSpecWeapon, options),
                 null,
             );
             const alternate = critSpecs.alternate.reduceRight(
-                (result: CritSpecEffect | null, cs) => result ?? cs?.(weapon, options),
+                (result: CritSpecEffect | null, cs) => result ?? cs?.(critSpecWeapon, options),
                 null,
             );
 
             return standard ? (alternate ?? standard) : [];
         })();
+        if (fusion === "momentum" && weapon.isOfType("weapon") && weapon.baseDamage.dice > 0) {
+            modifiers.push(
+                new Modifier({
+                    slug: "critical-fusion",
+                    label: "PF2E.TraitCriticalFusion",
+                    modifier: 2 * weapon.baseDamage.dice,
+                    critical: true,
+                }),
+            );
+        }
 
         if (critSpecEffect.length > 0) options.add("critical-specialization");
         modifiers.push(...critSpecEffect.filter((e): e is Modifier => e instanceof Modifier));
