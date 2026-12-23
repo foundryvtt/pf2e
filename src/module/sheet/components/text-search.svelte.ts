@@ -47,6 +47,7 @@ class TextSearch<TDoc extends SearchableDoc> implements SearchState {
 
     /** Score by matching id, or null while the query is too short */
     #scores: Map<string, number> | null = $derived.by(() => {
+        // oxlint-disable-next-line typescript/no-meaningless-void-operator -- tracks reindexes
         void this.#version;
         if (!this.active) return null;
         const engine = this.#engine;

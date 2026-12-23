@@ -74,7 +74,9 @@ class AdjustStrikeRuleElement extends RuleElement<AdjustStrikeSchema> {
                                 return;
                             }
                             if (!objectHasKey(CONFIG.PF2E.materialDamageEffects, change)) {
-                                return this.failValidation(`"${change}" is not a supported weapon material effect.`);
+                                return this.failValidation(
+                                    `${JSON.stringify(change)} is not a supported weapon material effect.`,
+                                );
                             }
 
                             const method = this.mode === "add" ? "add" : "delete";
@@ -114,7 +116,9 @@ class AdjustStrikeRuleElement extends RuleElement<AdjustStrikeSchema> {
                                 );
                             }
                             if (!objectHasKey(CONFIG.PF2E.actionTraits, change)) {
-                                return this.failValidation(`"${change}" is not a recognized action trait.`);
+                                return this.failValidation(
+                                    `${JSON.stringify(change)} is not a recognized action trait.`,
+                                );
                             }
                             if (!definition.test(weapon.getRollOptions("item"))) {
                                 return;
@@ -139,7 +143,9 @@ class AdjustStrikeRuleElement extends RuleElement<AdjustStrikeSchema> {
                                 !objectHasKey(CONFIG.PF2E.weaponTraits, change) &&
                                 !(weapon.isOfType("melee") && objectHasKey(CONFIG.PF2E.npcAttackTraits, change))
                             ) {
-                                return this.failValidation(`"${change}" is not a recognized weapon trait.`);
+                                return this.failValidation(
+                                    `${JSON.stringify(change)} is not a recognized weapon trait.`,
+                                );
                             }
                             if (!definition.test(weapon.getRollOptions("item"))) {
                                 return;
@@ -179,7 +185,9 @@ class AdjustStrikeRuleElement extends RuleElement<AdjustStrikeSchema> {
                             }
                             const runeSlug = sluggify(String(change), { camel: "dromedary" });
                             if (!objectHasKey(RUNE_DATA.weapon.property, runeSlug)) {
-                                return this.failValidation(`"${change}" is not a recognized weapon property rune.`);
+                                return this.failValidation(
+                                    `${JSON.stringify(change)} is not a recognized weapon property rune.`,
+                                );
                             }
                             if (!definition.test(weapon.getRollOptions("item"))) {
                                 return;

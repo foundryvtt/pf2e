@@ -90,7 +90,7 @@ export class MockActor {
                 if (source) {
                     fu.mergeObject(source, partial);
                 } else {
-                    actor.createEmbeddedDocuments("Item", [partial]);
+                    void actor.createEmbeddedDocuments("Item", [partial]);
                 }
             }
             actor.prepareData();

@@ -3,7 +3,7 @@ import { MockActor } from "./mocks/actor.ts";
 import { MockItem } from "./mocks/item.ts";
 import { MockToken } from "./mocks/token.ts";
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// oxlint-disable-next-line typescript/ban-ts-comment
 // @ts-ignore
 global.game = Object.freeze({
     settings: Object.freeze({
@@ -63,7 +63,7 @@ Object.assign(globalThis, {
     Hooks: class {
         static on(..._args: unknown[]) {}
     },
-    _loc: game.i18n.localize,
+    _loc: (path: string) => path,
 });
 
 Math.clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);

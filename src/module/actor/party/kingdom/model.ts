@@ -443,10 +443,7 @@ class Kingdom extends foundry.abstract.DataModel<PartySystemData, KingdomSchema>
         });
 
         // Create feat groups
-        const evenLevels = new Array(this.level)
-            .fill(0)
-            .map((_, idx) => idx + 1)
-            .filter((idx) => idx % 2 === 0);
+        const evenLevels = Array.from({ length: this.level }, (_, idx) => idx + 1).filter((idx) => idx % 2 === 0);
         this.features = new FeatGroup(
             this.actor,
             {

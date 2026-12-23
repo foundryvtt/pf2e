@@ -480,7 +480,7 @@ class WeaponPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ph
                 this.system.ammo = {
                     builtIn: false,
                     capacity: null,
-                    ...(this.system.ammo ?? {}),
+                    ...this.system.ammo,
                     baseType: existingBaseType ?? null,
                 };
             }
@@ -917,7 +917,7 @@ class WeaponPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ph
             changed.system.ammo = {
                 builtIn: false,
                 baseType: R.entries(CONFIG.PF2E.ammoTypes).find(([_, v]) => v.weapon === this.baseType)?.[0] ?? null,
-                ...(this._source.system.ammo ?? {}),
+                ...this._source.system.ammo,
                 ...changed.system.ammo,
             };
             if (changed.system.ammo.builtIn) {

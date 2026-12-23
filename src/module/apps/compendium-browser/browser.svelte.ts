@@ -169,7 +169,7 @@ class CompendiumBrowser extends SvelteApplicationMixin(fa.api.ApplicationV2) {
             this.#setVisibleTabs([]);
         } else if (options?.showTabs) {
             if (!options.showTabs.every((t) => this.dataTabsList.includes(t))) {
-                throw ErrorPF2e(`Unknown tab name in "${options.showTabs}"`);
+                throw ErrorPF2e(`Unknown tab name in "${options.showTabs.join(", ")}"`);
             }
             // Always include the active tab name
             if (!options.showTabs.includes(tabName)) {

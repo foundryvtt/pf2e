@@ -258,5 +258,5 @@ interface TokenPlacementOptions<TToken extends Token> {
      * Called at the end of the workflow before the Token documents are created/returned. This callback may return
      * a falsely value other than undefined to prevent the Tokens from being created/returned.
      */
-    preCommit?: (documents: readonly TToken["document"][]) => Promise<unknown> | unknown;
+    preCommit?: (documents: readonly TToken["document"][]) => unknown;
 }

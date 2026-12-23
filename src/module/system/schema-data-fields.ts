@@ -44,7 +44,7 @@ class PrunedSchemaField<
             if (value[key] === undefined) delete value[key];
         }
         const initialized = super.initialize(value, model, options);
-        for (const key in initialized) {
+        for (const key of Object.keys(initialized ?? {})) {
             if (value[key] === undefined) delete value[key];
         }
         return initialized;
@@ -186,7 +186,9 @@ class LaxArrayField<
                 const model = options?.model;
                 const messageParts =
                     model instanceof foundry.abstract.Document && "name" in model._source
-                        ? [`${model._source.name} (${model.uuid}): element-validation failure at ${this.fieldPath}`]
+                        ? [
+                              `${String(model._source.name)} (${model.uuid}): element-validation failure at ${this.fieldPath}`,
+                          ]
                         : null;
                 for (const elementFailure of failure.elements) {
                     value.splice(Number(elementFailure.id), 1);
@@ -252,7 +254,7 @@ class AnyChoiceField<
     protected override _validateType(value: unknown): void {
         if (this.options.nullable && value === null) return;
         if (!tupleHasValue(this.choices, value)) {
-            throw new Error(`${value} is not a valid choice`);
+            throw new Error(`${JSON.stringify(value)} is not a valid choice`);
         }
     }
 
@@ -341,7 +343,7 @@ class DataUnionField<
         return super.clean(value, options, _state) as MaybeProp;
     }
 
-    protected override _validateType(value: unknown, options?: DataFieldValidationOptions | undefined): boolean | void {
+    protected override _validateType(value: unknown, options?: DataFieldValidationOptions): boolean | void {
         const errors: { field: TField; result: validation.DataModelValidationFailure }[] = [];
         for (const field of this.fields) {
             const result = field.validate(value, options);
@@ -372,7 +374,7 @@ class DataUnionField<
     override initialize(
         value: unknown,
         model?: DataModel,
-        options?: object | undefined,
+        options?: object,
     ): MaybeUnionSchemaProp<TField, TRequired, TNullable, THasInitial> {
         const field = this.fields.find((f) => !f.validate(value));
         return field?.initialize(value, model, options) as MaybeUnionSchemaProp<
@@ -505,7 +507,8 @@ class PredicateField<
 
 type RecordFieldModelProp<
     TKeyField extends
-        fields.StringField<string, string, true, false, false> | fields.NumberField<number, number, true, false, false>,
+        | fields.StringField<string, string, true, false, false>
+        | fields.NumberField<number, number, true, false, false>,
     TValueField extends fields.DataField,
     TDense extends boolean = false,
 > = TDense extends true
@@ -517,7 +520,8 @@ type RecordFieldModelProp<
 
 type RecordFieldSourceProp<
     TKeyField extends
-        fields.StringField<string, string, true, false, false> | fields.NumberField<number, number, true, false, false>,
+        | fields.StringField<string, string, true, false, false>
+        | fields.NumberField<number, number, true, false, false>,
     TValueField extends fields.DataField,
     /** Whether this is to be treated as a "dense" record; i.e., any valid key should return a value */
     TDense extends boolean = false,
@@ -530,7 +534,8 @@ type RecordFieldSourceProp<
 
 class RecordField<
     TKeyField extends
-        fields.StringField<string, string, true, false, false> | fields.NumberField<number, number, true, false, false>,
+        | fields.StringField<string, string, true, false, false>
+        | fields.NumberField<number, number, true, false, false>,
     TValueField extends fields.DataField,
     TRequired extends boolean = true,
     TNullable extends boolean = false,

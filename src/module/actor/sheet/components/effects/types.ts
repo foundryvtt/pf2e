@@ -34,14 +34,14 @@ interface EffectSectionData {
 
 /** Effect operations. Omitted members hide their controls. */
 interface EffectActions {
-    toChat(id: string, event: MouseEvent): void;
+    toChat: (id: string, event: MouseEvent) => void;
     /** Find an effect or condition by id, including in-memory conditions the uuid doesn't resolve to */
-    resolve(id: string): ItemPF2e | null;
-    increase?(id: string): Promise<unknown>;
-    decrease?(id: string): Promise<unknown>;
-    toggleIdentified?(id: string): Promise<unknown>;
-    edit?(id: string): void;
-    delete?(id: string, event: MouseEvent): Promise<unknown>;
+    resolve: (id: string) => ItemPF2e | null;
+    increase?: (id: string) => Promise<unknown>;
+    decrease?: (id: string) => Promise<unknown>;
+    toggleIdentified?: (id: string) => Promise<unknown>;
+    edit?: (id: string) => void;
+    delete?: (id: string, event: MouseEvent) => Promise<unknown>;
 }
 
 export type { EffectActions, EffectRowData, EffectSectionData };

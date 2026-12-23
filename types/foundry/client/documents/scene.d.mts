@@ -459,7 +459,6 @@ export default interface Scene extends ClientBaseScene {
         | CollectionValue<this["sounds"]>[]
         | CollectionValue<this["tiles"]>[]
         | CollectionValue<this["tokens"]>[]
-        | CollectionValue<this["tokens"]>[]
         | CollectionValue<this["walls"]>[]
     >;
 
@@ -519,7 +518,6 @@ export default interface Scene extends ClientBaseScene {
         | CollectionValue<this["regions"]>[]
         | CollectionValue<this["sounds"]>[]
         | CollectionValue<this["tiles"]>[]
-        | CollectionValue<this["tokens"]>[]
         | CollectionValue<this["tokens"]>[]
         | CollectionValue<this["walls"]>[]
     >;

@@ -330,7 +330,7 @@ export abstract class CompendiumBrowserTab {
     /** Provide a best-effort sort of an object (e.g. CONFIG.PF2E.monsterTraits) */
     protected sortedConfig(obj: Record<string, string>): Record<string, string> {
         return Object.fromEntries(
-            [...Object.entries(obj)].sort((entryA, entryB) => entryA[1].localeCompare(entryB[1], game.i18n.lang)),
+            Object.entries(obj).sort((entryA, entryB) => entryA[1].localeCompare(entryB[1], game.i18n.lang)),
         );
     }
 

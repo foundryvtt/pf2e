@@ -38,7 +38,7 @@ export class CompendiumDirectoryPF2e extends fa.sidebar.tabs.CompendiumDirectory
         context: ApplicationRenderContext,
         options: HandlebarsRenderOptions,
     ): Promise<void> {
-        this._createContextMenu(this.#getDocumentMatchContextEntries, "ol.document-matches > li");
+        this._createContextMenu(() => this.#getDocumentMatchContextEntries(), "ol.document-matches > li");
         return super._onFirstRender(context, options);
     }
 

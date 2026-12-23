@@ -27,7 +27,7 @@ class ItemAlterationRuleElement extends RuleElement<ItemAlterationRuleSchema> {
         baseSchema.priority.initial = (d) => (PRIORITIES[String(d.mode)] ?? 50) + 100;
         const itemTypeChoices: Record<ItemType, string> = R.mapValues(
             CONFIG.PF2E.Item.documentClasses,
-            (key) => `TYPES.Item.${key}`,
+            (_class, key) => `TYPES.Item.${key}`,
         );
 
         return {

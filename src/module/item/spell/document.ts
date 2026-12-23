@@ -922,7 +922,7 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
             isSave,
             check: this.isAttack && statisticChatData ? statisticChatData.check : undefined,
             save: {
-                ...(statisticChatData?.dc ?? {}),
+                ...statisticChatData?.dc,
                 type: saveType,
                 label: saveLabel,
             },

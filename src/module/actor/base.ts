@@ -313,8 +313,11 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
     /** Whether this actor is immune to an effect of a certain type */
     isImmuneTo(effect: AbstractEffectPF2e | ConditionSource | EffectSource | ConditionSlug): boolean {
         if (!game.pf2e.settings.iwr) return false;
-        const item = typeof effect === "string" ? null : "parent" in effect ? effect : new ItemProxyPF2e(effect);
-        const statements = new Set(item ? item.getRollOptions("item") : ["item:type:condition", `item:slug:${effect}`]);
+        const statements = new Set(
+            typeof effect === "string"
+                ? ["item:type:condition", `item:slug:${effect}`]
+                : ("parent" in effect ? effect : new ItemProxyPF2e(effect)).getRollOptions("item"),
+        );
         return this.attributes.immunities.some((i) => i.test(statements));
     }
 
@@ -625,7 +628,7 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
         const sources = data.map((d) => (d instanceof ActorPF2e ? d.toObject() : d));
 
         // Set additional defaults, some according to actor type
-        for (const source of [...sources]) {
+        for (const source of sources) {
             const linkable = SIZE_LINKABLE_ACTOR_TYPES.has(source.type);
             const linkToActorSize = linkable && (source.prototypeToken?.flags?.pf2e?.linkToActorSize ?? true);
             const autoscale =
@@ -2055,7 +2058,7 @@ interface ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
     ): Promise<this | undefined>;
 
     getActiveTokens(linked: boolean | undefined, document: true): TokenDocumentPF2e<ScenePF2e>[];
-    getActiveTokens(linked?: boolean | undefined, document?: false): TokenPF2e<TokenDocumentPF2e<ScenePF2e>>[];
+    getActiveTokens(linked?: boolean, document?: false): TokenPF2e<TokenDocumentPF2e<ScenePF2e>>[];
     getActiveTokens(
         linked?: boolean,
         document?: boolean,

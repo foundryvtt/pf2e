@@ -14,7 +14,7 @@ export function applyDataOperators<T>(obj: T): T;
  * @param iterations The number of iterations to test
  * @param args Additional arguments passed to the benchmarked function
  */
-export function benchmark(func: (...args: any[]) => unknown | void, iterations: number, ...args: any[]): Promise<void>;
+export function benchmark(func: (...args: any[]) => unknown, iterations: number, ...args: any[]): Promise<void>;
 
 /**
  * A debugging function to test latency or timeouts by forcibly locking the thread for an amount of time.
@@ -39,7 +39,7 @@ export function debounce<T>(callback: (...args: T[]) => unknown, delay: number):
  * @param delay A maximum amount of time in milliseconds between to execution
  * @returns A wrapped function which can be called to throttle execution
  */
-export function throttle(callback: (...args: any[]) => unknown | void, delay: number): void;
+export function throttle(callback: (...args: any[]) => unknown, delay: number): void;
 
 /**
  * A utility function to request a debounced page reload.
@@ -370,7 +370,7 @@ export function iterateValues<V>(obj: Record<string, V>): IteratorObject<V, void
  */
 export function mergeObject<T extends object, U extends object = T>(
     original: T,
-    other?: U | undefined,
+    other?: U,
     options?: MergeObjectOptions,
     _d?: number,
 ): T & U;

@@ -1,4 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import PrimarySpriteMesh from "@client/canvas/primary/primary-sprite-mesh.mjs";
 import DepthSamplerShader from "./depth.mjs";
 import OccludableSamplerShader from "./occlusion.mjs";

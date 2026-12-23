@@ -45,7 +45,7 @@ const logsDir = path.join(__dirname, "../logs");
 const distDir = path.resolve(__dirname, "../..", "dist");
 const contentSystems: SystemId[] =
     args.module === "both" ? (["pf2e", "sf2e"] as const) : [args.module === "pf2e-anachronism" ? "pf2e" : "sf2e"];
-console.log(`Building Modules: ${contentSystems.map((c) => `${c}-anachronism`)}`);
+console.log(`Building Modules: ${contentSystems.map((c) => `${c}-anachronism`).join(", ")}`);
 
 /** Root module file contents of anachronism. This should be moved to a file somewhere. */
 const moduleSourceContents = String.raw`

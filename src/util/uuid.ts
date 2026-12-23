@@ -10,6 +10,7 @@ import type {
 } from "@client/documents/_module.d.mts";
 import type { ClientDocument } from "@client/documents/abstract/_module.d.mts";
 import type { CompendiumIndexData } from "@client/documents/collections/compendium-collection.d.mts";
+import type { DocumentType } from "@common/constants.d.mts";
 import type { CompendiumUUID } from "@client/utils/_module.d.mts";
 import type Document from "@common/abstract/document.d.mts";
 import type { ItemPF2e } from "@item";

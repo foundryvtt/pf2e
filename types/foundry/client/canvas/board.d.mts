@@ -245,7 +245,7 @@ export default class Canvas<
      * @param [scene] A specific Scene document to render on the Canvas
      * @returns A Promise which resolves once the Canvas is fully drawn
      */
-    draw(scene?: TScene | undefined): Promise<this>;
+    draw(scene?: TScene): Promise<this>;
 
     /** When re-drawing the canvas, first tear down or discontinue some existing processes */
     tearDown(): Promise<void>;
@@ -366,7 +366,7 @@ export default class Canvas<
      * This number is zero if "soft shadows" are disabled
      * @param strength Optional blur strength to apply
      */
-    updateBlur(strength?: number | undefined): void;
+    updateBlur(strength?: number): void;
 
     /**
      * Convert canvas co-ordinates to the client's viewport.

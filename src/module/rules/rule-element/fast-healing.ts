@@ -82,7 +82,7 @@ class FastHealingRuleElement extends RuleElement<FastHealingRuleSchema> {
         const roll = (await new DamageRoll(`{(${value})[healing]}`).evaluate()).toJSON();
         const messageMode = this.actor.hasPlayerOwner ? "public" : "gm";
         const speaker = ChatMessagePF2e.getSpeaker({ actor: this.actor, token: this.token });
-        ChatMessagePF2e.create({ flavor, speaker, rolls: [roll] }, { messageMode });
+        await ChatMessagePF2e.create({ flavor, speaker, rolls: [roll] }, { messageMode });
     }
 }
 

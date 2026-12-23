@@ -250,7 +250,7 @@ class ActorInventory<TActor extends ActorPF2e> extends DelegatedCollection<Physi
 
     /** Deletes all temporary items, skipping those that are associated with a special resource */
     async deleteTemporaryItems(
-        operation?: Partial<DatabaseDeleteOperation<TActor>> | undefined,
+        operation?: Partial<DatabaseDeleteOperation<TActor>>,
     ): Promise<PhysicalItemPF2e<TActor>[]> {
         const actor = this.actor;
         const specialResourceItems = Object.values(actor.synthetics.resources)

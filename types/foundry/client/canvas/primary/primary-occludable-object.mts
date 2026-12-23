@@ -9,8 +9,8 @@ import PrimaryCanvasObjectMixin from "./primary-canvas-object.mjs";
  * @returns A DisplayObject subclass mixed with OccludableObject features
  * @mixin
  */
-/* eslint-disable @typescript-eslint/no-unused-expressions, no-unused-expressions */
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+/* oxlint-disable no-unused-expressions */
+// oxlint-disable-next-line typescript/explicit-module-boundary-types
 export default function PrimaryOccludableObjectMixin<TBase extends ConstructorOf<PIXI.DisplayObject>>(
     DisplayObject: TBase,
 ) {

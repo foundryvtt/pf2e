@@ -32,7 +32,7 @@ function adjustCreatureShieldData(item: PhysicalItemPF2e | PhysicalItemSource): 
 
 /** Handle alterations for frequency intervals, which are luxon durations */
 function getNewInterval(
-    mode: "upgrade" | "downgrade" | "override" | string,
+    mode: "upgrade" | "downgrade" | "override" | (string & {}),
     current: FrequencyInterval,
     newValue: string,
 ): FrequencyInterval | validation.DataModelValidationFailure {

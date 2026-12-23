@@ -10,7 +10,7 @@ export default class WeatherShaderEffect extends QuadMesh {
     /**
      * Set shader parameters.
      */
-    configure(config?: object | undefined): void;
+    configure(config?: object): void;
 
     /**
      * Begin animation

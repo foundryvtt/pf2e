@@ -260,7 +260,7 @@ class CraftingAbility implements CraftingAbilityData {
 
     async updateFormulas(
         formulas: PreparedFormulaData[],
-        operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>> | undefined,
+        operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>>,
     ): Promise<void> {
         this.preparedFormulaData = formulas;
         this.#preparedFormulas = null;
@@ -329,8 +329,9 @@ class CraftingAbility implements CraftingAbilityData {
         itemSource.system.temporary = true;
         itemSource.system.size = this.actor.ancestry?.size === "tiny" ? "tiny" : "med";
         if (item.isAlchemical && itemIsOfType(itemSource, "consumable", "equipment", "weapon", "ammo")) {
-            itemSource.system.traits.value.push("infused");
-            itemSource.system.traits.value.sort(); // required for stack matching
+            const traits: string[] = itemSource.system.traits.value;
+            traits.push("infused");
+            traits.sort(); // required for stack matching
         }
         if (destination === "hand") {
             itemSource.system.equipped = { carryType: "held", handsHeld: 1 };
@@ -366,8 +367,9 @@ class CraftingAbility implements CraftingAbilityData {
                     itemSource.system.temporary = true;
                     itemSource.system.size = this.actor.ancestry?.size === "tiny" ? "tiny" : "med";
                     if (item.isAlchemical && itemIsOfType(itemSource, "consumable", "equipment", "weapon", "ammo")) {
-                        itemSource.system.traits.value.push("infused");
-                        itemSource.system.traits.value.sort(); // required for stack matching
+                        const traits: string[] = itemSource.system.traits.value;
+                        traits.push("infused");
+                        traits.sort(); // required for stack matching
                     }
 
                     return itemSource;
@@ -424,7 +426,7 @@ class CraftingAbility implements CraftingAbilityData {
         return matching?.batchSize ?? this.batchSize;
     }
 
-    async #updateRuleElement(operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>> | undefined): Promise<void> {
+    async #updateRuleElement(operation?: Partial<DatabaseUpdateOperation<CharacterPF2e>>): Promise<void> {
         const rules = this.actor.rules.filter(
             (r: CraftingAbilityRuleSource): r is CraftingAbilityRuleData =>
                 r.key === "CraftingAbility" && r.slug === this.slug,

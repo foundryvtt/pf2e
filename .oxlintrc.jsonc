@@ -1,6 +1,6 @@
 {
     "$schema": "./node_modules/oxlint/configuration_schema.json",
-    "categories": { "correctness": "off" },
+    "categories": { "correctness": "error" },
     "options": { "typeAware": true },
     "jsPlugins": ["./build/lib/oxlint-plugin.ts"],
     "ignorePatterns": ["dist/**/*", "packs/**/*", "static/lib/**/*", "*.mjs"],
@@ -10,33 +10,28 @@
             "plugins": ["typescript"],
             "env": { "es2024": true, "browser": true },
             "rules": {
-                "for-direction": "error",
-                "no-async-promise-executor": "error",
+                // Used all over to type schema fields and narrow Foundry's own types, no clean alternative
+                "typescript/no-unsafe-declaration-merging": "off",
+                "typescript/no-floating-promises": [
+                    "error",
+                    // Rarely need to wait on these
+                    { "allowForKnownSafeCalls": [{ "from": "file", "name": ["close", "maximize", "render"] }] }
+                ],
+                // AppV2 action handlers are static
+                "typescript/unbound-method": ["error", { "ignoreStatic": true }],
+                // We spread class instances for sheet and chat data. Revisit once V1 sheets are gone
+                "typescript/no-misused-spread": "off",
+                // Mostly String() on loosely typed form data and old migrations. Try again once `rules` and form data are strictly typed
+                "typescript/no-base-to-string": "off",
+                "typescript/restrict-template-expressions": ["error", { "allowNever": true }],
+                // Flags copying an array to loop over it, which we need when the loop changes it
+                "unicorn/no-useless-spread": "off",
                 "no-case-declarations": "error",
-                "no-compare-neg-zero": "error",
-                "no-cond-assign": "error",
-                "no-constant-binary-expression": "error",
-                "no-constant-condition": "error",
-                "no-control-regex": "error",
-                "no-debugger": "error",
-                "no-delete-var": "error",
-                "no-dupe-else-if": "error",
-                "no-duplicate-case": "error",
                 "no-empty": "error",
-                "no-empty-character-class": "error",
-                "no-empty-pattern": "error",
-                "no-empty-static-block": "error",
-                "no-ex-assign": "error",
-                "no-extra-boolean-cast": "error",
                 "no-fallthrough": "error",
-                "no-global-assign": "error",
-                "no-invalid-regexp": "error",
-                "no-irregular-whitespace": "error",
-                "no-loss-of-precision": "error",
-                "no-misleading-character-class": "error",
-                "no-nonoctal-decimal-escape": "error",
                 "no-prototype-builtins": "error",
                 "no-regex-spaces": "error",
+                // Extensions are optional with bundler resolution, this just keeps imports consistent
                 "no-restricted-imports": [
                     "error",
                     {
@@ -48,22 +43,9 @@
                         ]
                     }
                 ],
-                "no-self-assign": "error",
                 "no-shadow-restricted-names": ["error", { "reportGlobalThis": false }],
-                "no-sparse-arrays": "error",
-                "no-unassigned-vars": "error",
                 "no-unexpected-multiline": "error",
-                "no-unsafe-finally": "error",
-                "no-unsafe-optional-chaining": "error",
-                "no-unused-labels": "error",
-                "no-unused-private-class-members": "error",
-                "no-useless-backreference": "error",
-                "no-useless-catch": "error",
-                "no-useless-escape": "error",
                 "preserve-caught-error": "error",
-                "require-yield": "error",
-                "use-isnan": "error",
-                "valid-typeof": "error",
                 "no-array-constructor": "error",
                 "prefer-const": "error",
                 "prefer-rest-params": "error",
@@ -83,23 +65,37 @@
                 "no-var": "error",
                 "pf2e/no-dom-instanceof": "error",
                 "typescript/array-type": ["error", { "default": "array" }],
-                "typescript/await-thenable": "error",
                 "typescript/ban-ts-comment": "error",
                 "typescript/explicit-module-boundary-types": ["error", { "allowHigherOrderFunctions": true }],
-                "typescript/no-duplicate-enum-values": "error",
                 "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
                 "typescript/no-explicit-any": "error",
-                "typescript/no-extra-non-null-assertion": "error",
-                "typescript/no-misused-new": "error",
                 "typescript/no-namespace": ["error", { "allowDeclarations": true }],
-                "typescript/no-non-null-asserted-optional-chain": "error",
                 "typescript/no-require-imports": "error",
-                "typescript/no-this-alias": "error",
                 "typescript/no-unnecessary-type-constraint": "error",
-                "typescript/no-unsafe-function-type": "error",
-                "typescript/no-wrapper-object-types": "error",
-                "typescript/prefer-as-const": "error",
-                "typescript/triple-slash-reference": "error"
+                "typescript/no-unsafe-function-type": "error"
+            }
+        },
+        {
+            // Still need fixing, remove as they get cleaned up
+            "files": [
+                "src/module/actor/**",
+                "src/module/apps/**",
+                "src/module/canvas/**",
+                "src/module/chat-message/**",
+                "src/module/encounter/**",
+                "src/module/item/**",
+                "src/module/scene/**",
+                "src/module/system/**",
+                "src/scripts/**"
+            ],
+            "rules": {
+                "typescript/no-floating-promises": "off"
+            }
+        },
+        {
+            "files": ["tests/**/*.ts"],
+            "rules": {
+                "unicorn/no-thenable": "off" // predicates have `then` keys
             }
         },
         {

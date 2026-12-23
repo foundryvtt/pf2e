@@ -1,6 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import Region from "@client/canvas/placeables/region.mjs";
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import RegionDocument from "@client/documents/region.mjs";
 import {
     BaseShapeData,

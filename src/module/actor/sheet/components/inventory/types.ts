@@ -75,23 +75,23 @@ interface InventoryDropTarget {
 
 /** Inventory operations. Omitted members hide their controls. */
 interface InventoryActions {
-    toChat(uuid: ItemUUID, event: MouseEvent): void;
-    edit?(uuid: ItemUUID): void;
-    delete?(uuid: ItemUUID, event: MouseEvent): Promise<unknown>;
-    adjustQuantity?(uuid: ItemUUID, delta: number): Promise<unknown>;
-    adjustCredits?(uuid: ItemUUID, delta: number): Promise<unknown>;
-    toggleContainer?(uuid: ItemUUID): Promise<unknown>;
+    toChat: (uuid: ItemUUID, event: MouseEvent) => void;
+    edit?: (uuid: ItemUUID) => void;
+    delete?: (uuid: ItemUUID, event: MouseEvent) => Promise<unknown>;
+    adjustQuantity?: (uuid: ItemUUID, delta: number) => Promise<unknown>;
+    adjustCredits?: (uuid: ItemUUID, delta: number) => Promise<unknown>;
+    toggleContainer?: (uuid: ItemUUID) => Promise<unknown>;
     /** Move into a container, or out of any (null) */
-    moveToContainer?(uuid: ItemUUID, containerId: string | null): Promise<unknown>;
-    detach?(uuid: ItemUUID, event: MouseEvent): Promise<unknown>;
+    moveToContainer?: (uuid: ItemUUID, containerId: string | null) => Promise<unknown>;
+    detach?: (uuid: ItemUUID, event: MouseEvent) => Promise<unknown>;
     /** Pick an item to attach this one to */
-    attach?(uuid: ItemUUID): Promise<unknown>;
-    repair?(uuid: ItemUUID, event: MouseEvent): Promise<unknown>;
-    toggleIdentified?(uuid: ItemUUID): Promise<unknown>;
-    sell?(uuid: ItemUUID, event: MouseEvent): Promise<unknown>;
-    create?(types: PhysicalItemType[]): Promise<unknown>;
-    browse?(types: PhysicalItemType[]): Promise<unknown>;
-    handleDrop?(event: DragEvent, target: InventoryDropTarget | null): Promise<unknown>;
+    attach?: (uuid: ItemUUID) => Promise<unknown>;
+    repair?: (uuid: ItemUUID, event: MouseEvent) => Promise<unknown>;
+    toggleIdentified?: (uuid: ItemUUID) => Promise<unknown>;
+    sell?: (uuid: ItemUUID, event: MouseEvent) => Promise<unknown>;
+    create?: (types: PhysicalItemType[]) => Promise<unknown>;
+    browse?: (types: PhysicalItemType[]) => Promise<unknown>;
+    handleDrop?: (event: DragEvent, target: InventoryDropTarget | null) => Promise<unknown>;
 }
 
 export type { InventoryActions, InventoryData, InventoryDropTarget, InventoryRowData, InventorySectionData };

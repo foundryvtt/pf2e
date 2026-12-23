@@ -258,7 +258,7 @@ class HomebrewElements extends SettingsMenuPF2e {
         return super._onSubmit(event, options);
     }
 
-    protected override _getSubmitData(updateData?: Record<string, unknown> | undefined): Record<string, unknown> {
+    protected override _getSubmitData(updateData?: Record<string, unknown>): Record<string, unknown> {
         const original = super._getSubmitData(updateData);
         const data: Partial<HomebrewSubmitData> = fu.expandObject(original);
 
