@@ -90,6 +90,34 @@ interface BaseFilterData {
     traits: TraitData;
 }
 
+/** Declarative filters applied on top of a tab's default filter state. */
+interface CompendiumBrowserFilter {
+    checkboxes?: Record<string, readonly string[]>;
+    level?: {
+        from?: number;
+        to?: number;
+    };
+    order?: {
+        by?: string;
+        direction?: SortDirection;
+    };
+    ranges?: Record<
+        string,
+        {
+            max?: number | string;
+            min?: number | string;
+        }
+    >;
+    search?: string;
+    selects?: Record<string, string>;
+    source?: readonly string[];
+    traits?: {
+        conjunction?: "and" | "or";
+        include?: readonly string[];
+        omit?: readonly string[];
+    };
+}
+
 interface ActionFilters extends BaseFilterData {
     checkboxes: {
         types: CheckboxData;
@@ -192,6 +220,7 @@ export type {
     CheckboxOption,
     CheckboxOptions,
     CheckboxToggle,
+    CompendiumBrowserFilter,
     CompendiumBrowserIndexData,
     EquipmentFilters,
     FeatFilters,
