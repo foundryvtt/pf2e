@@ -49,18 +49,18 @@ export class EffectSheetPF2e extends ItemSheetPF2e<EffectPF2e> {
             const type = htmlQuery<HTMLSelectElement>(html, ".badge-type")?.value;
             const badge: Partial<EffectBadgeSource> =
                 type === "formula" ? { type: "formula", value: "1d20", evaluate: true } : { type: "counter", value: 1 };
-            this.item.update({ system: { badge } });
+            void this.item.update({ system: { badge } });
         });
 
         htmlQuery(html, "[data-action=badge-delete]")?.addEventListener("click", () => {
-            this.item.update({ "system.badge": null });
+            void this.item.update({ "system.badge": null });
         });
 
         htmlQuery(html, "[data-action=badge-add-label")?.addEventListener("click", () => {
             if (!this.item.system.badge) throw ErrorPF2e("Unexpected error adding badge label");
             const labels = this.item.system.badge.labels ?? [];
             labels.push("");
-            this.item.update({ system: { badge: { labels } } });
+            void this.item.update({ system: { badge: { labels } } });
         });
 
         for (const deleteIcon of htmlQueryAll(html, "[data-action=badge-delete-label]")) {
@@ -70,9 +70,9 @@ export class EffectSheetPF2e extends ItemSheetPF2e<EffectPF2e> {
                 if (labels) {
                     labels.splice(index, 1);
                     if (labels.length === 0) {
-                        this.item.update({ "system.badge.labels": null });
+                        void this.item.update({ "system.badge.labels": null });
                     } else {
-                        this.item.update({ system: { badge: { labels } } });
+                        void this.item.update({ system: { badge: { labels } } });
                     }
                 }
             });
@@ -87,7 +87,7 @@ export class EffectSheetPF2e extends ItemSheetPF2e<EffectPF2e> {
             badge.labels = Object.values(badge.labels ?? []);
         }
 
-        super._updateObject(event, fu.flattenObject(expanded));
+        await super._updateObject(event, fu.flattenObject(expanded));
     }
 }
 

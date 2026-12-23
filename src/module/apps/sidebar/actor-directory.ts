@@ -97,7 +97,11 @@ class ActorDirectoryPF2e extends fa.sidebar.tabs.ActorDirectory<ActorPF2e<null>>
     }
 
     async saveActivePartyFolderState(): Promise<void> {
-        game.settings.set(SYSTEM_ID, "activePartyFolderState", this.#extraFolders[game.actors.party?.id ?? ""] ?? true);
+        await game.settings.set(
+            SYSTEM_ID,
+            "activePartyFolderState",
+            this.#extraFolders[game.actors.party?.id ?? ""] ?? true,
+        );
     }
 
     override render(options: Partial<HandlebarsRenderOptions> = {}): Promise<this> {
@@ -303,7 +307,7 @@ class ActorDirectoryPF2e extends fa.sidebar.tabs.ActorDirectory<ActorPF2e<null>>
                     const traderActor = game.actors.get(li.dataset.entryId, { strict: true });
                     const checkReach = game.pf2e.settings.automation.reachEnforcement.has("merchants");
                     const args = createTradeArgs(traderActor, selfActor, checkReach);
-                    if (args) TradeDialog.requestTrade(args);
+                    if (args) void TradeDialog.requestTrade(args);
                 },
             },
             {
@@ -317,7 +321,7 @@ class ActorDirectoryPF2e extends fa.sidebar.tabs.ActorDirectory<ActorPF2e<null>>
                     const actor = game.actors.get(actorId ?? "");
                     const party = game.actors.get(partyId ?? "");
                     if (actor && party instanceof PartyPF2e) {
-                        party.removeMembers(actor.uuid);
+                        void party.removeMembers(actor.uuid);
                     }
                 },
             },
@@ -346,8 +350,8 @@ class ActorDirectoryPF2e extends fa.sidebar.tabs.ActorDirectory<ActorPF2e<null>>
     static async #activateParty(this: ActorDirectoryPF2e, event: PointerEvent): Promise<void> {
         const documentId = htmlClosest(event.target, "[data-entry-id]")?.dataset.entryId ?? "";
         if (game.actors.has(documentId)) {
-            game.settings.set(SYSTEM_ID, "activeParty", documentId);
-            this.saveActivePartyFolderState();
+            await game.settings.set(SYSTEM_ID, "activeParty", documentId);
+            await this.saveActivePartyFolderState();
         }
     }
 

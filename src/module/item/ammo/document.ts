@@ -104,7 +104,7 @@ class AmmoPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Phys
             });
             const flags = { [SYSTEM_ID]: { origin: R.pick(this, ["sourceId", "uuid", "type"]) } };
             const speaker = ChatMessage.getSpeaker({ actor });
-            ChatMessage.create({ speaker, content, flags });
+            await ChatMessage.create({ speaker, content, flags });
         }
 
         // If we have more uses than we need to spend, update uses and return early
@@ -186,7 +186,7 @@ class AmmoPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Phys
             // If this item can stack, add to the existing quantity and reject creation
             const stackableItem = this.actor?.inventory.findStackableItem(this._source);
             if (stackableItem) {
-                stackableItem.update({ "system.quantity": stackableItem.quantity + 1 });
+                await stackableItem.update({ "system.quantity": stackableItem.quantity + 1 });
                 return false;
             }
         }

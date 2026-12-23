@@ -1500,7 +1500,7 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
                 hitPoints && typeof actorUpdates["system.attributes.hp.value"] === "number"
                     ? hitPoints.value - actorUpdates["system.attributes.hp.value"]
                     : 0;
-            this.update(actorUpdates, { damageTaken, damageUndo: true });
+            await this.update(actorUpdates, { damageTaken, damageUndo: true });
         }
     }
 
@@ -1950,7 +1950,7 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
             const hpMaxDifference = typeof previousHitPoints === "number" ? this.hitPoints.max - previousHitPoints : 0;
             if (hpMaxDifference !== 0) {
                 const newHitPoints = this._source.system.attributes.hp.value + hpMaxDifference;
-                this.update({ "system.attributes.hp.value": newHitPoints }, { allowHPOverage: true });
+                void this.update({ "system.attributes.hp.value": newHitPoints }, { allowHPOverage: true });
             }
         }
 
@@ -1975,7 +1975,7 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
                 updates.itemUpdates.push({ _id: container.id, "system.quantity": 1 });
             }
         }
-        applyActorGroupUpdate(this, updates); // no-ops if empty
+        void applyActorGroupUpdate(this, updates); // no-ops if empty
     }
 
     protected override _onUpdate(
@@ -1989,7 +1989,7 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
         if (options.damageTaken && !hideFromUser) {
             const tokens = this.getActiveTokens();
             for (const token of tokens) {
-                token.showFloatyText(-1 * options.damageTaken);
+                void token.showFloatyText(-1 * options.damageTaken);
             }
         }
 
@@ -2022,9 +2022,9 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
             if (currentHP > 0 && hpChange > 0 && this.isDead && game.user.id === userId) {
                 const combatant = this.combatant;
                 if (combatant) {
-                    combatant.toggleDefeated({ to: false });
+                    void combatant.toggleDefeated({ to: false });
                 } else {
-                    this.toggleStatusEffect("dead");
+                    void this.toggleStatusEffect("dead");
                 }
             }
         }

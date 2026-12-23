@@ -29,7 +29,7 @@ class DeityPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
     override prepareActorData(this: DeityPF2e<ActorPF2e>): void {
         if (!this.actor.isOfType("character")) {
             // This should never happen, but ...
-            this.delete({ render: false });
+            void this.delete({ render: false });
             return;
         }
 

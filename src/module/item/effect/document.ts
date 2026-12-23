@@ -114,7 +114,7 @@ class EffectPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ab
         const reevaluate = badge.reevaluate ? { event: badge.reevaluate, formula: badge.value, initial } : null;
         const token = actor.getActiveTokens(false, true).shift();
         const label = badge.labels ? badge.labels?.at(roll.total - 1)?.trim() : null;
-        roll.toMessage({
+        void roll.toMessage({
             flavor: [reduceItemName(this.name), label ? `(${label})` : null].filter(R.isTruthy).join(" "),
             speaker: ChatMessagePF2e.getSpeaker({ actor, token }),
         });

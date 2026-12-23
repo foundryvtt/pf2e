@@ -291,7 +291,7 @@ class HomebrewElements extends SettingsMenuPF2e {
             }).filter((task): task is MigrationBase => !!task);
 
             // Close without waiting for migrations to complete
-            new MigrationRunner().runMigrations(cleanupTasks);
+            void new MigrationRunner().runMigrations(cleanupTasks);
             await super._updateObject(event, data);
 
             // Process updates

@@ -100,7 +100,7 @@ class KingdomBuilder extends appv1.api.FormApplication<Kingdom> {
                     class: "cancel",
                     icon: "fa-solid fa-xmark",
                     onclick: () => {
-                        this.kingdom.update({ active: false });
+                        void this.kingdom.update({ active: false });
                     },
                 });
             }
@@ -264,7 +264,7 @@ class KingdomBuilder extends appv1.api.FormApplication<Kingdom> {
             };
 
             htmlQuery(categoryEl, "[data-action=set]")?.addEventListener("click", () => {
-                saveCategory();
+                void saveCategory();
             });
 
             htmlQuery(categoryEl, "[data-action=save-and-continue]")?.addEventListener("click", async (event) => {
@@ -299,7 +299,7 @@ class KingdomBuilder extends appv1.api.FormApplication<Kingdom> {
                 const boosts = updated
                     .filter((a) => !object.boosts.includes(a) && object.flaw !== a)
                     .slice(0, maxBoosts);
-                this.kingdom.update({ [`build.boosts.${sectionId}`]: boosts });
+                void this.kingdom.update({ [`build.boosts.${sectionId}`]: boosts });
             });
         }
 
@@ -317,7 +317,7 @@ class KingdomBuilder extends appv1.api.FormApplication<Kingdom> {
                     ? current.filter((a) => a !== ability)
                     : [...current, ability];
                 const boosts = updated.slice(0, 2);
-                this.kingdom.update({ [`build.boosts.${level}`]: boosts });
+                void this.kingdom.update({ [`build.boosts.${level}`]: boosts });
             });
         }
 

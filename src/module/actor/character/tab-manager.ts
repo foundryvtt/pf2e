@@ -9,7 +9,7 @@ export class PCSheetTabManager {
     constructor(actor: CharacterPF2e, link: HTMLAnchorElement) {
         this.actor = actor;
         this.link = link;
-        this.initialize();
+        void this.initialize();
     }
 
     async initialize(): Promise<void> {

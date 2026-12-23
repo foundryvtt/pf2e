@@ -202,7 +202,7 @@ class AuraForm extends RuleElementForm<AuraRuleElementSource, AuraRuleElement> {
     #addEffect(uuid: ItemUUID): void {
         const index = this.#effectsMap.size + 1;
         this.#effectsMap.set(index, { uuid } as AuraEffectSource);
-        this.updateItem({ effects: this.effectsArray });
+        void this.updateItem({ effects: this.effectsArray });
     }
 
     #updateEffectsMap(source: AuraRuleElementSource | Partial<AuraRuleElementSource>): AuraEffectSource[] {
@@ -244,7 +244,7 @@ class AuraForm extends RuleElementForm<AuraRuleElementSource, AuraRuleElement> {
     #deleteEffect(id?: string): void {
         const index = Number(id);
         if (Number.isInteger(index) && this.#effectsMap.delete(index)) {
-            this.updateItem({ effects: this.effectsArray });
+            void this.updateItem({ effects: this.effectsArray });
         }
     }
 }

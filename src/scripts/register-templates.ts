@@ -150,5 +150,5 @@ export function registerTemplates(): void {
         "system/settings/basic-setting.hbs",
     ].map((t) => `systems/${SYSTEM_ID}/templates/${t}`);
 
-    fa.handlebars.loadTemplates(templatePaths);
+    void fa.handlebars.loadTemplates(templatePaths);
 }

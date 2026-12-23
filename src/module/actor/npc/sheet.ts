@@ -294,7 +294,7 @@ class NPCSheetPF2e extends AbstractNPCSheet {
     }
 
     override async prepareItems(sheetData: NPCSheetData): Promise<void> {
-        super.prepareItems(sheetData);
+        await super.prepareItems(sheetData);
         await this.#prepareActions(sheetData);
         sheetData.spellcastingEntries = await this.prepareSpellcasting();
     }
@@ -387,7 +387,7 @@ class NPCSheetPF2e extends AbstractNPCSheet {
         for (const element of htmlQueryAll<HTMLInputElement | HTMLSelectElement>(html, selector)) {
             element.addEventListener("change", (event) => {
                 event.preventDefault();
-                this.#onChangeSpellcastingEntry(element);
+                void this.#onChangeSpellcastingEntry(element);
             });
         }
     }

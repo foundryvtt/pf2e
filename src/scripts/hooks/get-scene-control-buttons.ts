@@ -80,7 +80,7 @@ export const GetSceneControlButtons = {
                     active: game.pf2e.settings.gmVision,
                     onChange: (): void => {
                         const newStatus = !game.pf2e.settings.gmVision;
-                        game.settings.set(SYSTEM_ID, "gmVision", newStatus);
+                        void game.settings.set(SYSTEM_ID, "gmVision", newStatus);
                         const toggle = ui.controls.control?.tools.gmVision;
                         if (toggle) {
                             toggle.active = newStatus;

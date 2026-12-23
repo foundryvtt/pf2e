@@ -47,10 +47,10 @@ class AmmoSheetPF2e extends PhysicalItemSheetPF2e<AmmoPF2e> {
         specialAmmoCheckbox?.addEventListener("change", (event) => {
             event.stopPropagation();
             if (specialAmmoCheckbox.checked) {
-                item.update({ system: { craftableAs: [], baseItem: null } });
+                void item.update({ system: { craftableAs: [], baseItem: null } });
             } else {
                 const baseItem = item.system.baseItem ?? "arrows";
-                item.update({ system: { craftableAs: null, baseItem } });
+                void item.update({ system: { craftableAs: null, baseItem } });
             }
         });
 

@@ -25,30 +25,29 @@ export class CriticalHitAndFumbleCards {
         if (this.#diceSoNice) {
             // Wait for the Dice So Nice roll to complete
             Hooks.once("diceSoNiceRollComplete", () => {
-                this.#drawFromTable(table, true);
+                void this.#drawFromTable(table, true);
             });
         } else {
-            this.#drawFromTable(table, true);
+            void this.#drawFromTable(table, true);
         }
     }
 
-    static #drawFromTable(table: "critTable" | "fumbleTable", automatic = false): void {
+    static async #drawFromTable(table: "critTable" | "fumbleTable", automatic = false): Promise<void> {
         const tableId = table === "critTable" ? "FTEpsIWWVrDj0jNG" : "WzMGWMIrrPvSp75D";
-        game.packs
+        const rollTable = await game.packs
             .get<CompendiumCollection<RollTable>>("pf2e.rollable-tables", { strict: true })
-            .getDocument(tableId)
-            .then((rollTable) => {
-                rollTable?.draw({ displayChat: false }).then((draw) => {
-                    const data: { roll: Roll; messageData: Partial<foundry.documents.ChatMessageSource> } = {
-                        roll: draw.roll,
-                        messageData: {},
-                    };
-                    if (automatic && !this.#diceSoNice) {
-                        data.messageData.sound = undefined;
-                    }
-                    rollTable?.toMessage(draw.results, data);
-                });
-            });
+            .getDocument(tableId);
+        if (!rollTable) return;
+
+        const draw = await rollTable.draw({ displayChat: false });
+        const data: { roll: Roll; messageData: Partial<foundry.documents.ChatMessageSource> } = {
+            roll: draw.roll,
+            messageData: {},
+        };
+        if (automatic && !this.#diceSoNice) {
+            data.messageData.sound = undefined;
+        }
+        await rollTable.toMessage(draw.results, data);
     }
 
     static appendButtons(message: ChatMessagePF2e, html: HTMLElement): void {
@@ -73,13 +72,13 @@ export class CriticalHitAndFumbleCards {
 
         $critButton.on("click", (event) => {
             event.stopPropagation();
-            this.#drawFromTable("critTable");
+            void this.#drawFromTable("critTable");
             event.currentTarget.blur();
         });
 
         $fumbleButton.on("click", (event) => {
             event.stopPropagation();
-            this.#drawFromTable("fumbleTable");
+            void this.#drawFromTable("fumbleTable");
             event.currentTarget.blur();
         });
 

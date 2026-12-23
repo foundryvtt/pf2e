@@ -587,7 +587,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                         onClick: (_e: PointerEvent, target: HTMLElement): void => {
                             const itemId = htmlClosest(target, "[data-item-id]")?.dataset.itemId;
                             const item = this.actor.items.get(itemId, { strict: true });
-                            this.deleteItem(item);
+                            void this.deleteItem(item);
                         },
                     },
                 ],
@@ -597,7 +597,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                     jQuery: false,
                     // Position the menu to the left of the anchor
                     onOpen: () => {
-                        Promise.resolve().then(() => {
+                        void Promise.resolve().then(() => {
                             const menu = document.getElementById("context-menu");
                             if (menu) {
                                 const leftPlacement = -1 * Math.floor(0.95 * menu.clientWidth);
@@ -627,7 +627,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                     const auxiliaryActionIndex = Number(button.dataset.auxiliaryActionIndex ?? NaN);
                     const strike = this.getAttackActionFromDOM(button);
                     const selection = modularSelect?.value ?? null;
-                    strike?.auxiliaryActions?.at(auxiliaryActionIndex)?.execute({ selection });
+                    void strike?.auxiliaryActions?.at(auxiliaryActionIndex)?.execute({ selection });
                 });
                 // Selecting a damage type isn't committed until the button is pressed
                 for (const eventType of ["change", "click", "dragenter", "input"]) {
@@ -644,7 +644,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                 const action = this.getAttackActionFromDOM(ammoSelect);
                 const weapon = action?.item;
                 const ammo = this.actor.items.get(ammoSelect.value);
-                weapon?.update({ system: { selectedAmmoId: ammo?.id ?? null } });
+                void weapon?.update({ system: { selectedAmmoId: ammo?.id ?? null } });
             });
 
             // Change Ammo quantity
@@ -663,11 +663,11 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
 
                     const value = Math.max(0, Number(input.value));
                     if (value === 0 && !(item.isOfType("ammo") && item.isMagazine && !item.system.uses.autoDestroy)) {
-                        item.delete();
+                        void item.delete();
                     } else if (item.isOfType("ammo") && item.isMagazine) {
-                        item.update({ "system.uses.value": value });
+                        void item.update({ "system.uses.value": value });
                     } else {
-                        item.update({ "system.quantity": value });
+                        void item.update({ "system.quantity": value });
                     }
                 });
             }
@@ -681,7 +681,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             for (const removeButton of htmlQueryAll(customModifierEl, "[data-action=remove-modifier]")) {
                 const slug = removeButton.dataset.slug ?? "";
                 removeButton.addEventListener("click", () => {
-                    this.actor.removeCustomModifier(stat, slug);
+                    void this.actor.removeCustomModifier(stat, slug);
                 });
             }
 
@@ -704,7 +704,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                     return;
                 }
 
-                this.actor.addCustomModifier(stat, label, modifier, type);
+                void this.actor.addCustomModifier(stat, label, modifier, type);
             });
         }
 
@@ -754,7 +754,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                     this.render();
                 } else {
                     const entries = this.actor.itemTypes.spellcastingEntry.filter((e) => !e.system.proficiency.slug);
-                    this.actor.updateEmbeddedDocuments(
+                    void this.actor.updateEmbeddedDocuments(
                         "Item",
                         entries.map((e) => ({ _id: e.id, "system.proficiency.value": newRank })),
                     );
@@ -788,7 +788,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
         for (const spellcastingCollectionEl of htmlQueryAll(castingPanel, ".spellcasting-entry[data-item-id]")) {
             const entry = this.actor.spellcasting.get(spellcastingCollectionEl.dataset.itemId ?? "");
             htmlQuery(spellcastingCollectionEl, "[data-action=spell-attack]")?.addEventListener("click", (event) => {
-                entry?.statistic?.check.roll(eventToRollParams(event, { type: "check" }));
+                void entry?.statistic?.check.roll(eventToRollParams(event, { type: "check" }));
             });
         }
     }
@@ -850,7 +850,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             if (setHasElement(ATTRIBUTE_ABBREVIATIONS, attribute)) {
                 const apexItems = this.actor.inventory.filter((e) => e.system.apex);
                 const selection = apexItems.find((e) => e.isInvested && e.system.apex?.attribute === attribute);
-                this.actor.updateEmbeddedDocuments(
+                void this.actor.updateEmbeddedDocuments(
                     "Item",
                     apexItems.map((e) => ({ _id: e.id, "system.apex.selected": e === selection })),
                 );
@@ -864,7 +864,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
         // ACTIONS
 
         handlers["toggle-hide-stowed"] = () => {
-            this.actor.update({ [`flags.${SYSTEM_ID}.hideStowed`]: !this.actor.flags[SYSTEM_ID].hideStowed });
+            void this.actor.update({ [`flags.${SYSTEM_ID}.hideStowed`]: !this.actor.flags[SYSTEM_ID].hideStowed });
         };
 
         // Toggle certain weapon traits: currently Double Barrel or Versatile
@@ -915,7 +915,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             const weapon = this.getAttackActionFromDOM(button)?.item;
             if (weapon) {
                 const itemId = htmlClosest(button, "[data-item-id]")?.dataset.itemId;
-                weapon.subitems.get(itemId, { strict: true }).detach({ skipConfirm: event.shiftKey });
+                await weapon.subitems.get(itemId, { strict: true }).detach({ skipConfirm: event.shiftKey });
             }
         };
 
@@ -939,7 +939,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
             for (const [idx, item] of sourcesSorted.entries()) {
                 item.sort = idx;
             }
-            weapon.update({ "system.subitems": sources });
+            await weapon.update({ "system.subitems": sources });
         };
 
         handlers["reload"] = async (_, button) => {
@@ -991,7 +991,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
         // FEATS
 
         handlers["create-feat"] = () => {
-            this.actor.createEmbeddedDocuments("Item", [
+            void this.actor.createEmbeddedDocuments("Item", [
                 {
                     name: _loc(CONFIG.PF2E.featCategories.bonus),
                     type: "feat",
@@ -1019,7 +1019,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
 
         handlers["toggle-free-crafting"] = async () => {
             const freeCrafting = !this.actor.flags[SYSTEM_ID].freeCrafting;
-            this.actor.update({ [`flags.${SYSTEM_ID}.freeCrafting`]: freeCrafting });
+            await this.actor.update({ [`flags.${SYSTEM_ID}.freeCrafting`]: freeCrafting });
         };
 
         handlers["prepare-formula"] = (_, anchor) => {
@@ -1089,7 +1089,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                 scope: "check",
             };
 
-            craft({
+            await craft({
                 difficultyClass,
                 item: formula.item,
                 quantity,
@@ -1305,7 +1305,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                     break;
                 }
                 case "set-damage-type": {
-                    blast.setDamageType({ element, damageType });
+                    await blast.setDamageType({ element, damageType });
                 }
             }
         });
@@ -1487,7 +1487,7 @@ class CharacterSheetPF2e<TActor extends CharacterPF2e> extends CreatureSheetPF2e
                     const ability = this.actor.crafting.abilities.get(slug);
                     if (!ability) return;
 
-                    ability.prepareFormula(String(dropData.uuid ?? ""));
+                    await ability.prepareFormula(String(dropData.uuid ?? ""));
                     return;
                 }
             }

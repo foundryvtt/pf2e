@@ -356,7 +356,7 @@ class ArmyPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nu
 
                         if (roll && type === "ranged") {
                             const newAmmo = Math.max(0, this.system.resources.ammunition.value - 1);
-                            this.update({ "system.resources.ammunition.value": newAmmo });
+                            await this.update({ "system.resources.ammunition.value": newAmmo });
                         }
 
                         return roll;

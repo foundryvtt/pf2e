@@ -180,7 +180,7 @@ function TokenConfigMixinPF2e<TBase extends ReturnType<typeof TokenApplicationMi
             if (menu) {
                 const options: Partial<SettingsMenuOptions> = { highlightSetting: "rulesBasedVision" };
                 const app = new menu.type(undefined, options);
-                app.render(true);
+                await app.render(true);
             }
         }
 
@@ -212,7 +212,7 @@ function TokenConfigMixinPF2e<TBase extends ReturnType<typeof TokenApplicationMi
             return data;
         }
 
-        protected async processSubmitData(submitData: Record<string, unknown>): Promise<void> {
+        protected processSubmitData(submitData: Record<string, unknown>): void {
             if (this.linkToActorSize) {
                 if (this.actor?.system.traits?.size) {
                     Object.assign(submitData, this.actor.system.traits.size.tokenDimensions);

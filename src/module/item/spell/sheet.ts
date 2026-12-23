@@ -161,7 +161,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                     category: null,
                     materials: [],
                 };
-                this.item.update({ [`${baseKey}.damage.${fu.randomID()}`]: emptyDamage });
+                void this.item.update({ [`${baseKey}.damage.${fu.randomID()}`]: emptyDamage });
             });
         }
 
@@ -175,7 +175,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                     if (!overlayData && this.item._source.system.heightening) {
                         values[`${baseKey}.heightening.damage.${key}`] = _del;
                     }
-                    this.item.update(values);
+                    void this.item.update(values);
                 }
             });
         }
@@ -189,7 +189,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                 damage: R.mapToObj(Object.keys(this.item.system.damage), (key) => [key, "0"]),
                 area: 0,
             };
-            this.item.update({ [`${baseKey}.heightening`]: data });
+            void this.item.update({ [`${baseKey}.heightening`]: data });
         });
 
         htmlQuery(html, "button[data-action=add-fixed-heightening]")?.addEventListener("click", () => {
@@ -198,12 +198,12 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
             const level = highestLevel && highestLevel < 10 ? highestLevel + 1 : available.at(0);
             if (level === undefined) return;
 
-            this.item.update({ "system.heightening": { type: "fixed", levels: { [level]: {} } } });
+            void this.item.update({ "system.heightening": { type: "fixed", levels: { [level]: {} } } });
         });
 
         // Event used to delete all heightening, not just a particular one
         htmlQuery(html, "a[data-action=delete-heightening]")?.addEventListener("click", () => {
-            this.item.update({ "system.heightening": _del });
+            void this.item.update({ "system.heightening": _del });
         });
 
         // Add event handlers for heighten type overlays
@@ -216,14 +216,14 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                 if (overlay.type === "heighten") {
                     const layers = this.item.getHeightenLayers();
                     if (layers.length === 1 && layers[0].level === overlay.level) {
-                        this.item.update({ "system.heightening": _del });
+                        void this.item.update({ "system.heightening": _del });
                         return;
                     }
                 }
                 const parts = overlay.base.split(".");
                 const lastPart = parts.pop();
                 if (lastPart) parts.push(lastPart);
-                this.item.update({ [parts.join(".")]: _del });
+                void this.item.update({ [parts.join(".")]: _del });
             });
 
             // Handle adding properties to overlays
@@ -233,7 +233,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                 addProperty.addEventListener("click", () => {
                     try {
                         const value = this.#getDefaultProperty(property);
-                        this.item.update({ [`${overlay.base}.${property}`]: value });
+                        void this.item.update({ [`${overlay.base}.${property}`]: value });
                     } catch (ex) {
                         if (ex instanceof Error) {
                             ui.notifications.error(ex.message);
@@ -249,7 +249,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                 removeProperty.addEventListener("click", () => {
                     const updates = { [`${overlay.base}.${property}`]: _del };
                     if (property === "damage") updates[`${overlay.base}.heightening`] = _del;
-                    this.item.update(updates);
+                    void this.item.update(updates);
                 });
             }
 
@@ -258,7 +258,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
             levelSelect?.addEventListener("change", () => {
                 const newLevel = Number(levelSelect.value);
                 const existingData = this.item.getHeightenLayers().find((layer) => layer.level === overlay.level);
-                this.item.update({
+                void this.item.update({
                     [`system.heightening.levels.${overlay.level}`]: _del,
                     [`system.heightening.levels.${newLevel}`]: existingData?.system ?? {},
                 });
@@ -266,7 +266,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
         }
 
         htmlQuery(html, "a[data-action=variant-create]")?.addEventListener("click", () => {
-            this.item.overlays.create("override");
+            void this.item.overlays.create("override");
         });
 
         for (const anchor of htmlQueryAll(html, "a[data-action=edit-variant]")) {
@@ -296,7 +296,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                         })}</p>`,
                         yes: { label: "PF2E.DeleteShortLabel", icon: "fa-solid fa-trash" },
                     });
-                    if (confirmed) this.item.overlays.deleteOverlay(id);
+                    if (confirmed) await this.item.overlays.deleteOverlay(id);
                 }
             });
         }
@@ -334,7 +334,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
             return;
         }
 
-        super._updateObject(event, formData);
+        await super._updateObject(event, formData);
     }
 
     protected override _onDragStart(event: DragEvent): void {

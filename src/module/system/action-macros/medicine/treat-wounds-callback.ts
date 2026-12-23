@@ -77,7 +77,7 @@ async function treatWoundsMacroCallback({
     const flags = fu.mergeObject(message.toObject().flags, { [SYSTEM_ID]: { origin: { messageId: message.id } } });
 
     if (riskySurgery) {
-        ChatMessagePF2e.create({
+        await ChatMessagePF2e.create({
             flags,
             flavor: `<strong>${_loc("PF2E.Actions.TreatWounds.Rolls.RiskySurgery")}</strong>`,
             rolls: [(await new DamageRoll("{1d8[slashing]}").roll()).toJSON()],
@@ -96,7 +96,7 @@ async function treatWoundsMacroCallback({
             ? "PF2E.Actions.BattleMedicine.Rolls.BattleMedicine"
             : "PF2E.Actions.TreatWounds.Rolls.TreatWounds";
         const rollType = outcome !== "criticalFailure" ? _loc(rollLabel) : _loc(`${rollLabel}CriticalFailure`);
-        ChatMessagePF2e.create({
+        await ChatMessagePF2e.create({
             flags,
             flavor: `<strong>${rollType}</strong> (${successLabel})`,
             rolls: [healRoll.toJSON()],
@@ -117,7 +117,7 @@ async function postHealingResults(actor: ActorPF2e, bonus: number, results: Chec
                 { [SYSTEM_ID]: { treatWoundsMacroFlag: { bonus } } },
                 { inplace: false },
             );
-            m.update({ flags }, { render: false });
+            void m.update({ flags }, { render: false });
         });
         await treatWoundsMacroCallback({ actor, bonus, message, outcome: result.outcome });
     }

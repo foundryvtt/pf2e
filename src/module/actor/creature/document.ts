@@ -1029,7 +1029,7 @@ abstract class CreaturePF2e<
         for (const party of this.parties) {
             const updater = party.primaryUpdater;
             if (game.user === updater) {
-                party.removeMembers(this.uuid);
+                void party.removeMembers(this.uuid);
             } else if (!updater) {
                 // If there is no updater, we can't update the party, so re-render so it displays correctly.
                 // Future party updates will clean up the stale reference.

@@ -292,7 +292,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
             if (menu) {
                 const options: Partial<SettingsMenuOptions> = { highlightSetting: "showPartyStats" };
                 const app = new menu.type(undefined, options);
-                app.render(true);
+                void app.render(true);
             }
         });
 
@@ -304,7 +304,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
             rollLink.addEventListener("click", (event) => {
                 const messageMode = rollLink.dataset.secret ? (game.user.isGM ? "gm" : "blind") : undefined;
                 const statistic = actor.getStatistic(rollLink.dataset.statistic ?? "");
-                statistic?.roll({ ...eventToRollParams(event, { type: "check" }), messageMode });
+                void statistic?.roll({ ...eventToRollParams(event, { type: "check" }), messageMode });
             });
         }
 
@@ -341,7 +341,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
                               yes: { default: true },
                           });
                     if (confirmed && actor) {
-                        this.document.removeMembers(actor);
+                        await this.document.removeMembers(actor);
                     }
                 });
             }
@@ -397,7 +397,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
             if (!(document instanceof ItemPF2e)) continue;
 
             const rollData = document.getRollData();
-            (async () => {
+            void (async () => {
                 const content = createHTMLElement("div", {
                     classes: ["item-summary"],
                     innerHTML: await TextEditorPF2e.enrichHTML(document.description, { rollData }),
@@ -427,7 +427,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
         });
 
         htmlQuery(html, "[data-action=prompt]")?.addEventListener("click", () => {
-            game.pf2e.gm.checkPrompt({ actors: this.actor.members });
+            void game.pf2e.gm.checkPrompt({ actors: this.actor.members });
         });
     }
 
@@ -494,7 +494,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
 
     override render(force?: boolean, options?: PartySheetRenderOptions): this {
         if (options?.actors) {
-            this.getData().then(async (data) => {
+            void this.getData().then(async (data) => {
                 this._saveScrollPositions(this.element);
                 await this.#renderRegions(this.element[0], data);
                 this._restoreScrollPositions(this.element);
@@ -523,7 +523,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
 
         const actor = fromUuidSync(data.uuid as ActorUUID);
         if (actor instanceof CreaturePF2e) {
-            this.document.addMembers(actor);
+            await this.document.addMembers(actor);
         }
     }
 }

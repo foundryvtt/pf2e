@@ -75,7 +75,7 @@ async function attemptTrade(event: DragEvent, item: PhysicalItemPF2e, recipient:
         );
         if (!inReach) return true;
     }
-    TradeDialog.requestTrade(args);
+    void TradeDialog.requestTrade(args);
     return true;
 }
 

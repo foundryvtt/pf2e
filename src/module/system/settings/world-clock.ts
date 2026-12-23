@@ -151,7 +151,7 @@ export class WorldClockSettings extends fa.api.HandlebarsApplicationMixin(fa.api
                 game.scenes.viewed?.render();
                 if (!wasSyncingDarkness && cache.worldClock.syncDarkness && game.user.isActiveGM) {
                     for (const scene of game.scenes) {
-                        game.pf2e.worldClock.syncDarkness(scene, { animate: false });
+                        void game.pf2e.worldClock.syncDarkness(scene, { animate: false });
                     }
                 }
             },
@@ -213,13 +213,13 @@ export class WorldClockSettings extends fa.api.HandlebarsApplicationMixin(fa.api
     static async #onClickResetWorldTime(this: WorldClockSettings): Promise<void> {
         const templatePath = `systems/${SYSTEM_ID}/templates/system/settings/world-clock/confirm-reset.hbs`;
         const content = await fa.handlebars.renderTemplate(templatePath);
-        fa.api.DialogV2.confirm({
+        await fa.api.DialogV2.confirm({
             window: { title: "PF2E.SETTINGS.WorldClock.ResetWorldTime.Label" },
             content,
             yes: {
-                callback: () => {
-                    game.time.advance(-1 * game.time.worldTime);
-                    this.close();
+                callback: async () => {
+                    await game.time.advance(-1 * game.time.worldTime);
+                    await this.close();
                 },
             },
             no: { default: true },

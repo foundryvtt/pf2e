@@ -340,7 +340,7 @@ class CraftingAbility implements CraftingAbilityData {
         // Create the item or update an existing one, then return it
         const stackable = this.actor.inventory.findStackableItem(itemSource);
         if (stackable) {
-            stackable.update({ "system.quantity": stackable.quantity + batchSize });
+            await stackable.update({ "system.quantity": stackable.quantity + batchSize });
             return stackable;
         } else {
             const created = await this.actor.createEmbeddedDocuments("Item", [itemSource]);

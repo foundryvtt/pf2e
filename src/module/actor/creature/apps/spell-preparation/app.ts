@@ -150,7 +150,7 @@ class SpellPreparationApp extends SvelteApplicationMixin<
             delete: (id) => this.#getSpell(id).delete(),
             toggleSignature: (id) => {
                 const spell = this.#getSpell(id);
-                spell.update({ "system.location.signature": !spell.system.location.signature });
+                void spell.update({ "system.location.signature": !spell.system.location.signature });
             },
             prepare: (id, rank) => {
                 const collection = entry.spells;
@@ -158,7 +158,7 @@ class SpellPreparationApp extends SvelteApplicationMixin<
                 const slotIndex = entry.system.slots[`slot${rank}`].prepared.findIndex((p) => !occupied(p));
                 if (slotIndex < 0) return;
                 const groupId = rank === 0 ? "cantrips" : (rank as OneToTen);
-                collection.prepareSpell(this.#getSpell(id), groupId, slotIndex);
+                void collection.prepareSpell(this.#getSpell(id), groupId, slotIndex);
             },
             unprepare: (id, rank) => {
                 const collection = entry.spells;
@@ -166,7 +166,7 @@ class SpellPreparationApp extends SvelteApplicationMixin<
                 const slotIndex = entry.system.slots[`slot${rank}`].prepared.findIndex((p) => p.id === id);
                 if (slotIndex < 0) return;
                 const groupId = rank === 0 ? "cantrips" : (rank as OneToTen);
-                collection.prepareSpell(null, groupId, slotIndex);
+                void collection.prepareSpell(null, groupId, slotIndex);
             },
             create: (rank) => {
                 const groupId = rank === 0 ? "cantrips" : String(rank);
@@ -174,7 +174,7 @@ class SpellPreparationApp extends SvelteApplicationMixin<
             },
             browse: (rank) => {
                 const args: [number, string] = rank === 0 ? [1, "cantrip"] : [rank, "spell"];
-                game.pf2e.compendiumBrowser.openSpellTab(entry, ...args);
+                void game.pf2e.compendiumBrowser.openSpellTab(entry, ...args);
             },
             handleDrop: (event, target) => this.#onDrop(event, target),
         };

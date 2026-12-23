@@ -68,7 +68,7 @@ export async function craft(options: CraftActionOptions): Promise<void> {
                 if (flavor) {
                     message.updateSource({ flavor: message.flavor + flavor });
                 }
-                ChatMessage.create(message.toObject());
+                await ChatMessage.create(message.toObject());
             } else {
                 console.error("PF2E | Unable to amend chat message with craft result.", result.message);
             }

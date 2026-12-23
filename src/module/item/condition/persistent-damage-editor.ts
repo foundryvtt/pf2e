@@ -155,7 +155,7 @@ class PersistentDamageEditor extends fa.api.HandlebarsApplicationMixin<
         const damageType = elements.damageType?.value;
         const dc = Number(elements.dc?.value) || 15;
         if (this.#reportFormulaValidity(formula, elements.formula)) {
-            existing.update({ system: { persistent: { formula, damageType, dc } } });
+            void existing.update({ system: { persistent: { formula, damageType, dc } } });
         }
     }
 

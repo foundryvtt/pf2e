@@ -183,7 +183,7 @@ async function shiftAdjustDamage(message: ChatMessagePF2e, multiplier: number, r
         },
     });
     if (typeof adjustment === "number") {
-        applyDamageFromMessage({ message, multiplier, addend: adjustment, promptModifier: false, rollIndex });
+        await applyDamageFromMessage({ message, multiplier, addend: adjustment, promptModifier: false, rollIndex });
     } else {
         toggleOffShieldBlock(message.id);
     }

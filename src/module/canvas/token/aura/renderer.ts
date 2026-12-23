@@ -128,7 +128,7 @@ class AuraRenderer extends PIXI.Graphics implements TokenAuraData {
                 const video = game.video.getVideoSource(videoTexture) ?? globalVideo;
                 video.playbackRate = data.playbackRate;
                 const offset = data.loop ? Math.random() * video.duration : 0;
-                game.video.play(video, { volume: 0, offset, loop: data.loop });
+                void game.video.play(video, { volume: 0, offset, loop: data.loop });
                 return videoTexture;
             } else {
                 return maybeTexture;

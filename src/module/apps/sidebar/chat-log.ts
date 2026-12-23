@@ -431,7 +431,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
         // If a double click, also pan to the token
         if (event.type === "dblclick") {
             const scale = Math.max(1, canvas.stage.scale.x);
-            canvas.animatePan({ ...token.center, scale, duration: 1000 });
+            await canvas.animatePan({ ...token.center, scale, duration: 1000 });
         }
     }
 
@@ -446,7 +446,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
             return;
         }
 
-        strike.variants[variantIndex].roll({ event });
+        await strike.variants[variantIndex].roll({ event });
     }
 
     protected override _getEntryContextOptions(): ContextMenuEntry[] {
@@ -491,7 +491,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canShowRollDetails,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    message.showDetails();
+                    void message.showDetails();
                 },
             },
             {
@@ -500,7 +500,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canApplyDamage,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    applyDamageFromMessage({ message });
+                    void applyDamageFromMessage({ message });
                 },
             },
             {
@@ -509,7 +509,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canApplyDamage,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    applyDamageFromMessage({ message, multiplier: 0.5 });
+                    void applyDamageFromMessage({ message, multiplier: 0.5 });
                 },
             },
             {
@@ -518,7 +518,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canApplyDamage,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    applyDamageFromMessage({ message, multiplier: 2 });
+                    void applyDamageFromMessage({ message, multiplier: 2 });
                 },
             },
             {
@@ -527,7 +527,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canApplyTripleDamage,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    applyDamageFromMessage({ message, multiplier: 3 });
+                    void applyDamageFromMessage({ message, multiplier: 3 });
                 },
             },
             {
@@ -536,7 +536,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canApplyDamage,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    applyDamageFromMessage({ message, multiplier: -1 });
+                    void applyDamageFromMessage({ message, multiplier: -1 });
                 },
             },
             {
@@ -545,7 +545,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canHeroPointReroll,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    Check.rerollFromMessage(message, { resource: "hero-points" });
+                    void Check.rerollFromMessage(message, { resource: "hero-points" });
                 },
             },
             {
@@ -554,7 +554,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canMythicPointReroll,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    Check.rerollFromMessage(message, { resource: "mythic-points" });
+                    void Check.rerollFromMessage(message, { resource: "mythic-points" });
                 },
             },
             {
@@ -563,7 +563,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canReroll,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    Check.rerollFromMessage(message);
+                    void Check.rerollFromMessage(message);
                 },
             },
             {
@@ -572,7 +572,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canReroll,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    Check.rerollFromMessage(message, { keep: "lower" });
+                    void Check.rerollFromMessage(message, { keep: "lower" });
                 },
             },
             {
@@ -581,7 +581,7 @@ class ChatLogPF2e extends fa.sidebar.tabs.ChatLog {
                 visible: canReroll,
                 onClick: (_e: PointerEvent, li: HTMLElement): void => {
                     const message = game.messages.get(li.dataset.messageId, { strict: true });
-                    Check.rerollFromMessage(message, { keep: "higher" });
+                    void Check.rerollFromMessage(message, { keep: "higher" });
                 },
             },
         );

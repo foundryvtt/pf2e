@@ -349,7 +349,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
                         if (!item.isOfType("weapon", "melee")) break;
                         const modular = fu.duplicate(item._source.system.traits.config?.modular ?? []);
                         modular.push({ damageType: "bludgeoning", traits: [] });
-                        item.update({ "system.traits.config.modular": modular });
+                        void item.update({ "system.traits.config.modular": modular });
                         break;
                     }
                     case "remove-modular-config": {
@@ -357,7 +357,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
                         const index = Number(button.dataset.index);
                         const modular = fu.duplicate(item._source.system.traits.config?.modular ?? []);
                         modular.splice(index, 1);
-                        item.update({ "system.traits.config.modular": modular });
+                        void item.update({ "system.traits.config.modular": modular });
                         break;
                     }
                 }
@@ -394,7 +394,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
                     button.addEventListener("click", () => {
                         const clipText = button.dataset.clipboard;
                         if (clipText) {
-                            game.clipboard.copyPlainText(clipText);
+                            void game.clipboard.copyPlainText(clipText);
                             ui.notifications.info(_loc("PF2E.ClipboardNotification", { clipText }));
                         }
                     });
@@ -457,7 +457,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
                         if (!confirmed) return;
 
                         rules.splice(index, 1);
-                        this.item.update({ "system.rules": rules });
+                        await this.item.update({ "system.rules": rules });
                     });
                     break;
             }
@@ -502,7 +502,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
                         const rules = this.item.toObject().system.rules;
                         rules[this.#editingRuleElementIndex] = JSON.parse(value as string);
                         this.#editingRuleElementIndex = null;
-                        this.item.update({ "system.rules": rules });
+                        void this.item.update({ "system.rules": rules });
                     } catch (error) {
                         if (error instanceof Error) {
                             ui.notifications.error(
@@ -581,7 +581,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
             mainEditor.prepend(addGMNotesLink);
             addGMNotesLink.addEventListener("click", () => {
                 descriptionEditors?.querySelector(".gm-notes")?.classList.add("has-content");
-                this.activateEditor("system.description.gm");
+                void this.activateEditor("system.description.gm");
             });
         }
 
@@ -660,7 +660,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
                     const enabled = !this.item.system.rules.some(
                         (r) => typeof r.key === "string" && ["ChoiceSet", "GrantItem"].includes(r.key),
                     );
-                    if (enabled) this.item.refreshFromCompendium();
+                    if (enabled) void this.item.refreshFromCompendium();
                 },
             });
         }
@@ -690,7 +690,7 @@ class ItemSheetPF2e<TItem extends ItemPF2e> extends fav1.sheets.ItemSheet<TItem,
             if (incomingData) {
                 ruleForm.updateObject(incomingData as RuleElementSource);
                 itemRules[idx] = ruleForm.rule;
-                this.item.update({ "system.rules": itemRules });
+                void this.item.update({ "system.rules": itemRules });
             }
         }
 

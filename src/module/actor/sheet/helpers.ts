@@ -40,7 +40,7 @@ function onClickCreateSpell(actor: ActorPF2e, data: Record<string, string | unde
         source.system = fu.mergeObject(source.system, { category: { value: "ritual" } });
     }
 
-    actor.createEmbeddedDocuments("Item", [source]);
+    void actor.createEmbeddedDocuments("Item", [source]);
 }
 
 /** Create a price label like "L / 10" when appropriate. */

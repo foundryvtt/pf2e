@@ -39,17 +39,17 @@ function normalizeActionChangeData(document: SourceWithActionData, changed: Deep
 function activateActionSheetListeners(item: ItemPF2e & SourceWithFrequencyData, html: HTMLElement): void {
     htmlQuery(html, "a[data-action=frequency-add]")?.addEventListener("click", () => {
         const frequency: Partial<FrequencySource> = { max: 1, per: "day" };
-        item.update({ system: { frequency } });
+        void item.update({ system: { frequency } });
     });
 
     htmlQuery(html, "a[data-action=frequency-delete]")?.addEventListener("click", () => {
-        item.update({ "system.frequency": null });
+        void item.update({ "system.frequency": null });
     });
 
     if (item.isOfType("action", "feat")) {
         htmlQuery(html, "a[data-action=delete-effect]")?.addEventListener("click", () => {
             if (item._source.system.selfEffect) {
-                item.update({ "system.selfEffect": null });
+                void item.update({ "system.selfEffect": null });
             }
         });
     }

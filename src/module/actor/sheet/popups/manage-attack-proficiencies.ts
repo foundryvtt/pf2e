@@ -44,13 +44,13 @@ function remove(actor: CharacterPF2e, event: PointerEvent): void {
         ? _loc(weaponGroups[translationKey])
         : (baseWeapons[translationKey] ?? baseShields[translationKey] ?? translationKey);
     const message = _loc("PF2E.RemoveCombatProficiency.Message", { proficiency: name });
-    foundry.applications.api.DialogV2.confirm({
+    void foundry.applications.api.DialogV2.confirm({
         window: { title: _loc("PF2E.RemoveCombatProficiency.Title") },
         content: `<p>${message}</p>`,
         yes: {
             callback: () => {
                 if (!(key in (actor._source.system.proficiencies?.attacks ?? {}))) return;
-                actor.update({ [`system.proficiencies.attacks.${key}`]: _del });
+                void actor.update({ [`system.proficiencies.attacks.${key}`]: _del });
             },
             default: false,
         },

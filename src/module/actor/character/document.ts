@@ -1219,7 +1219,7 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
                         dc: statistic.dc.value,
                     }),
                     roll: () => {
-                        createAreaAttackMessage({
+                        void createAreaAttackMessage({
                             actor,
                             item: weapon,
                             statistic,

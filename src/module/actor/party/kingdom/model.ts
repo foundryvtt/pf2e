@@ -128,7 +128,7 @@ class Kingdom extends foundry.abstract.DataModel<PartySystemData, KingdomSchema>
             { messageMode: "public" },
         );
 
-        this.update({
+        await this.update({
             resources: {
                 points: roll.total,
                 commodities: R.mapValues(commodities, (incoming, type) => {
@@ -568,7 +568,7 @@ class Kingdom extends foundry.abstract.DataModel<PartySystemData, KingdomSchema>
         const feat = changed.build?.government?.feat;
         if (feat) {
             console.log("Replacing feat");
-            fromUuid(feat).then(async (f) => {
+            void fromUuid(feat).then(async (f) => {
                 if (!(f instanceof CampaignFeaturePF2e)) return;
                 const currentGovernmentFeat = actor.itemTypes.campaignFeature.find(
                     (f) => f.system.location === "government",

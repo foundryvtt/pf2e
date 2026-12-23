@@ -25,7 +25,7 @@ export class BackgroundSheetPF2e extends ABCSheetPF2e<BackgroundPF2e> {
 
         htmlQuery(html, "a[data-action=add-lore]")?.addEventListener("click", () => {
             const lore = [...this.item.system.trainedSkills.lore, ""];
-            this.item.update({ system: { trainedSkills: { lore } } });
+            void this.item.update({ system: { trainedSkills: { lore } } });
         });
 
         for (const deleteLoreButton of htmlQueryAll(html, "a[data-action=delete-lore]")) {
@@ -33,7 +33,7 @@ export class BackgroundSheetPF2e extends ABCSheetPF2e<BackgroundPF2e> {
             deleteLoreButton.addEventListener("click", () => {
                 const lore = [...this.item.system.trainedSkills.lore];
                 lore.splice(idx, 1);
-                this.item.update({ system: { trainedSkills: { lore } } });
+                void this.item.update({ system: { trainedSkills: { lore } } });
             });
         }
     }

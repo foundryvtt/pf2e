@@ -225,7 +225,7 @@ abstract class ActorSheetPF2eV2<TActor extends ActorPF2e> extends SvelteApplicat
     /** `data-statistic` holds the statistic slug */
     static #onRollStatistic(this: ActorSheetPF2eV2<ActorPF2e>, event: PointerEvent, target: HTMLElement): void {
         const slug = target.dataset.statistic;
-        if (slug) this.actor.getStatistic(slug)?.roll(eventToRollParams(event, { type: "check" }));
+        if (slug) void this.actor.getStatistic(slug)?.roll(eventToRollParams(event, { type: "check" }));
     }
 
     /** `data-category` holds the IWR category */

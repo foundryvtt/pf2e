@@ -228,7 +228,7 @@ class DamageRoll extends AbstractDamageRoll {
         if (this.instances.some((i) => !i.persistent || this.options.evaluatePersistent) && total <= 0) {
             this.options.increasedFrom = total;
             // Send alteration to top of call stack since the Roll is currently updating itself
-            Promise.resolve().then(() => {
+            void Promise.resolve().then(() => {
                 this.alter(1, 1 - total);
             });
 
@@ -633,7 +633,7 @@ class DamageInstance extends AbstractDamageRoll {
 }
 
 // Called asynchronously due to vite adding `define` variables to `globalThis` late in serve mode
-Promise.resolve().then(() => {
+void Promise.resolve().then(() => {
     // Peggy calls `eval` by default, which makes build tools cranky: instead use the generated source and pass it to a
     // function constructor.
     const Evaluator = function () {}.constructor as new (...args: unknown[]) => (obj: object) => void;

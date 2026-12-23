@@ -44,7 +44,7 @@ export class MeleeSheetPF2e extends ItemSheetPF2e<MeleePF2e> {
         for (const button of html.querySelectorAll("a[data-action=add-partial]")) {
             button.addEventListener("click", () => {
                 const newKey = fu.randomID();
-                this.item.update({
+                void this.item.update({
                     [`system.damageRolls.${newKey}`]: { damage: "1d4", damageType: "bludgeoning" },
                 });
             });
@@ -55,7 +55,7 @@ export class MeleeSheetPF2e extends ItemSheetPF2e<MeleePF2e> {
             button.addEventListener("click", () => {
                 const partialKey = htmlClosest(button, "[data-key]")?.dataset.key;
                 if (partialKey) {
-                    this.item.update({ [`system.damageRolls.${partialKey}`]: _del });
+                    void this.item.update({ [`system.damageRolls.${partialKey}`]: _del });
                 }
             });
         }

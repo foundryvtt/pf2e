@@ -55,7 +55,7 @@ export function registerSettings(): void {
             doubledice: "PF2E.SETTINGS.CritRule.Choices.Doubledice",
         },
         onChange: () => {
-            for (const sheet of openActorSheets()) sheet.render();
+            for (const sheet of openActorSheets()) void sheet.render();
         },
     });
 
@@ -160,7 +160,7 @@ export function registerSettings(): void {
         type: String,
         choices: iconChoices,
         onChange: (iconType) => {
-            StatusEffects.migrateStatusEffectUrls(iconType);
+            void StatusEffects.migrateStatusEffectUrls(iconType);
         },
     });
 
@@ -191,7 +191,7 @@ export function registerSettings(): void {
             if (isImageOrVideoPath(choice)) {
                 StatusEffects.reset();
             } else if (!choice) {
-                game.settings.set(SYSTEM_ID, "deathIcon", "icons/svg/skull.svg");
+                void game.settings.set(SYSTEM_ID, "deathIcon", "icons/svg/skull.svg");
             }
         },
     });

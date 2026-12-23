@@ -74,7 +74,7 @@ export class TokenRulerPF2e extends foundry.canvas.placeables.tokens.TokenRuler<
             delete labelsEl?.dataset.glyphMarked;
             if (labelsEl && !this.#labelsObserver) {
                 this.#labelsObserver = new MutationObserver(() => {
-                    if (!("glyphMarked" in labelsEl.dataset)) this.#renderActionGlyphs();
+                    if (!("glyphMarked" in labelsEl.dataset)) void this.#renderActionGlyphs();
                 });
                 this.#labelsObserver.observe(labelsEl, { childList: true });
             }

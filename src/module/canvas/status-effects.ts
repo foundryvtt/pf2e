@@ -75,7 +75,7 @@ export class StatusEffects {
         await resetActors();
         if (canvas.ready) {
             for (const token of canvas.tokens.placeables) {
-                token.drawEffects();
+                void token.drawEffects();
             }
         }
     }
@@ -84,10 +84,10 @@ export class StatusEffects {
         // Mouse actions
         for (const control of htmlQueryAll(html, ".effect-control")) {
             control.addEventListener("click", (event) => {
-                this.#setStatusValue(control, event);
+                void this.#setStatusValue(control, event);
             });
             control.addEventListener("contextmenu", (event) => {
-                this.#setStatusValue(control, event);
+                void this.#setStatusValue(control, event);
             });
 
             control.addEventListener("mouseover", () => {
@@ -119,7 +119,7 @@ export class StatusEffects {
         };
     }
 
-    static async onRenderTokenHUD(html: HTMLElement, tokenData: PlaceableHUDContext): Promise<void> {
+    static onRenderTokenHUD(html: HTMLElement, tokenData: PlaceableHUDContext): void {
         const token = canvas.tokens.get(tokenData._id ?? "");
         if (!token) return;
 
@@ -207,7 +207,7 @@ export class StatusEffects {
         if (!(combatant && token)) return;
         if (token.id !== this.#lastCombatantToken && typeof combatant.initiative === "number" && !combatant.defeated) {
             this.#lastCombatantToken = token.id;
-            this.#createChatMessage(token, combatant.hidden);
+            void this.#createChatMessage(token, combatant.hidden);
         }
     }
 
@@ -253,22 +253,22 @@ export class StatusEffects {
 
             if (event.type === "click") {
                 if (typeof condition?.value === "number") {
-                    game.pf2e.ConditionManager.updateConditionValue(condition.id, token, condition.value + 1);
+                    void game.pf2e.ConditionManager.updateConditionValue(condition.id, token, condition.value + 1);
                 } else if (objectHasKey(CONFIG.PF2E.conditionTypes, slug)) {
-                    actor.increaseCondition(slug);
+                    void actor.increaseCondition(slug);
                 } else {
-                    this.#toggleStatus(token, control, event);
+                    void this.#toggleStatus(token, control, event);
                 }
             } else if (event.type === "contextmenu") {
                 // Remove or decrement condition
                 if (event.ctrlKey && slug !== "dead") {
                     // Remove all conditions
                     const conditionIds = actor.conditions.bySlug(slug, { temporary: false }).map((c) => c.id);
-                    actor.deleteEmbeddedDocuments("Item", conditionIds);
+                    void actor.deleteEmbeddedDocuments("Item", conditionIds);
                 } else if (condition?.value) {
-                    game.pf2e.ConditionManager.updateConditionValue(condition.id, token, condition.value - 1);
+                    void game.pf2e.ConditionManager.updateConditionValue(condition.id, token, condition.value - 1);
                 } else {
-                    this.#toggleStatus(token, control, event);
+                    void this.#toggleStatus(token, control, event);
                 }
             }
         }

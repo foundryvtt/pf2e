@@ -264,7 +264,7 @@ class AfflictionPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extend
     protected override _onCreate(data: AfflictionSource, options: DatabaseCreateCallbackOptions, userId: string): void {
         super._onCreate(data, options, userId);
         if (game.user === this.actor?.primaryUpdater) {
-            this.handleStageChange();
+            void this.handleStageChange();
         }
     }
 
@@ -277,7 +277,7 @@ class AfflictionPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extend
 
         // If the stage changed, perform stage change events
         if (changed.system?.status?.stage && game.user === this.actor?.primaryUpdater) {
-            this.handleStageChange();
+            void this.handleStageChange();
         }
     }
 
@@ -292,9 +292,9 @@ class AfflictionPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extend
             });
 
             if ((result?.degreeOfSuccess ?? 0) >= DegreeOfSuccess.SUCCESS) {
-                this.decrease();
+                await this.decrease();
             } else {
-                this.increase();
+                await this.increase();
             }
         }
     }
