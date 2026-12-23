@@ -1,3 +1,5 @@
+import type { SaveType } from "@actor/types.ts";
+import { SAVE_TYPES } from "@actor/values.ts";
 import type { ModelPropsFromSchema, SourceFromSchema } from "@common/data/fields.mjs";
 import type { MeleePF2e } from "@item";
 import { ItemSystemModel, ItemSystemSchema, TraitConfigField } from "@item/base/data/model.ts";
@@ -84,6 +86,18 @@ class MeleeSystemData extends ItemSystemModel<MeleePF2e, NPCAttackSystemSchema> 
                     }),
                 },
                 { required: true, nullable: true, initial: null },
+            ),
+            save: new fields.SchemaField(
+                {
+                    statistic: new fields.StringField({
+                        choices: SAVE_TYPES,
+                        required: true,
+                        nullable: true,
+                        initial: null,
+                    }),
+                    basic: new fields.BooleanField({ initial: true }),
+                },
+                { required: true, nullable: true, initial: { statistic: "reflex", basic: true } },
             ),
             damageRolls: new RecordField(
                 new fields.StringField({ required: true, nullable: false, blank: false, initial: undefined }),
@@ -197,6 +211,14 @@ type NPCAttackSystemSchema = Omit<ItemSystemSchema, "traits"> & {
         true,
         true
     >;
+    save: fields.SchemaField<
+        EffectAreaSaveSchema,
+        SourceFromSchema<EffectAreaSaveSchema>,
+        ModelPropsFromSchema<EffectAreaSaveSchema>,
+        true,
+        true,
+        true
+    >;
     damageRolls: RecordField<
         fields.StringField<string, string, true, false, false>,
         fields.SchemaField<{
@@ -233,6 +255,11 @@ type NPCAttackSystemSchema = Omit<ItemSystemSchema, "traits"> & {
 type EffectAreaSchema = {
     type: fields.StringField<EffectAreaShape, EffectAreaShape, true, false, true>;
     value: fields.NumberField<number, number, true, false, true>;
+};
+
+type EffectAreaSaveSchema = {
+    statistic: fields.StringField<SaveType, SaveType, true, true, true>;
+    basic: fields.BooleanField;
 };
 
 type MeleeSystemSource = fields.SourceFromSchema<NPCAttackSystemSchema> & {

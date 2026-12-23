@@ -230,7 +230,11 @@ class ChatCards {
                     const dc =
                         (tupleHasValue(["area-fire", "auto-fire"], context?.type) ? context.dc : null) ??
                         (attack && "statistic" in attack ? attack.statistic.dc : null);
-                    return this.#rollActorSaves({ event, saveType: "reflex", origin: actor, item, dc });
+                    // Fall back to the default reflex for messages created in 8.7.2 or earlier
+                    const saveType =
+                        (tupleHasValue(["area-fire", "auto-fire"], context?.type) ? context.saveType : null) ??
+                        "reflex";
+                    return this.#rollActorSaves({ event, saveType, origin: actor, item, dc });
                 }
                 case "roll-area-damage":
                     attack?.damage?.({ event });
