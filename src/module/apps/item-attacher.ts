@@ -58,7 +58,7 @@ class ItemAttacher extends fa.api.HandlebarsApplicationMixin(fa.api.ApplicationV
     static #onClickAttach(this: ItemAttacher): void {
         const selectElement = this.element.querySelector<HTMLSelectElement>("select[data-choices]");
         const selection = selectElement ? this.choices.at(Number(selectElement.value)) : null;
-        if (selection) this.#attach(selection);
+        if (selection) void this.#attach(selection);
         this.close();
     }
 

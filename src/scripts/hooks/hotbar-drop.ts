@@ -15,7 +15,7 @@ export class HotbarDrop {
             }
 
             if (typeof data.type === "string" && ["Action", "Item", "RollOption"].includes(data.type)) {
-                HotbarDrop.#processHotbarDrop(data, Number(slot));
+                void HotbarDrop.#processHotbarDrop(data, Number(slot));
                 return false;
             }
         });
@@ -97,7 +97,7 @@ export class HotbarDrop {
                 },
                 { renderSheet: false },
             ));
-        game.user.assignHotbarMacro(macro ?? null, slot);
+        await game.user.assignHotbarMacro(macro ?? null, slot);
     }
 
     static async #createRollOptionToggleMacro(

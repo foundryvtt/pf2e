@@ -324,14 +324,14 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
         for (const leader of htmlQueryAll(html, ".leader[data-role]")) {
             const { role, uuid } = leader.dataset;
             htmlQuery(leader, "[data-action=remove-leader]")?.addEventListener("click", () => {
-                this.kingdom.update({ [`leadership.${role}`]: null });
+                void this.kingdom.update({ [`leadership.${role}`]: null });
             });
 
             if (uuid) {
                 for (const clickable of htmlQueryAll(leader, "[data-action=open-sheet]")) {
                     clickable.addEventListener("click", async () => {
                         const actor = await fromUuid(uuid);
-                        actor?.sheet?.render(true);
+                        await actor?.sheet?.render(true);
                     });
                 }
             }
@@ -356,12 +356,12 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
 
             rollableStat.addEventListener("click", (event) => {
                 const statistic = this.actor.getStatistic(statSlug);
-                statistic?.roll(eventToRollParams(event, { type: "check" }));
+                void statistic?.roll(eventToRollParams(event, { type: "check" }));
             });
         }
 
         htmlQuery(html, "[data-action=collect]")?.addEventListener("click", async () => {
-            ChatMessagePF2e.create({
+            await ChatMessagePF2e.create({
                 speaker: {
                     ...ChatMessagePF2e.getSpeaker(this.actor),
                     alias: this.kingdom.name,
@@ -403,7 +403,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
             for (const removeButton of htmlQueryAll(customModifierEl, "[data-action=remove-modifier]")) {
                 const slug = removeButton.dataset.slug ?? "";
                 removeButton.addEventListener("click", () => {
-                    this.kingdom.removeCustomModifier(stat, slug);
+                    void this.kingdom.removeCustomModifier(stat, slug);
                 });
             }
 
@@ -426,7 +426,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
                     return;
                 }
 
-                this.kingdom.addCustomModifier(stat, { label, modifier, type });
+                void this.kingdom.addCustomModifier(stat, { label, modifier, type });
             });
         }
 
@@ -435,7 +435,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
             const id = fu.randomID();
             this.#editingSettlements[id] = true;
             this.focusElement = `[name="settlements.${id}.name"]`;
-            this.kingdom.update({ [`settlements.${id}`]: {} });
+            void this.kingdom.update({ [`settlements.${id}`]: {} });
         });
         for (const settlementElement of htmlQueryAll(html, ".settlement")) {
             this.#activateSettlementEvents(settlementElement);
@@ -458,7 +458,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
                 filter.checkboxes.category.selected.push("kingdom-feat");
                 filter.checkboxes.category.isExpanded = true;
 
-                compendiumTab.open({ filter });
+                await compendiumTab.open({ filter });
             });
         }
 
@@ -471,11 +471,11 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
                 },
             });
 
-            stat.roll({ dc: this.kingdom.event.dc });
+            void stat.roll({ dc: this.kingdom.event.dc });
         });
 
         htmlQuery(html, "[data-action=reset-event-dc]")?.addEventListener("click", () => {
-            this.kingdom.update({ event: { dc: 16 } });
+            void this.kingdom.update({ event: { dc: 16 } });
         });
 
         // Sort settlements
@@ -501,7 +501,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
                     );
                     siblings.splice(newIndex, 0, settlement);
                     const updates = R.mapToObj(siblings, (s, index) => [`settlements.${s.id}.sort`, index]);
-                    this.kingdom.update(updates);
+                    void this.kingdom.update(updates);
                 },
             });
         }
@@ -511,7 +511,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
         const handlers = super.activateClickListener(html);
 
         handlers["create-feat"] = () => {
-            this.actor.createEmbeddedDocuments("Item", [
+            void this.actor.createEmbeddedDocuments("Item", [
                 {
                     name: _loc(CONFIG.PF2E.featCategories.bonus),
                     type: "campaignFeature",
@@ -558,18 +558,18 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
 
                 // If we're editing, ensure it opens
                 if (this.#editingSettlements[id]) {
-                    this.itemRenderer.toggleSummary(newElement, { visible: true });
+                    await this.itemRenderer.toggleSummary(newElement, { visible: true });
                 }
             }
         };
 
         htmlQuery(settlementElement, "[data-action=edit-settlement]")?.addEventListener("click", () => {
             this.#editingSettlements[id] = true;
-            rerenderSettlement();
+            void rerenderSettlement();
         });
         htmlQuery(settlementElement, "[data-action=finish-settlement]")?.addEventListener("click", async () => {
             this.#editingSettlements[id] = false;
-            rerenderSettlement();
+            await rerenderSettlement();
         });
         htmlQuery(settlementElement, "[data-action=delete-settlement]")?.addEventListener("click", async (event) => {
             const settlement = this.kingdom.settlements[id];
@@ -582,7 +582,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
                     no: { default: true },
                 }));
             if (result) {
-                this.kingdom.update({ [`settlements.${id}`]: _del });
+                await this.kingdom.update({ [`settlements.${id}`]: _del });
             }
         });
     }
@@ -612,7 +612,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
                     clearProps: "all",
                     onComplete: () => {
                         element.hidden = true;
-                        this.itemRenderer.toggleSummary(element, { visible: false, instant: true });
+                        void this.itemRenderer.toggleSummary(element, { visible: false, instant: true });
                     },
                 });
             }
@@ -692,7 +692,7 @@ class KingdomSheetPF2e extends ActorSheetPF2e<PartyPF2e> {
         if (actor instanceof CreaturePF2e && closestLeader) {
             const role = String(closestLeader.dataset.role);
             const uuid = actor.uuid;
-            this.kingdom.update({ leadership: { [role]: { uuid } } });
+            await this.kingdom.update({ leadership: { [role]: { uuid } } });
         }
     }
 

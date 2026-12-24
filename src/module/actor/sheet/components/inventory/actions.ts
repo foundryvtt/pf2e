@@ -123,7 +123,7 @@ async function browseEquipment(types: PhysicalItemType[]): Promise<void> {
         checkbox.selected.push(type);
         checkbox.isExpanded = true;
     }
-    tab.open({ filter });
+    await tab.open({ filter });
 }
 
 /** A drop on the inventory: reorder, stack or move into a container when it's this actor's item */

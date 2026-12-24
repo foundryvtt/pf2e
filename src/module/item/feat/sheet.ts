@@ -255,18 +255,20 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
                 if (!slug) throw ErrorPF2e("No option selected");
 
                 if (slug === "slots") {
-                    feat.update({ "system.subfeatures.languages.slots": 1 });
+                    void feat.update({ "system.subfeatures.languages.slots": 1 });
                 } else if (objectHasKey(CONFIG.PF2E.languages, slug)) {
                     const options = this.#getLanguageOptions().granted.available;
                     if (options.some((o) => o.slug === slug)) {
-                        feat.update({ [`system.subfeatures.languages.granted`]: R.unique([...currentGranted, slug]) });
+                        void feat.update({
+                            [`system.subfeatures.languages.granted`]: R.unique([...currentGranted, slug]),
+                        });
                     }
                 }
             } else if (anchor.dataset.action === "delete-language") {
                 const slug = anchor.dataset.slug ?? "";
-                feat.update({ "system.subfeatures.languages.granted": currentGranted.filter((l) => l !== slug) });
+                void feat.update({ "system.subfeatures.languages.granted": currentGranted.filter((l) => l !== slug) });
             } else if (anchor.dataset.action === "delete-slots") {
-                feat.update({ "system.subfeatures.languages.slots": 0 });
+                void feat.update({ "system.subfeatures.languages.slots": 0 });
             }
         });
     }
@@ -288,12 +290,12 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
                     .map((o) => o.slug);
                 if (options.includes(slug)) {
                     const data = slug in CONFIG.PF2E.classTraits ? { rank: 1, attribute: null } : { rank: 1 };
-                    feat.update({ [`system.subfeatures.proficiencies.${slug}`]: data });
+                    void feat.update({ [`system.subfeatures.proficiencies.${slug}`]: data });
                 }
             } else if (anchor.dataset.action === "delete-proficiency") {
                 const slug = anchor.dataset.slug ?? "";
                 if (slug in feat.system._source.subfeatures.proficiencies) {
-                    feat.update({ [`system.subfeatures.proficiencies.${slug}`]: _del });
+                    void feat.update({ [`system.subfeatures.proficiencies.${slug}`]: _del });
                 }
             }
         });
@@ -319,14 +321,14 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
                         const [acuity, range] = ["low-light-vision", "darkvision", "greater-darkvision"].includes(slug)
                             ? [undefined, undefined]
                             : ["imprecise", 30];
-                        feat.update({ [`system.subfeatures.senses.${slug}`]: { acuity, range } });
+                        void feat.update({ [`system.subfeatures.senses.${slug}`]: { acuity, range } });
                     }
                     break;
                 }
                 case "delete-sense": {
                     const slug = anchor.dataset.slug ?? "";
                     if (slug in feat.system.subfeatures.senses) {
-                        feat.update({ [`system.subfeatures.senses.${slug}`]: _del });
+                        void feat.update({ [`system.subfeatures.senses.${slug}`]: _del });
                     }
                     break;
                 }
@@ -349,7 +351,7 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
                         newSpecial.ancestry = false;
                     }
 
-                    feat.update({ [`system.subfeatures.senses.darkvision.special`]: newSpecial });
+                    void feat.update({ [`system.subfeatures.senses.darkvision.special`]: newSpecial });
                 }
             }
         });

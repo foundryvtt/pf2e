@@ -62,17 +62,17 @@ class ChatCards {
 
             switch (sluggify(action ?? "")) {
                 case "strike-attack":
-                    attack.variants[0].roll(rollArgs);
+                    await attack.variants[0].roll(rollArgs);
                     return;
                 case "strike-attack2":
-                    attack.variants[1].roll(rollArgs);
+                    await attack.variants[1].roll(rollArgs);
                     return;
                 case "strike-attack3":
-                    attack.variants[2].roll(rollArgs);
+                    await attack.variants[2].roll(rollArgs);
                     return;
                 case "strike-damage": {
                     const method = button.dataset.outcome === "success" ? "damage" : "critical";
-                    attack[method]?.(rollArgs);
+                    await attack[method]?.(rollArgs);
                     return;
                 }
             }
@@ -114,7 +114,7 @@ class ChatCards {
                     await spell?.rollAttack(event, 3);
                     return;
                 case "spell-damage":
-                    spell?.rollDamage(event);
+                    await spell?.rollDamage(event);
                     return;
                 case "spell-save": {
                     const saveType = button.dataset.save;
@@ -127,14 +127,14 @@ class ChatCards {
                 }
                 case "affliction-save":
                     if (item?.isOfType("affliction")) {
-                        item.rollRecovery();
+                        await item.rollRecovery();
                     }
                     return;
                 case "spell-counteract":
-                    spell?.rollCounteract(event);
+                    await spell?.rollCounteract(event);
                     return;
                 case "spell-template":
-                    spell?.placeTemplate(message);
+                    await spell?.placeTemplate(message);
                     return;
                 case "spell-template-clear": {
                     const regionIds = canvas.scene?.regions.filter((t) => t.message === message).map((t) => t.id) ?? [];
@@ -176,7 +176,7 @@ class ChatCards {
                 case "consume": {
                     // Consumable usage
                     if (item.isOfType("consumable")) {
-                        item.consume();
+                        await item.consume();
                     } else if (item.isOfType("melee")) {
                         // Button is from an NPC attack effect
                         const consumable = actor.items.get(button.dataset.item ?? "");
@@ -233,12 +233,12 @@ class ChatCards {
                     return this.#rollActorSaves({ event, saveType: "reflex", origin: actor, item, dc });
                 }
                 case "roll-area-damage":
-                    attack?.damage?.({ event });
+                    await attack?.damage?.({ event });
                     return;
                 case "place-area-template": {
                     const context = message.flags[SYSTEM_ID].context;
                     const area = tupleHasValue(["area-fire", "auto-fire"], context?.type) ? context.area : null;
-                    if (area) placeRegionFromItem(area, { item, message });
+                    if (area) await placeRegionFromItem(area, { item, message });
                     return;
                 }
             }
@@ -263,8 +263,8 @@ class ChatCards {
                 }
 
                 if (isSpellConsumableUUID(physicalItem.uuid) && physicalItem.isOfType("consumable")) {
-                    craftSpellConsumable(physicalItem, quantity, actor);
-                    ChatMessagePF2e.create({
+                    await craftSpellConsumable(physicalItem, quantity, actor);
+                    await ChatMessagePF2e.create({
                         author: game.user.id,
                         content: _loc("PF2E.Actions.Craft.Information.PayAndReceive", {
                             actorName: actor.name,
@@ -286,7 +286,7 @@ class ChatCards {
                     return;
                 }
 
-                ChatMessagePF2e.create({
+                await ChatMessagePF2e.create({
                     author: game.user.id,
                     content: _loc("PF2E.Actions.Craft.Information.PayAndReceive", {
                         actorName: actor.name,
@@ -303,7 +303,7 @@ class ChatCards {
                 if (!(await actor.inventory.removeCoins(coinsToRemove))) {
                     ui.notifications.warn(_loc("PF2E.Actions.Craft.Warning.InsufficientCoins"));
                 } else {
-                    ChatMessagePF2e.create({
+                    await ChatMessagePF2e.create({
                         author: game.user.id,
                         content: _loc("PF2E.Actions.Craft.Information.LoseMaterials", {
                             actorName: actor.name,
@@ -330,7 +330,7 @@ class ChatCards {
             ) as CheckContextChatFlag | null;
             const action = button.dataset.outcome === "success" ? "damage" : "critical";
             const strike = actor.strikes[roll?.options.identifier ?? ""];
-            strike?.[action]({ checkContext, event });
+            await strike?.[action]({ checkContext, event });
         }
     }
 
@@ -349,7 +349,7 @@ class ChatCards {
             const save = token.actor?.saves?.[saveType];
             if (!save) return;
 
-            save.check.roll({ ...eventToRollParams(event, { type: "check" }), dc, item, origin });
+            void save.check.roll({ ...eventToRollParams(event, { type: "check" }), dc, item, origin });
         }
     }
 }

@@ -97,7 +97,7 @@ export async function createActionMacro({
             },
             { renderSheet: false },
         ));
-    game.user.assignHotbarMacro(actionMacro ?? null, slot);
+    await game.user.assignHotbarMacro(actionMacro ?? null, slot);
 }
 
 export async function rollActionMacro({
@@ -123,7 +123,7 @@ export async function rollActionMacro({
             const appId = `AttackPopout-Actor-${actor.id}-${partialId}`;
             const existing = Object.values(actor.apps).find((a) => a?.id === appId);
             if (existing) {
-                existing.close({ force: true });
+                void existing.close({ force: true });
                 return true;
             }
             return false;
@@ -230,7 +230,7 @@ if (item?.type === "condition") {
             },
             { renderSheet: false },
         ));
-    game.user.assignHotbarMacro(toggleMacro ?? null, slot);
+    await game.user.assignHotbarMacro(toggleMacro ?? null, slot);
 }
 
 function resolveMacroActor(uuid?: ActorUUID): ActorPF2e | null {

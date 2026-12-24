@@ -109,12 +109,12 @@ class FormulaPicker extends SvelteApplicationMixin<
                     this.selection = item ?? null;
                     this.close();
                 } else if (mode === "prepare") {
-                    ability.prepareFormula(uuid);
+                    void ability.prepareFormula(uuid);
                 }
             },
             onDeselect: (uuid: ItemUUID) => {
                 if (mode === "prepare") {
-                    ability.unprepareFormula(uuid);
+                    void ability.unprepareFormula(uuid);
                 }
             },
             search: this.#search,

@@ -69,7 +69,7 @@ class KitSheetPF2e extends ItemSheetPF2e<KitPF2e> {
         const html = $html[0];
         for (const link of htmlQueryAll(html, "[data-action=remove]")) {
             link.addEventListener("click", (event) => {
-                this.removeItem(event);
+                void this.removeItem(event);
             });
         }
     }

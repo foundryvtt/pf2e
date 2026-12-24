@@ -202,7 +202,7 @@ class RuleElementForm<
         priorityInput?.addEventListener("change", (event) => {
             event.stopPropagation();
             const value = priorityInput.value;
-            this.updateItem({ priority: value === "" || Number.isNaN(Number(value)) ? _del : Number(value) });
+            void this.updateItem({ priority: value === "" || Number.isNaN(Number(value)) ? _del : Number(value) });
         });
 
         if (this.tabs) {
@@ -213,7 +213,7 @@ class RuleElementForm<
         }
         for (const dropZone of htmlQueryAll(html, "div.rules-drop-zone")) {
             dropZone.addEventListener("drop", (event) => {
-                this.onDrop(event, dropZone);
+                void this.onDrop(event, dropZone);
             });
         }
     }

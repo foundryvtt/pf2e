@@ -15,7 +15,7 @@
                 "typescript/no-floating-promises": [
                     "error",
                     // Rarely need to wait on these
-                    { "allowForKnownSafeCalls": [{ "from": "file", "name": ["close", "maximize", "render"] }] }
+                    { "allowForKnownSafeCalls": [{ "from": "file", "name": ["close", "maximize", "render", "resetActors"] }] }
                 ],
                 // AppV2 action handlers are static
                 "typescript/unbound-method": ["error", { "ignoreStatic": true }],
@@ -73,23 +73,6 @@
                 "typescript/no-require-imports": "error",
                 "typescript/no-unnecessary-type-constraint": "error",
                 "typescript/no-unsafe-function-type": "error"
-            }
-        },
-        {
-            // Still need fixing, remove as they get cleaned up
-            "files": [
-                "src/module/actor/**",
-                "src/module/apps/**",
-                "src/module/canvas/**",
-                "src/module/chat-message/**",
-                "src/module/encounter/**",
-                "src/module/item/**",
-                "src/module/scene/**",
-                "src/module/system/**",
-                "src/scripts/**"
-            ],
-            "rules": {
-                "typescript/no-floating-promises": "off"
             }
         },
         {

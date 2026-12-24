@@ -42,7 +42,7 @@ export const Ready = {
             const currentVersion = game.settings.get(SYSTEM_ID, "worldSchemaVersion");
 
             // Save the current world schema version if hasn't before.
-            storeInitialWorldVersions().then(async () => {
+            void storeInitialWorldVersions().then(async () => {
                 // Ensure only a single GM will run migrations if multiple are logged in
                 if (!game.user.isActiveGM) return;
 
@@ -135,7 +135,7 @@ export const Ready = {
             // Preload Font Awesome Duotone
             // Check for presence of `find`: Firefox's iterator objects aren't always iterator objects.
             const faDuotone = document.fonts.values().find?.((f) => f.family === "Font Awesome 6 Duotone");
-            if (faDuotone?.status === "unloaded") faDuotone.load();
+            if (faDuotone?.status === "unloaded") void faDuotone.load();
 
             // Prevent sortable from using jQuery when cloning elements.
             Sortable.mount(NoJQueryPlugin);

@@ -76,11 +76,11 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
 
         htmlQuery(html, "[data-action=onset-add]")?.addEventListener("click", () => {
             const onset: AfflictionSystemData["onset"] = { value: 1, unit: "minutes" };
-            this.item.update({ system: { onset } });
+            void this.item.update({ system: { onset } });
         });
 
         htmlQuery(html, "[data-action=onset-delete]")?.addEventListener("click", () => {
-            this.item.update({ system: { onset: _del } });
+            void this.item.update({ system: { onset: _del } });
         });
 
         htmlQuery(html, "[data-action=add-stage]")?.addEventListener("click", () => {
@@ -95,7 +95,7 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
                 },
             });
 
-            this.item.update({ system: { stages } });
+            void this.item.update({ system: { stages } });
         });
 
         for (const stageElement of htmlQueryAll(html, ".affliction-stage")) {
@@ -106,13 +106,13 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
             htmlQuery(stageElement, "[data-action=delete-stage]")?.addEventListener("click", () => {
                 const stages = fu.deepClone(this.item._source.system.stages);
                 stages.splice(stageIndex, 1);
-                this.item.update({ "system.stages": stages });
+                void this.item.update({ "system.stages": stages });
             });
 
             htmlQuery(stageElement, "[data-action=add-damage]")?.addEventListener("click", () => {
                 const stages = fu.deepClone(this.item._source.system.stages);
                 stages[stageIndex].damage.push({ formula: "", damageType: "untyped", category: null });
-                this.item.update({ "system.stages": stages });
+                void this.item.update({ "system.stages": stages });
             });
 
             for (const deleteIcon of htmlQueryAll(stageElement, "[data-action=delete-damage]")) {
@@ -122,7 +122,7 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
                 deleteIcon.addEventListener("click", () => {
                     const stages = fu.deepClone(this.item._source.system.stages);
                     stages[stageIndex].damage.splice(deleteIdx, 1);
-                    this.item.update({ "system.stages": stages });
+                    void this.item.update({ "system.stages": stages });
                 });
             }
 
@@ -134,7 +134,7 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
                     linked: true,
                 });
 
-                this.item.update({ "system.stages": stages });
+                void this.item.update({ "system.stages": stages });
             });
 
             for (const conditionEl of htmlQueryAll(stageElement, ".stage-condition[data-condition-index]")) {
@@ -145,13 +145,13 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
                 htmlQuery(conditionEl, "[data-action=link-condition]")?.addEventListener("click", () => {
                     const stages = fu.deepClone(this.item._source.system.stages);
                     stages[stageIndex].conditions[conditionIndex].linked = !conditionData.linked;
-                    this.item.update({ "system.stages": stages });
+                    void this.item.update({ "system.stages": stages });
                 });
 
                 htmlQuery(conditionEl, "[data-action=delete-condition]")?.addEventListener("click", () => {
                     const stages = fu.deepClone(this.item._source.system.stages);
                     stages[stageIndex].conditions.splice(conditionIndex, 1);
-                    this.item.update({ "system.stages": stages });
+                    void this.item.update({ "system.stages": stages });
                 });
             }
 
@@ -160,7 +160,7 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
                 deleteIcon.addEventListener("click", () => {
                     const stages = fu.deepClone(this.item._source.system.stages);
                     stages[stageIndex].effects = stages[stageIndex].effects.filter((e) => e.uuid !== deleteUuid);
-                    this.item.update({ "system.stages": stages });
+                    void this.item.update({ "system.stages": stages });
                 });
             }
         }
@@ -170,7 +170,7 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
             link.addEventListener("click", async (event) => {
                 const uuid = htmlClosest(event.target, "[data-uuid]")?.dataset.uuid;
                 const document = await fromUuid(uuid ?? "");
-                document?.sheet?.render(true);
+                await document?.sheet?.render(true);
             });
         }
     }
@@ -197,7 +197,7 @@ class AfflictionSheetPF2e extends ItemSheetPF2e<AfflictionPF2e> {
         if (item?.isOfType("effect")) {
             const stages = fu.deepClone(this.item._source.system.stages);
             stages[stageIndex].effects.push({ uuid: item.uuid });
-            this.item.update({ "system.stages": stages });
+            await this.item.update({ "system.stages": stages });
         } else {
             ui.notifications.error("PF2E.Item.Affliction.Error.RestrictedStageItem", { localize: true });
         }

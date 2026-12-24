@@ -58,7 +58,7 @@ export function registerKeybindings(): void {
                     cb.close();
                 }
             } else if (objectHasKey(cb.tabs, previousCompendiumBrowserTab)) {
-                cb.tabs[previousCompendiumBrowserTab].open();
+                void cb.tabs[previousCompendiumBrowserTab].open();
             } else {
                 cb.render({ force: true });
             }
@@ -79,7 +79,7 @@ export function registerKeybindings(): void {
                     const toggle = ui.controls.control.tools.gmVision;
                     toggle?.onChange?.(new PointerEvent("click"), !game.pf2e.settings.gmVision); // Does the same as below
                 } else {
-                    game.settings.set(SYSTEM_ID, "gmVision", !game.settings.get(SYSTEM_ID, "gmVision"));
+                    void game.settings.set(SYSTEM_ID, "gmVision", !game.settings.get(SYSTEM_ID, "gmVision"));
                 }
                 return true;
             },

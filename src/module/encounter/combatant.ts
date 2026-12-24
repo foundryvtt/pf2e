@@ -142,7 +142,7 @@ class CombatantPF2e<
         const { actor, encounter } = this;
         if (!encounter || !actor) return;
 
-        this.update({ [`flags.${SYSTEM_ID}.roundOfLastTurn`]: encounter.round }, { render: false });
+        await this.update({ [`flags.${SYSTEM_ID}.roundOfLastTurn`]: encounter.round }, { render: false });
 
         // Run any turn start events before the effect tracker updates
         const eventType = "turn-start";
@@ -289,9 +289,9 @@ class CombatantPF2e<
             // Make necessary actor and item updates
             if (userId === game.user.id) {
                 const eventType = "initiative-roll";
-                this.#performActorUpdates(eventType).then(() => {
+                void this.#performActorUpdates(eventType).then(async () => {
                     for (const effect of this.actor?.itemTypes.effect ?? []) {
-                        effect.onEncounterEvent(eventType);
+                        await effect.onEncounterEvent(eventType);
                     }
                 });
             }
@@ -301,7 +301,7 @@ class CombatantPF2e<
         if (changed.defeated && game.user.id === userId) {
             const messageMode = this.actor?.hasPlayerOwner ? "public" : "gm";
             for (const action of this.actor?.itemTypes.action ?? []) {
-                if (action.system.deathNote) action.toMessage(undefined, { mode: messageMode });
+                if (action.system.deathNote) void action.toMessage(undefined, { mode: messageMode });
             }
         }
     }

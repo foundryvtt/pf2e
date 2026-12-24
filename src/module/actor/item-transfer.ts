@@ -98,7 +98,7 @@ export class ItemTransfer implements ItemTransferData {
                 return;
             }
 
-            this.#sendMessage(requester, sourceActor, targetActor, targetItem);
+            await this.#sendMessage(requester, sourceActor, targetActor, targetItem);
         }
     }
 

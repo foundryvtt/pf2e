@@ -71,7 +71,7 @@ class ShieldSheetPF2e extends PhysicalItemSheetPF2e<ShieldPF2e> {
                           : null,
                   });
 
-            this.item.update({ "system.specific": newValue });
+            void this.item.update({ "system.specific": newValue });
         });
     }
 

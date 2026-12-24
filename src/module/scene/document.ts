@@ -56,7 +56,7 @@ class ScenePF2e extends Scene {
 
     override prepareData(): void {
         super.prepareData();
-        Promise.resolve().then(() => {
+        void Promise.resolve().then(() => {
             this.checkAuras();
         });
     }
@@ -127,7 +127,7 @@ class ScenePF2e extends Scene {
         // Check if this is the new active scene or an update to an already active scene
         if (changed.active !== false && canvas.scene === this) {
             for (const token of canvas.tokens.placeables) {
-                token.auras.reset();
+                void token.auras.reset();
             }
         }
     }

@@ -106,7 +106,7 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
         const levelInput = htmlQuery<HTMLInputElement>(html, ".level");
         levelInput?.addEventListener("change", () => {
             const value = levelInput.value;
-            this.actor.updateLevel(Number(value));
+            void this.actor.updateLevel(Number(value));
         });
 
         for (const rollableStat of htmlQueryAll(html, ".rollable")) {
@@ -115,7 +115,7 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
 
             rollableStat.addEventListener("click", (event) => {
                 const statistic = this.actor.getStatistic(statSlug);
-                statistic?.roll(eventToRollParams(event, { type: "check" }));
+                void statistic?.roll(eventToRollParams(event, { type: "check" }));
             });
         }
 
@@ -123,7 +123,7 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
             if (this.actor.token) {
                 ui.notifications.error("PF2E.Kingmaker.Army.Alliance.LinkError", { localize: true });
             } else {
-                this.actor.update({ prototypeToken: { actorLink: true } });
+                void this.actor.update({ prototypeToken: { actorLink: true } });
             }
         });
 
@@ -135,34 +135,34 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
 
             resourceElement.addEventListener("click", () => {
                 const newValue = Math.clamp(this.actor.system.resources[resource].value + 1, 0, max);
-                this.actor.update({ [`system.resources.${resource}.value`]: newValue });
+                void this.actor.update({ [`system.resources.${resource}.value`]: newValue });
             });
             resourceElement.addEventListener("contextmenu", (event) => {
                 event.preventDefault();
                 const newValue = Math.clamp(this.actor.system.resources[resource].value - 1, 0, max);
-                this.actor.update({ [`system.resources.${resource}.value`]: newValue });
+                void this.actor.update({ [`system.resources.${resource}.value`]: newValue });
             });
         }
 
         htmlQuery(html, "[data-action=reset-ammo]")?.addEventListener("click", () => {
             const max = this.actor.system.resources.ammunition.max;
-            this.actor.update({ "system.resources.ammunition.value": max });
+            void this.actor.update({ "system.resources.ammunition.value": max });
         });
 
         htmlQuery(html, "[data-action=use-potion]")?.addEventListener("click", () => {
-            this.actor.usePotion();
+            void this.actor.usePotion();
         });
 
         // Handle direct magic armor updates
         for (const gearElement of htmlQueryAll(html, "[data-action=change-magic-armor]")) {
             gearElement.addEventListener("click", () => {
                 const newValue = Math.clamp(this.actor.system.ac.potency + 1, 0, 3);
-                this.actor.update({ [`system.ac.potency`]: newValue });
+                void this.actor.update({ [`system.ac.potency`]: newValue });
             });
             gearElement.addEventListener("contextmenu", (event) => {
                 event.preventDefault();
                 const newValue = Math.clamp(this.actor.system.ac.potency - 1, 0, 3);
-                this.actor.update({ [`system.ac.potency`]: newValue });
+                void this.actor.update({ [`system.ac.potency`]: newValue });
             });
         }
 
@@ -174,10 +174,10 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
             gearElement.addEventListener("click", () => {
                 if (data) {
                     const newValue = Math.clamp(data.potency + 1, 0, 3);
-                    this.actor.update({ [`system.weapons.${gear}.potency`]: newValue });
+                    void this.actor.update({ [`system.weapons.${gear}.potency`]: newValue });
                 } else {
                     const newData = { name: "", potency: 0 };
-                    this.actor.update({ [`system.weapons.${gear}`]: newData });
+                    void this.actor.update({ [`system.weapons.${gear}`]: newData });
                 }
             });
             gearElement.addEventListener("contextmenu", (event) => {
@@ -185,10 +185,10 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
                 if (!data) return;
 
                 if (data.potency === 0) {
-                    this.actor.update({ [`system.weapons.${gear}`]: null });
+                    void this.actor.update({ [`system.weapons.${gear}`]: null });
                 } else {
                     const newValue = Math.clamp(data.potency - 1, 0, 3);
-                    this.actor.update({ [`system.weapons.${gear}.potency`]: newValue });
+                    void this.actor.update({ [`system.weapons.${gear}.potency`]: newValue });
                 }
             });
         }
@@ -209,7 +209,7 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
 
             showGear.addEventListener("click", async () => {
                 const gear = gearData[gearType];
-                ChatMessagePF2e.create({
+                await ChatMessagePF2e.create({
                     speaker: ChatMessagePF2e.getSpeaker({ actor: this.actor }),
                     content: await fa.handlebars.renderTemplate(
                         `systems/${SYSTEM_ID}/templates/actors/army/gear-card.hbs`,
@@ -227,7 +227,7 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
         }
 
         htmlQuery(html, "[data-action=edit-description]")?.addEventListener("click", () => {
-            this.activateEditor("system.details.description");
+            void this.activateEditor("system.details.description");
         });
 
         for (const strikeAttack of htmlQueryAll(html, "[data-action=strike-attack]")) {
@@ -236,7 +236,7 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
             if (!objectHasKey(this.actor.strikes, type)) continue;
 
             strikeAttack.addEventListener("click", (event) => {
-                this.actor.strikes[type]?.variants[variant]?.roll({ event });
+                void this.actor.strikes[type]?.variants[variant]?.roll({ event });
             });
         }
 
@@ -246,7 +246,7 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
             if (!objectHasKey(this.actor.strikes, type)) continue;
 
             strikeDamage.addEventListener("click", (event) => {
-                this.actor.strikes[type]?.[outcome]({ event });
+                void this.actor.strikes[type]?.[outcome]({ event });
             });
         }
     }
@@ -256,13 +256,13 @@ class ArmySheetPF2e extends ActorSheetPF2e<ArmyPF2e> {
 
         handlers["toggle-basic-war-action-summary"] = async (event) => {
             const element = htmlClosest(event.target, "[data-slug]");
-            if (element) this.itemRenderer.toggleSummary(element);
+            if (element) await this.itemRenderer.toggleSummary(element);
         };
 
         handlers["use-basic-war-action"] = async (event) => {
             const slug = htmlClosest(event.target, "[data-slug]")?.dataset.slug;
             const item = this.basicWarActions.find((a) => a.slug === slug);
-            item?.toMessage(event);
+            await item?.toMessage(event);
         };
 
         return handlers;

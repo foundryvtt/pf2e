@@ -305,7 +305,7 @@ export class Load {
                 if (path.endsWith(".json") && (app instanceof ActorSheetPF2e || app instanceof ActorSheetPF2eV2)) {
                     resetActors([app.actor]);
                 } else {
-                    app.render();
+                    void app.render();
                 }
             }
             if (path.includes("system/effects")) game.pf2e.effectPanel.render();
@@ -335,7 +335,7 @@ export class Load {
                 rerenderApps(path);
             };
             if (game.ready) {
-                apply();
+                void apply();
             } else {
                 Hooks.once("ready", apply);
             }

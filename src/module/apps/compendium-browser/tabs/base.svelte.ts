@@ -380,18 +380,18 @@ export abstract class CompendiumBrowserTab {
 
         const templatePath = `systems/${SYSTEM_ID}/templates/compendium-browser/roll-table-dialog.hbs`;
         const content = await fa.handlebars.renderTemplate(templatePath, { count: this.results.length });
-        foundry.applications.api.DialogV2.confirm({
+        await foundry.applications.api.DialogV2.confirm({
             content,
             window: { title: "PF2E.CompendiumBrowser.RollTable.CreateLabel" },
             yes: {
-                callback: (_event, _button, dialog) => {
+                callback: async (_event, _button, dialog) => {
                     const dialogEl = dialog.element;
                     const name =
                         htmlQuery<HTMLInputElement>(dialogEl, "input[name=name]")?.value ||
                         _loc("PF2E.CompendiumBrowser.Title");
                     const weight = Number(htmlQuery<HTMLInputElement>(dialogEl, "input[name=weight]")?.value) || 1;
                     const results = this.#getRollTableResults({ weight });
-                    RollTable.create(
+                    await RollTable.create(
                         {
                             name,
                             results,
@@ -425,17 +425,17 @@ export abstract class CompendiumBrowserTab {
             count: this.results.length,
             rollTables: game.tables.contents,
         });
-        fa.api.DialogV2.confirm({
+        await fa.api.DialogV2.confirm({
             window: { title: "PF2E.CompendiumBrowser.RollTable.SelectTableTitle" },
             content,
             yes: {
-                callback: (_event, _button, dialog) => {
+                callback: async (_event, _button, dialog) => {
                     const html = dialog.element;
                     const option = htmlQuery<HTMLSelectElement>(html, "select[name=roll-table]")?.selectedOptions[0];
                     if (!option) return;
                     const weight = Number(htmlQuery<HTMLInputElement>(html, "input[name=weight]")?.value) || 1;
                     const table = game.tables.get(option.value, { strict: true });
-                    table.createEmbeddedDocuments(
+                    await table.createEmbeddedDocuments(
                         "TableResult",
                         this.#getRollTableResults({ initial: table.results.size, weight }),
                     );

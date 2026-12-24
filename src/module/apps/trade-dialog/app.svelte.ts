@@ -262,7 +262,7 @@ class TradeDialog extends SvelteApplicationMixin(fa.api.ApplicationV2) {
 
     async abortTrade(message: string): Promise<this> {
         if (message) ui.notifications.error(message, { console: false });
-        this.#trader.user.query(`${SYSTEM_ID}.trade`, { action: "abort" });
+        void this.#trader.user.query(`${SYSTEM_ID}.trade`, { action: "abort" });
         return this.close({ aborted: true });
     }
 
@@ -403,11 +403,11 @@ class TradeDialog extends SvelteApplicationMixin(fa.api.ApplicationV2) {
             const itemsExchanged = this.selfItems.some((i) => i.marked) || this.traderItems.some((i) => i.marked);
             this.#notifySuccess(itemsExchanged);
             await this.#postMessage(itemsExchanged);
-            this.#transact();
+            void this.#transact();
         } else if (!options.aborted) {
             const trader = this.#trader;
             const message = TradeDialog.localize("Aborted", { user: trader.user.name });
-            trader.user.query(`${SYSTEM_ID}.trade`, { action: "abort", message });
+            void trader.user.query(`${SYSTEM_ID}.trade`, { action: "abort", message });
         }
         TradeDialog.#userTrading = false;
         delete this.#self.actor.apps[this.id];

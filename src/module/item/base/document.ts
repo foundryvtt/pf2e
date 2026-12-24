@@ -919,7 +919,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
         // Only update if there are more keys than just the `_id`
         const updateKeys = Object.keys(actorUpdates);
         if (updateKeys.length > 0 && !updateKeys.every((k) => k === "_id")) {
-            this.actor.update(actorUpdates);
+            void this.actor.update(actorUpdates);
         }
     }
 
@@ -973,7 +973,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
                     }
                 }
                 if (promises.length > 0) {
-                    Promise.allSettled(promises);
+                    void Promise.allSettled(promises);
                 }
             }
         }
@@ -981,7 +981,7 @@ class ItemPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
         // Only update if there are more keys than just the `_id`
         const updateKeys = Object.keys(actorUpdates);
         if (updateKeys.length > 0 && !updateKeys.every((k) => k === "_id")) {
-            this.actor.update(actorUpdates);
+            void this.actor.update(actorUpdates);
         }
     }
 

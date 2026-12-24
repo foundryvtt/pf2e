@@ -75,7 +75,7 @@ export class FamiliarSheetPF2e<TActor extends FamiliarPF2e> extends CreatureShee
     protected override activateClickListener(html: HTMLElement): SheetClickActionHandlers {
         const handlers = super.activateClickListener(html);
         handlers["familiar-attack-roll"] = (event) => {
-            this.actor.attackStatistic.roll(eventToRollParams(event, { type: "check" }));
+            void this.actor.attackStatistic.roll(eventToRollParams(event, { type: "check" }));
         };
 
         return handlers;

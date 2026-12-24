@@ -133,7 +133,7 @@ export class EffectsPanel extends fa.api.HandlebarsApplicationMixin(fa.api.Appli
 
                 content.querySelector("[data-action=recover-persistent-damage]")?.addEventListener("click", () => {
                     if (effect.isOfType("condition")) {
-                        effect.rollRecovery();
+                        void effect.rollRecovery();
                     }
                 });
 
@@ -147,7 +147,7 @@ export class EffectsPanel extends fa.api.HandlebarsApplicationMixin(fa.api.Appli
 
                 // Send effect to chat
                 content.querySelector("[data-action=send-to-chat]")?.addEventListener("click", () => {
-                    effect.toMessage();
+                    void effect.toMessage();
                 });
 
                 return content;

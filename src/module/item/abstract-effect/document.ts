@@ -189,7 +189,7 @@ abstract class AbstractEffectPF2e<TParent extends ActorPF2e | null = ActorPF2e |
 
         /* Show floaty text only for unlinked effects */
         if (!this.isLocked) {
-            this.actor?.getActiveTokens().shift()?.showFloatyText(change);
+            void this.actor?.getActiveTokens().shift()?.showFloatyText(change);
         }
 
         if (this.isOfType("condition")) {

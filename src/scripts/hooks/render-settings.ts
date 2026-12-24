@@ -56,7 +56,7 @@ export const RenderSettings = {
                 remasterButton.append(createIcon("rocket"), _loc("PF2E.SETTINGS.Sidebar.Remaster"));
                 remasterButton.addEventListener("click", async () => {
                     const entry = await fromUuid("Compendium.pf2e.journals.JournalEntry.6L2eweJuM8W7OCf2");
-                    entry?.sheet.render(true);
+                    await entry?.sheet.render(true);
                 });
                 pf2eSettings.append(licenseButton, remasterButton);
             }

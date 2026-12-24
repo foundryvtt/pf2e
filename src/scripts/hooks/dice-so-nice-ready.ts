@@ -101,7 +101,7 @@ export const DiceSoNiceReady = {
 
             dice3d.addDicePreset({ type: "df", labels: ["-", "", "+"], system: "basic", colorset: "basic" });
 
-            dice3d
+            void dice3d
                 .addTexture("PFred", {
                     name: "Pathfinder Red",
                     composite: "source-over",
@@ -279,7 +279,7 @@ export const DiceSoNiceReady = {
                 colorset: "campaign",
             });
 
-            dice3d
+            void dice3d
                 .addTexture("stoneD4", {
                     name: "Pathfinder Stone (D4)",
                     composite: "source-over",
@@ -365,7 +365,7 @@ export const DiceSoNiceReady = {
                 colorset: "darkmode",
             });
 
-            dice3d
+            void dice3d
                 .addTexture("darkModeBlack", {
                     name: "Dark Mode Black",
                     composite: "source-over",

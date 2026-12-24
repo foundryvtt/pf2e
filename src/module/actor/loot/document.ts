@@ -94,7 +94,7 @@ class LootPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nu
     /* -------------------------------------------- */
 
     protected override _onCreate(data: LootSource, options: DatabaseCreateCallbackOptions, userId: string): void {
-        if (game.user.id === userId) this.toggleTokenHiding();
+        if (game.user.id === userId) void this.toggleTokenHiding();
         super._onCreate(data, options, userId);
     }
 
@@ -103,7 +103,7 @@ class LootPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nu
         options: ActorUpdateCallbackOptions,
         userId: string,
     ): void {
-        if (game.user.id === userId && changed.system?.hiddenWhenEmpty !== undefined) this.toggleTokenHiding();
+        if (game.user.id === userId && changed.system?.hiddenWhenEmpty !== undefined) void this.toggleTokenHiding();
         super._onUpdate(changed, options, userId);
     }
 
@@ -115,7 +115,7 @@ class LootPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nu
         options: DatabaseCreateOperation<P>,
         userId: string,
     ): void {
-        if (game.user.id === userId) this.toggleTokenHiding();
+        if (game.user.id === userId) void this.toggleTokenHiding();
         super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
     }
 
@@ -127,7 +127,7 @@ class LootPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nu
         options: DatabaseDeleteOperation<P>,
         userId: string,
     ): void {
-        if (game.user.id === userId) this.toggleTokenHiding();
+        if (game.user.id === userId) void this.toggleTokenHiding();
         super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
     }
 }

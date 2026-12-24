@@ -67,7 +67,7 @@ class TokenLayerPF2e<TObject extends TokenPF2e> extends fc.layers.TokenLayer<TOb
 
         if (game.user.isGM || stack.every((t) => t.document.canUserModify(game.user, "update"))) {
             const updates = stack.map((t, i) => ({ _id: t.document.id, sort: stack.length - (1 + i) }));
-            hovered.scene?.updateEmbeddedDocuments("Token", updates);
+            void hovered.scene?.updateEmbeddedDocuments("Token", updates);
         } else {
             // The user isn't able to update every token: perform the cycling locally
             for (let sort = stack.length - 1; sort >= 0; sort--) {

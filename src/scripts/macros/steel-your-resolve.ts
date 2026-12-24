@@ -13,7 +13,7 @@ export function steelYourResolve(options: ActionDefaultOptions): void {
     }
 
     const toChat = (alias: string, content: string) => {
-        ChatMessage.create({
+        void ChatMessage.create({
             author: game.user.id,
             content,
             speaker: { alias },
@@ -25,7 +25,7 @@ export function steelYourResolve(options: ActionDefaultOptions): void {
         return;
     }
 
-    foundry.applications.api.DialogV2.confirm({
+    void foundry.applications.api.DialogV2.confirm({
         window: { title: localize("Title") },
         content: localize("Content"),
         yes: {
@@ -38,7 +38,7 @@ export function steelYourResolve(options: ActionDefaultOptions): void {
                 if (resolve.value > 0) {
                     toChat(actor.name, recoverStamina);
                     const newSP = sp.value + Math.floor(sp.max / 2);
-                    actor.update({
+                    void actor.update({
                         "system.attributes.hp.sp.value": Math.min(newSP, sp.max),
                         "system.resources.resolve.value": resolve.value - 1,
                     });

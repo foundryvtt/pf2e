@@ -156,7 +156,7 @@ class IWREditor<TActor extends ActorPF2e> extends appv1.api.DocumentSheet<TActor
             const entryElem = htmlClosest(event.target, ".entry.new");
             const typeElem = htmlQuery<HTMLSelectElement>(entryElem, "select[data-property=type]");
             if (typeElem?.value) {
-                this.#updateIWR({ includeNew: true });
+                void this.#updateIWR({ includeNew: true });
             }
         });
 
@@ -165,7 +165,7 @@ class IWREditor<TActor extends ActorPF2e> extends appv1.api.DocumentSheet<TActor
             const entryElem = htmlClosest(inputOrSelect, ".entry");
             if (entryElem && !entryElem.classList.contains("new")) {
                 inputOrSelect.addEventListener("change", () => {
-                    this.#updateIWR();
+                    void this.#updateIWR();
                 });
             }
         }
@@ -175,7 +175,7 @@ class IWREditor<TActor extends ActorPF2e> extends appv1.api.DocumentSheet<TActor
             removeButton.addEventListener("click", async (event) => {
                 const entryElem = htmlClosest(event.target, ".entry");
                 entryElem?.remove();
-                this.#updateIWR();
+                await this.#updateIWR();
             });
         }
     }

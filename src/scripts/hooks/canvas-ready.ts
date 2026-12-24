@@ -21,7 +21,7 @@ export const CanvasReady = {
             // Effect-area containment is only measurable while the scene is viewed. Pick up walls that changed
             // while it wasn't
             if (game.user.isActiveGM && canvas.scene.regions.some((r) => r.isMeasuredArea)) {
-                canvas.scene.updateTokenRegions();
+                void canvas.scene.updateTokenRegions();
             }
 
             for (const token of canvas.tokens.placeables) {

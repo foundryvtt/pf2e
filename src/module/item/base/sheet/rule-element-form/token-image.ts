@@ -34,7 +34,7 @@ class TokenImageForm extends RuleElementForm<RuleElementSource, TokenImageRuleEl
             checkbox.addEventListener("change", (event) => {
                 event.stopPropagation();
                 const newValue = this.object[fieldName] === null ? 1 : null;
-                this.updateItem({ [fieldName]: newValue });
+                void this.updateItem({ [fieldName]: newValue });
             });
         }
     }

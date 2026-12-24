@@ -61,10 +61,10 @@ export class LootSheetPF2e<TActor extends LootPF2e> extends ActorSheetPF2e<TActo
             if (button?.dataset.action === "split-coins") {
                 new DistributeCoinsDialog({ actor: this.actor }).render(true);
             } else if (button?.dataset.action === "loot-npcs") {
-                lootNPCs(this.actor);
+                void lootNPCs(this.actor);
             } else if (button?.dataset.action === "send-to-party-stash") {
                 if (!game.actors.party) return;
-                transferItemsBetweenActors(this.actor, game.actors.party);
+                void transferItemsBetweenActors(this.actor, game.actors.party);
             }
         });
     }

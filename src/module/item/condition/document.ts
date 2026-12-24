@@ -168,7 +168,7 @@ class ConditionPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends
             }).roll({ dc: { value: dc }, extraRollOptions: this.getRollOptions("item"), skipDialog: true });
 
             if ((result?.degreeOfSuccess ?? 0) >= DegreeOfSuccess.SUCCESS) {
-                this.actor.decreaseCondition(`persistent-damage-${damageType}`);
+                await this.actor.decreaseCondition(`persistent-damage-${damageType}`);
             }
         }
     }
@@ -314,7 +314,7 @@ class ConditionPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends
         /* Show floaty text only for unlinked conditions */
         if (valueChanged && !this.system.references.parent?.id) {
             const change = newValue > priorValue ? { create: this } : { delete: this };
-            this.actor?.getActiveTokens().shift()?.showFloatyText(change);
+            void this.actor?.getActiveTokens().shift()?.showFloatyText(change);
         }
 
         game.pf2e.StatusEffects.refresh();

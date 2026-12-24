@@ -287,7 +287,7 @@ export class DamagePF2e {
             await ChatMessagePF2e.create(messageData, { messageMode: context.messageMode });
         }
         Hooks.callAll(`pf2e.damageRoll`, roll);
-        if (callback) callback(roll);
+        if (callback) await callback(roll);
         return roll;
     }
 }

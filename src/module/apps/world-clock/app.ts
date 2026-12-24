@@ -23,7 +23,7 @@ export class WorldClock extends fa.api.HandlebarsApplicationMixin(fa.api.Applica
         // Save world creation date/time if null
         const setting = game.pf2e.settings.worldClock;
         if (!setting.worldCreatedOn && game.user.isGM) {
-            game.settings.set(SYSTEM_ID, "worldClock", { ...setting, worldCreatedOn: DateTime.utc().toISO() });
+            void game.settings.set(SYSTEM_ID, "worldClock", { ...setting, worldCreatedOn: DateTime.utc().toISO() });
         }
     }
 
@@ -45,7 +45,7 @@ export class WorldClock extends fa.api.HandlebarsApplicationMixin(fa.api.Applica
                 const menu = game.settings.menus.get(`${SYSTEM_ID}.worldClock`);
                 if (!menu) throw ErrorPF2e("World Clock Settings application not found");
                 const app = new menu.type();
-                app.render(true);
+                void app.render(true);
             },
         },
     };
@@ -366,7 +366,7 @@ export class WorldClock extends fa.api.HandlebarsApplicationMixin(fa.api.Applica
             const menu = game.settings.menus.get(`${SYSTEM_ID}.worldClock`);
             if (!menu) throw ErrorPF2e("World Clock Settings application not found");
             const app = new menu.type();
-            app.render(true);
+            void app.render(true);
         });
         wtLink?.replaceWith(anchor);
         return managedBy;

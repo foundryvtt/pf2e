@@ -54,11 +54,11 @@ class ConsumableSheetPF2e extends PhysicalItemSheetPF2e<ConsumablePF2e> {
         const item = this.item;
 
         html.querySelector("button[data-action=add-damage]")?.addEventListener("click", () => {
-            item.update({ "system.damage": { formula: "1d4", type: "untyped", kind: "damage" } });
+            void item.update({ "system.damage": { formula: "1d4", type: "untyped", kind: "damage" } });
         });
 
         html.querySelector("a[data-action=remove-damage]")?.addEventListener("click", () => {
-            item.update({ "system.damage": null });
+            void item.update({ "system.damage": null });
         });
     }
 }

@@ -20,8 +20,8 @@ export const DropCanvasData = {
                 });
                 const sheet = dropTarget.actor.sheet;
                 // @todo Call handleDrop directly once all actor sheets are AppV2
-                if (sheet instanceof ActorSheetPF2eV2) sheet.handleDrop({ ...data }, newEvent);
-                else sheet._onDrop(newEvent);
+                if (sheet instanceof ActorSheetPF2eV2) void sheet.handleDrop({ ...data }, newEvent);
+                else void sheet._onDrop(newEvent);
                 return false; // Prevent modules from doing anything further
             }
 

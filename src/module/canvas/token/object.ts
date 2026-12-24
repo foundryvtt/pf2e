@@ -188,7 +188,7 @@ class TokenPF2e<TDocument extends TokenDocumentPF2e = TokenDocumentPF2e> extends
         if (markersActive) {
             this.turnMarker ??= this.addChildAt(new foundry.canvas.placeables.tokens.TokenTurnMarker(this), 0);
             canvas.tokens.turnMarkers.add(this as TokenPF2e<TokenDocumentPF2e<ScenePF2e>>);
-            this.turnMarker.draw();
+            void this.turnMarker.draw();
         } else if (this.turnMarker) {
             canvas.tokens.turnMarkers.delete(this as TokenPF2e<TokenDocumentPF2e<ScenePF2e>>);
             this.turnMarker.destroy();
@@ -298,7 +298,7 @@ class TokenPF2e<TDocument extends TokenDocumentPF2e = TokenDocumentPF2e> extends
     /** Draw auras and flanking highlight lines if certain conditions are met */
     protected override _refreshVisibility(): void {
         super._refreshVisibility();
-        this.auras.draw();
+        void this.auras.draw();
         this.flankingHighlight.draw();
     }
 
@@ -677,11 +677,9 @@ class TokenPF2e<TDocument extends TokenDocumentPF2e = TokenDocumentPF2e> extends
         super._onUpdate(changed, options, userId);
         if (changed.width || "hidden" in changed) {
             if (this.animation) {
-                this.animation.then(() => {
-                    this.auras.reset();
-                });
+                void this.animation.then(() => this.auras.reset());
             } else {
-                this.auras.reset();
+                void this.auras.reset();
             }
         }
     }

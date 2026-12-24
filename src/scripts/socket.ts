@@ -11,7 +11,7 @@ function activateSocketListener(): void {
                 if (game.user.isActiveGM) {
                     console.debug(`${SYSTEM_NAME} System | Received item-transfer request from ${sender.name}`);
                     const transfer = new ItemTransfer(message.data);
-                    transfer.enact(sender);
+                    await transfer.enact(sender);
                 }
                 break;
             case "refreshSceneControls":
@@ -31,7 +31,7 @@ function activateSocketListener(): void {
                     const type = campaign === true ? null : campaign;
                     return document.campaign?.renderSheet?.({ tab, type });
                 }
-                document.sheet.render(true, { tab } as AppV1RenderOptions);
+                await document.sheet.render(true, { tab } as AppV1RenderOptions);
                 break;
             }
             default:

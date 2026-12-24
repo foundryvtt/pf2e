@@ -212,7 +212,7 @@ class EncounterPF2e extends Combat {
                 },
             ]);
         }
-        super.setInitiative(id, value);
+        await super.setInitiative(id, value);
     }
 
     /**
@@ -267,7 +267,7 @@ class EncounterPF2e extends Combat {
         const alreadyWent = typeof context.round === "number" && combatant.roundOfLastTurn === context.round;
         if (!alreadyWent) await combatant.onStartTurn();
         for (const otherCombatant of this.combatants) {
-            if (combatant !== otherCombatant) otherCombatant.actor?.recharge({ duration: "turn" });
+            if (combatant !== otherCombatant) void otherCombatant.actor?.recharge({ duration: "turn" });
         }
     }
 
@@ -289,7 +289,7 @@ class EncounterPF2e extends Combat {
     ): void {
         super._onUpdate(changed, options, userId);
         this.resetActors();
-        game.pf2e.effectTracker.refresh();
+        void game.pf2e.effectTracker.refresh();
         game.pf2e.effectPanel.refresh();
         game.pf2e.StatusEffects.onUpdateEncounter(this);
     }
@@ -297,7 +297,7 @@ class EncounterPF2e extends Combat {
     /** Disable the initiative link on PC sheets if this was the only encounter */
     protected override _onDelete(options: DatabaseDeleteCallbackOptions, userId: string): void {
         super._onDelete(options, userId);
-        if (this.started) game.pf2e.effectTracker.onEncounterEnd(this);
+        if (this.started) void game.pf2e.effectTracker.onEncounterEnd(this);
 
         // Disable the initiative button if this was the only encounter
         if (!game.combat) {

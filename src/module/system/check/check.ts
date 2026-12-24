@@ -640,7 +640,7 @@ class Check {
         )) as ChatMessagePF2e;
 
         if (systemFlags.treatWoundsMacroFlag) {
-            treatWoundsMacroCallback({
+            await treatWoundsMacroCallback({
                 actor,
                 bonus: systemFlags.treatWoundsMacroFlag.bonus,
                 message: keptMessage,

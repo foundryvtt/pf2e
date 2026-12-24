@@ -751,7 +751,7 @@ function areaFireFromMeleeItem(item: MeleePF2e<ActorPF2e>): NPCAreaAttack {
                 }),
                 roll: () => {
                     if (!item.system.area) throw ErrorPF2e("Unexpected missing area data");
-                    createAreaAttackMessage({
+                    void createAreaAttackMessage({
                         actor,
                         item,
                         statistic,

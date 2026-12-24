@@ -42,7 +42,7 @@ class WallDocumentPF2e<TParent extends ScenePF2e | null = ScenePF2e | null> exte
             area.clearCoverage();
             area.object?.renderFlags.set({ refreshGeometry: true });
         }
-        if (game.user.isActiveGM) scene?.updateTokenRegions();
+        if (game.user.isActiveGM) void scene?.updateTokenRegions();
     }
 }
 

@@ -368,7 +368,7 @@ class TokenDocumentPF2e<TParent extends ScenePF2e | null = ScenePF2e | null> ext
 
     protected override async _onOverrideSize(changes: Partial<TokenDimensions>): Promise<void> {
         if (!this.persisted || this.object?.isPreview) this.updateSource(changes);
-        else if (game.user === this.actor?.primaryUpdater) this.update(changes);
+        else if (game.user === this.actor?.primaryUpdater) await this.update(changes);
     }
 
     protected override _inferMovementAction(): string {
@@ -555,7 +555,7 @@ class TokenDocumentPF2e<TParent extends ScenePF2e | null = ScenePF2e | null> ext
                 const scene = combat.scene;
                 if (scene !== null && scene.id !== operation.parent?.id) continue;
                 const deleteIds = combat.combatants.filter((c) => combatantsToDelete.includes(c.id)).map((c) => c.id);
-                combat.deleteEmbeddedDocuments("Combatant", deleteIds);
+                void combat.deleteEmbeddedDocuments("Combatant", deleteIds);
             }
         }
     }
@@ -613,7 +613,7 @@ class TokenDocumentPF2e<TParent extends ScenePF2e | null = ScenePF2e | null> ext
                     flags: fu.mergeObject(object.flags, { [SYSTEM_ID]: { troop } }),
                 };
             });
-            scene.createEmbeddedDocuments("Token", newTokens);
+            void scene.createEmbeddedDocuments("Token", newTokens);
         }
 
         return super._preCreate(data, options, user);
@@ -643,7 +643,7 @@ class TokenDocumentPF2e<TParent extends ScenePF2e | null = ScenePF2e | null> ext
         super._onCreate(data, options, userId);
         const actor = this.actor;
         if (game.user.id === userId && actor?.isOfType("loot")) {
-            actor.toggleTokenHiding();
+            void actor.toggleTokenHiding();
         }
 
         // Resync when troops are recently created or segments are added

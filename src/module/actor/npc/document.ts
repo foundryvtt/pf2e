@@ -546,7 +546,7 @@ class NPCPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nul
                 const damageTaken = options.damageTaken;
                 for (const actor of this.otherSegments) {
                     if (actor?.isOfType("npc")) {
-                        actor.update(fu.deepClone(update), { fromTroop: true, damageTaken });
+                        void actor.update(fu.deepClone(update), { fromTroop: true, damageTaken });
                     }
                 }
             }
@@ -580,7 +580,7 @@ class NPCPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | nul
     }
 
     /** Update the prototype token dimensions along with this actor's size category. */
-    async #updatePrototypeToken(changes: DeepPartial<this["_source"]>): Promise<void> {
+    #updatePrototypeToken(changes: DeepPartial<this["_source"]>): void {
         const linkToActorSize = this.prototypeToken.flags[SYSTEM_ID].linkToActorSize;
         if (this.isToken || !linkToActorSize || !changes.system?.traits?.size?.value) {
             return;

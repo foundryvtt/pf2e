@@ -32,7 +32,7 @@ export class InlineRollLinks {
                 if (repostLink) {
                     const link = htmlClosest(repostLink, "a, span");
                     if (link) {
-                        this.#onRepostAction(link);
+                        void this.#onRepostAction(link);
                     }
                     return;
                 }
@@ -40,7 +40,7 @@ export class InlineRollLinks {
                 // Handle inline check
                 const checkLink = getLinkOrSpan("data-pf2-check");
                 if (checkLink) {
-                    this.#onClickInlineCheck(event, checkLink);
+                    void this.#onClickInlineCheck(event, checkLink);
                     return;
                 }
 
@@ -189,7 +189,7 @@ export class InlineRollLinks {
                     check: { type: "flat-check" },
                 });
                 const dc = Number.isInteger(Number(pf2Dc)) ? { label: pf2Label, value: Number(pf2Dc) } : null;
-                flatCheck.roll({ ...eventRollParams, slug: checkSlug, extraRollOptions, dc });
+                await flatCheck.roll({ ...eventRollParams, slug: checkSlug, extraRollOptions, dc });
             }
             return;
         }
@@ -309,7 +309,7 @@ export class InlineRollLinks {
                 rollOptions.push(...TextEditorPF2e.createActionOptions(item));
             }
 
-            statistic.roll(args);
+            await statistic.roll(args);
         }
     }
 
@@ -348,7 +348,7 @@ export class InlineRollLinks {
             };
         }
         data.flags = flags;
-        canvas.regions.placeRegion(data);
+        void canvas.regions.placeRegion(data);
     }
 
     static async #onRepostAction(target: HTMLElement): Promise<ChatMessagePF2e | undefined> {

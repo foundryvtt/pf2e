@@ -164,7 +164,7 @@ export class SceneConfigPF2e<TDocument extends ScenePF2e> extends fa.sheets.Scen
             }
         }
         // Rerender scene region legend to update the scene terrain tags
-        canvas.scene?.apps["region-legend"]?.render();
+        void canvas.scene?.apps["region-legend"]?.render();
 
         return super._prepareSubmitData(event, form, formData, updateData);
     }
@@ -179,12 +179,12 @@ export class SceneConfigPF2e<TDocument extends ScenePF2e> extends fa.sheets.Scen
         if (menu) {
             const options: Partial<SettingsMenuOptions> = { highlightSetting: "rulesBasedVision" };
             const app = new menu.type(undefined, options);
-            app.render(true);
+            await app.render(true);
         }
     }
 
     static async #onClickOpenWorldClockSettings(this: SceneConfigPF2e<ScenePF2e>): Promise<void> {
         const menu = game.settings.menus.get(`${SYSTEM_ID}.worldClock`);
-        if (menu) new menu.type().render(true);
+        if (menu) await new menu.type().render(true);
     }
 }

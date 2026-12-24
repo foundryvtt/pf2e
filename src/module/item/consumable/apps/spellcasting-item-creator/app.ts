@@ -75,7 +75,7 @@ class SpellcastingItemCreator extends SvelteApplicationMixin(fapi.ApplicationV2)
             rank,
             mystified: !!formData.object.mystified,
         });
-        this.#actor.inventory.add(item, { stack: true });
+        await this.#actor.inventory.add(item, { stack: true });
     }
 }
 

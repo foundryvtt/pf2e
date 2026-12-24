@@ -467,7 +467,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
                 const { domain, option, itemId } = toggleRow?.dataset ?? {};
                 const suboption = suboptionsSelect?.value ?? null;
                 if (checkbox && domain && option) {
-                    this.actor.toggleRollOption(domain, option, itemId ?? null, checkbox.checked, suboption);
+                    void this.actor.toggleRollOption(domain, option, itemId ?? null, checkbox.checked, suboption);
                 }
             });
         }
@@ -506,7 +506,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
                     : null;
 
                 // Set damage-formula tooltips
-                strike?.[method]?.({ getFormula: true, altUsage }).then((formula) => {
+                void strike?.[method]?.({ getFormula: true, altUsage }).then((formula) => {
                     if (!formula) return;
                     button.dataset.tooltip = formula.toString();
                 });
@@ -524,7 +524,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
                 const parent = htmlClosest(event.currentTarget, ".item");
                 const effect = this.actor.items.get(parent?.dataset.itemId ?? "");
                 if (effect instanceof AbstractEffectPF2e) {
-                    effect.decrease();
+                    void effect.decrease();
                 }
             });
         }
@@ -535,7 +535,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
                 const parent = htmlClosest(event.currentTarget, ".item");
                 const effect = this.actor?.items.get(parent?.dataset.itemId ?? "");
                 if (effect instanceof AbstractEffectPF2e) {
-                    effect.increase();
+                    void effect.increase();
                 }
             });
         }
@@ -791,7 +791,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
             "toggle-identified": async (event) => {
                 const item = await inventoryItemFromDOM(event);
                 if (item.isIdentified) {
-                    item.setIdentificationStatus("unidentified");
+                    await item.setIdentificationStatus("unidentified");
                 } else {
                     new IdentifyItemPopup(item).render(true);
                 }
@@ -961,7 +961,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
         const types = (anchor.dataset.actionType || "").split(",") as ActionType[];
         const traits = (anchor.dataset.actionTrait || "").split(",") as AbilityTrait[];
         const categories = (anchor.dataset.actionCategory || "").split(",") as ActionCategory[];
-        game.pf2e.compendiumBrowser.openActionTab({ types, traits, categories });
+        void game.pf2e.compendiumBrowser.openActionTab({ types, traits, categories });
     }
 
     async #onClickBrowseEquipment(element: HTMLElement): Promise<void> {
@@ -993,7 +993,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
             level.isExpanded = true;
         }
 
-        tab.open({ filter });
+        await tab.open({ filter });
     }
 
     protected override _canDragStart(selector: string): boolean {
@@ -1328,9 +1328,9 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
 
         // Perform the transfer (handling credits or items)
         if (resultMode === "credits") {
-            transferCredits({ targetActor: recipient, item, quantity });
+            await transferCredits({ targetActor: recipient, item, quantity });
         } else if (result) {
-            sourceActor.transferItemToActor(
+            await sourceActor.transferItemToActor(
                 recipient,
                 item as PhysicalItemPF2e<ActorPF2e>,
                 quantity,
@@ -1373,7 +1373,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
             );
             if (!inReach) return true;
         }
-        TradeDialog.requestTrade(args);
+        void TradeDialog.requestTrade(args);
         return true;
     }
 
@@ -1424,7 +1424,7 @@ abstract class ActorSheetPF2e<TActor extends ActorPF2e> extends fav1.sheets.Acto
                 itemSource.system = fu.mergeObject(itemSource.system ?? {}, { traits: { value: traits } });
             }
 
-            this.actor.createEmbeddedDocuments("Item", [itemSource]);
+            void this.actor.createEmbeddedDocuments("Item", [itemSource]);
         }
     }
 

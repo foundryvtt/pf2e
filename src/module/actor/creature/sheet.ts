@@ -115,7 +115,7 @@ abstract class CreatureSheetPF2e<TActor extends CreaturePF2e> extends ActorSheet
                 if (resource) {
                     const current = resource.value;
                     const change = event.type === "click" ? 1 : -1;
-                    this.actor.updateResource(resourceSlug, current + change);
+                    void this.actor.updateResource(resourceSlug, current + change);
                 }
             };
 
@@ -139,7 +139,7 @@ abstract class CreatureSheetPF2e<TActor extends CreaturePF2e> extends ActorSheet
                 if (Number.isNaN(newValue)) {
                     element.value = String(resource.value);
                 } else {
-                    this.actor.updateResource(resourceSlug, newValue);
+                    void this.actor.updateResource(resourceSlug, newValue);
                 }
             });
         }
@@ -328,7 +328,7 @@ abstract class CreatureSheetPF2e<TActor extends CreaturePF2e> extends ActorSheet
                 inSlot !== current.inSlot ||
                 (carryType === "held" && handsHeld !== current.handsHeld)
             ) {
-                this.actor.changeCarryType(item, { carryType, handsHeld, inSlot });
+                void this.actor.changeCarryType(item, { carryType, handsHeld, inSlot });
                 game.tooltip.dismissLockedTooltips();
             }
         });
@@ -355,7 +355,7 @@ abstract class CreatureSheetPF2e<TActor extends CreaturePF2e> extends ActorSheet
                 if (!draggedSpell?.isOfType("spell") || !dropTargetSpell?.isOfType("spell")) {
                     throw ErrorPF2e("Unexpected data received while swapping spells");
                 }
-                collection.swapSlotPositions(groupId, slotIndex, Number(targetDataset.slotId));
+                await collection.swapSlotPositions(groupId, slotIndex, Number(targetDataset.slotId));
                 return [draggedSpell];
             }
         }
@@ -498,7 +498,7 @@ abstract class CreatureSheetPF2e<TActor extends CreaturePF2e> extends ActorSheet
 
         const maxRank = Number(anchor.dataset.rank) || 10;
         const category = anchor.dataset.category ?? null;
-        game.pf2e.compendiumBrowser.openSpellTab(entry, maxRank, category);
+        void game.pf2e.compendiumBrowser.openSpellTab(entry, maxRank, category);
     }
 
     /** Redirect an update to shield HP to the actual item, and collapse duplicate focus pool inputs */

@@ -125,7 +125,7 @@ export class DistributeCoinsDialog extends fa.api.HandlebarsApplicationMixin(fa.
             recipients,
         });
 
-        ChatMessagePF2e.create({
+        await ChatMessagePF2e.create({
             author: game.user.id,
             style: CONST.CHAT_MESSAGE_STYLES.OTHER,
             content: message,

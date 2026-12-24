@@ -56,7 +56,7 @@ export class NPCConfig extends CreatureConfig<NPCPF2e> {
         const menu = game.settings.menus.get(`${SYSTEM_ID}.automation`);
         if (menu) {
             const options: Partial<SettingsMenuOptions> = { highlightSetting: "lootableNPCs" };
-            new menu.type(undefined, options).render(true);
+            await new menu.type(undefined, options).render(true);
         }
     }
 }

@@ -86,11 +86,11 @@ class CompendiumBrowser extends SvelteApplicationMixin(fa.api.ApplicationV2) {
         actions: {
             addToRollTable: function (this: CompendiumBrowser) {
                 if (!this.activeTab) return;
-                this.activeTab.addToRollTable();
+                void this.activeTab.addToRollTable();
             },
             createRollTable: function (this: CompendiumBrowser) {
                 if (!this.activeTab) return;
-                this.activeTab.createRollTable();
+                void this.activeTab.createRollTable();
             },
             openSettings: function (this: CompendiumBrowser) {
                 new CompendiumBrowserSettingsApp().render({ force: true });
@@ -213,7 +213,7 @@ class CompendiumBrowser extends SvelteApplicationMixin(fa.api.ApplicationV2) {
             filter.checkboxes.category.selected = Object.keys(optionsToSwitch);
         }
 
-        actionTab.open({ filter });
+        await actionTab.open({ filter });
     }
 
     async openSpellTab(entry: BaseSpellcastingEntry, maxRank = 10, category: string | null = null): Promise<void> {
@@ -248,7 +248,7 @@ class CompendiumBrowser extends SvelteApplicationMixin(fa.api.ApplicationV2) {
             traditions.selected.push(entry.tradition);
         }
 
-        spellTab.open({ filter });
+        await spellTab.open({ filter });
     }
 
     initCompendiumList(): void {

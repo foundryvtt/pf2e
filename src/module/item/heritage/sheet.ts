@@ -31,7 +31,7 @@ export class HeritageSheetPF2e extends ItemSheetPF2e<HeritagePF2e> {
 
         // Remove ancestry reference
         $html.find('a[data-action="remove-ancestry"]').on("click", () => {
-            this.item.update({ "system.ancestry": null });
+            void this.item.update({ "system.ancestry": null });
         });
     }
 

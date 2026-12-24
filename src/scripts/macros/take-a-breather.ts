@@ -25,7 +25,7 @@ async function takeABreather(): Promise<void> {
 
                     const speaker = ChatMessagePF2e.getSpeaker({ token, actor });
                     if (resolve.value > 0) {
-                        actor.update({
+                        await actor.update({
                             "system.attributes.hp.sp.value": sp.max,
                             "system.resources.resolve.value": resolve.value - 1,
                         });
