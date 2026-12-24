@@ -31,12 +31,28 @@
         },
         "rules": [
             {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.actionspf2e.Item.Crescent Spray"
+            },
+            {
                 "definition": [
                     "item:base:crescent-cross"
                 ],
                 "key": "MartialProficiency",
                 "label": "PF2E.Weapon.Base.crescent-cross",
                 "sameAs": "simple"
+            },
+            {
+                "key": "CriticalSpecialization",
+                "predicate": [
+                    {
+                        "gte": [
+                            "item:proficiency:rank",
+                            2
+                        ]
+                    },
+                    "item:base:crescent-cross"
+                ]
             }
         ],
         "subfeatures": {
