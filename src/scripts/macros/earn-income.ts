@@ -62,10 +62,10 @@ class EarnIncomeDialog extends fa.api.HandlebarsApplicationMixin(fa.api.Applicat
     };
 
     static REWARDS_BY_LEVEL = {
-        0: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 1 }, rewards: EarnIncomeDialog.#buildRewards(SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 5 }) },
-        1: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 2 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 2 }) },
-        2: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 4 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 3 }) },
-        3: { failure: SYSTEM_ID === "sf2e" ? { sp: 1 } : { cp: 8 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 5 }) },
+        0: { failure: { cp: 1 }, rewards: EarnIncomeDialog.#buildRewards({ cp: 5 }) },
+        1: { failure: { cp: 2 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 2 }) },
+        2: { failure: { cp: 4 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 3 }) },
+        3: { failure: { cp: 8 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 5 }) },
         4: { failure: { sp: 1 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 7 }, { sp: 8 }) },
         5: { failure: { sp: 2 }, rewards: EarnIncomeDialog.#buildRewards({ sp: 9 }, { gp: 1 }) },
         6: { failure: { sp: 3 }, rewards: EarnIncomeDialog.#buildRewards({ gp: 1, sp: 5 }, { gp: 2 }) },
@@ -167,9 +167,19 @@ class EarnIncomeDialog extends fa.api.HandlebarsApplicationMixin(fa.api.Applicat
         type IncomeEarnerLevel = keyof IncomeLevelMap;
         type IncomeForLevel = { failure: Coins; rewards: Record<OneToFour, Coins> };
 
+        const adjustSF2eCoins = (coins: Coins): Coins => {
+            if (SYSTEM_ID !== "sf2e") return coins;
+            return new Coins({ sp: coins.sp + Math.ceil(coins.cp / 10), gp: coins.gp });
+        };
+
         const incomeForLevel = (level: number): IncomeForLevel => {
             const income = EarnIncomeDialog.REWARDS_BY_LEVEL[Math.clamp(level, 0, 21) as IncomeEarnerLevel];
-            return { failure: new Coins(income.failure), rewards: income.rewards };
+            return {
+                failure: adjustSF2eCoins(new Coins(income.failure)),
+                rewards: Object.fromEntries(
+                    Object.entries(income.rewards).map(([key, value]) => [key, adjustSF2eCoins(value)]),
+                ) as Record<OneToFour, Coins>,
+            };
         };
 
         const experiencedSkill = this.#actor.itemTypes.feat.find((f) => f.slug === "experienced-professional");
