@@ -169,7 +169,7 @@ class EarnIncomeDialog extends fa.api.HandlebarsApplicationMixin(fa.api.Applicat
 
         const adjustSF2eCoins = (coins: Coins): Coins => {
             if (SYSTEM_ID !== "sf2e") return coins;
-            return new Coins({ sp: coins.sp + Math.ceil(coins.cp / 10), gp: coins.gp });
+            return new Coins({ credits: Math.ceil(coins.copperValue / 10) });
         };
 
         const incomeForLevel = (level: number): IncomeForLevel => {
