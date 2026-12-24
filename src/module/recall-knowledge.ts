@@ -1,5 +1,4 @@
 import { NPCPF2e } from "@actor";
-import { CreatureTrait } from "@actor/creature/types.ts";
 import { SkillSlug } from "@actor/types.ts";
 import { Rarity } from "@module/data.ts";
 import {
@@ -12,6 +11,7 @@ import {
     NegativeDCAdjustment,
     rarityToDCAdjustment,
 } from "./dc.ts";
+import * as R from "remeda";
 
 /**
  * Implementation of Creature Identification
@@ -20,30 +20,6 @@ import {
  *
  * See https://www.youtube.com/watch?v=UtNS1vM7czM for interpretations
  */
-
-const identifySkills = new Map<CreatureTrait, SkillSlug[]>([
-    ["aberration", ["occultism"]],
-    ["animal", ["nature"]],
-    ["astral", ["occultism"]],
-    ["beast", ["arcana", "nature"]],
-    ["celestial", ["religion"]],
-    ["construct", ["arcana", "crafting"]],
-    ["dragon", ["arcana"]],
-    ["dream", ["occultism"]],
-    ["elemental", ["arcana", "nature"]],
-    ["ethereal", ["occultism"]],
-    ["fey", ["nature"]],
-    ["fiend", ["religion"]],
-    ["fungus", ["nature"]],
-    ["humanoid", ["society"]],
-    ["monitor", ["religion"]],
-    ["ooze", ["occultism"]],
-    ["shade", ["religion"]],
-    ["plant", ["nature"]],
-    ["spirit", ["occultism"]],
-    ["time", ["occultism"]],
-    ["undead", ["religion"]],
-]);
 
 function toKnowledgeDC(dc: number, rarity: Rarity, loreAdjustment: NegativeDCAdjustment = "normal"): RecallKnowledgeDC {
     const rarityAdjustment = rarityToDCAdjustment(rarity);
@@ -62,10 +38,9 @@ function creatureIdentificationDCs(creature: NPCPF2e, { pwol = false }: DCOption
 
     const traits = creature.system.traits.value;
 
-    if ("computers" in CONFIG.PF2E.skills && !identifySkills.has("robot")) {
-        identifySkills.set("robot", ["computers", "crafting"]);
-    }
-    const skills = Array.from(new Set(traits.flatMap((t) => identifySkills.get(t) ?? [])));
+    const skills = R.unique(traits.flatMap((t) => CONFIG.PF2E.creatureIdentificationSkills[t] ?? [])).filter(
+        (s): s is SkillSlug => s in CONFIG.PF2E.skills,
+    );
 
     return {
         skills,
