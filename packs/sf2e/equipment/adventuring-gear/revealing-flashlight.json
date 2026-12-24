@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>This pale green torch has been modified to shine an ethereal wavelength of light. When activated, it emits only 30 feet of dim light and no bright light. When the light passes through a container, it reveals a silhouette of any items within. This gives the wielder a +2 item bonus to [[/act seek]] hidden treasures within the dim light. The presence of bright light counteracts this effect.</p>"
+            "value": "<p>This pale green torch has been modified to shine an ethereal wavelength of light. When activated, it emits only 30 feet of dim light and no bright light. When the light passes through a container, it reveals a silhouette of any items within. This gives the wielder a +2 item bonus to [[/act seek options=hidden-treasure]] hidden treasures within the dim light. The presence of bright light counteracts this effect.</p>"
         },
         "hardness": 0,
         "hp": {
@@ -45,7 +45,7 @@
             {
                 "key": "TokenLight",
                 "predicate": [
-                    "flashlight-lit"
+                    "revealing-flashlight-lit"
                 ],
                 "value": {
                     "alpha": 0.1,
@@ -59,7 +59,7 @@
             {
                 "key": "FlatModifier",
                 "predicate": [
-                    "flashlight-lit",
+                    "revealing-flashlight-lit",
                     "action:seek",
                     "hidden-treasure"
                 ],
