@@ -177,7 +177,7 @@ class EarnIncomeDialog extends fa.api.HandlebarsApplicationMixin(fa.api.Applicat
             const income = EarnIncomeDialog.REWARDS_BY_LEVEL[Math.clamp(level, 0, 21) as IncomeEarnerLevel];
             return {
                 failure: adjustSF2eCoins(new Coins(income.failure)),
-                rewards: R.mapValues(income.rewards, (value) => adjustSF2eCoins(value)) as Record<OneToFour, Coins>,
+                rewards: R.mapValues(income.rewards, adjustSF2eCoins),
             };
         };
 
