@@ -117,11 +117,11 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
             }
             const sheetDocument = resolveSheetDocument(anchor);
             if (sheetDocument instanceof ActorPF2e) {
-                const itemId = anchor.dataset.itemId;
-                return [
-                    sheetDocument,
-                    sheetDocument.items.get(itemId ?? "")?.getRollData() ?? sheetDocument.getRollData(),
-                ];
+                const { itemId, itemUuid } = anchor.dataset;
+                // Subitems aren't in the actor's items collection and can share IDs. Look up by UUID first
+                const itemByUUID = itemUuid && !itemUuid.startsWith("Compendium.") ? fromUuidSync(itemUuid) : null;
+                const item = itemByUUID instanceof ItemPF2e ? itemByUUID : sheetDocument.items.get(itemId ?? "");
+                return [sheetDocument, item?.getRollData() ?? sheetDocument.getRollData()];
             }
             if (sheetDocument instanceof ItemPF2e) {
                 return [sheetDocument.actor, sheetDocument.getRollData()];
@@ -815,6 +815,7 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
                 traits: traits.toString() || null,
                 rollOptions: extraRollOptions.toString() || null,
                 itemId: item?.id,
+                itemUuid: item?.uuid,
             },
         });
 
