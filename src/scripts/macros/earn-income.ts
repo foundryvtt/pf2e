@@ -9,6 +9,7 @@ import { eventToRollParams } from "@module/sheet/helpers.ts";
 import type { CheckRoll } from "@system/check/roll.ts";
 import { DegreeAdjustmentsRecord, DegreeOfSuccess } from "@system/degree-of-success.ts";
 import { ErrorPF2e } from "@util";
+import * as R from "remeda";
 
 interface ConstructorParams extends DeepPartial<fa.ApplicationConfiguration> {
     actor: CharacterPF2e;
@@ -167,9 +168,17 @@ class EarnIncomeDialog extends fa.api.HandlebarsApplicationMixin(fa.api.Applicat
         type IncomeEarnerLevel = keyof IncomeLevelMap;
         type IncomeForLevel = { failure: Coins; rewards: Record<OneToFour, Coins> };
 
+        const adjustSF2eCoins = (coins: Coins): Coins => {
+            if (SYSTEM_ID !== "sf2e") return coins;
+            return new Coins({ credits: Math.ceil(coins.copperValue / 10) });
+        };
+
         const incomeForLevel = (level: number): IncomeForLevel => {
             const income = EarnIncomeDialog.REWARDS_BY_LEVEL[Math.clamp(level, 0, 21) as IncomeEarnerLevel];
-            return { failure: new Coins(income.failure), rewards: income.rewards };
+            return {
+                failure: adjustSF2eCoins(new Coins(income.failure)),
+                rewards: R.mapValues(income.rewards, adjustSF2eCoins),
+            };
         };
 
         const experiencedSkill = this.#actor.itemTypes.feat.find((f) => f.slug === "experienced-professional");
