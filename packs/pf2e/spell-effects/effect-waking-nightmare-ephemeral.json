@@ -1,0 +1,45 @@
+{
+    "_id": "YPB43r8iEOGTBY8p",
+    "img": "icons/creatures/invertebrates/spider-large-white-green.webp",
+    "name": "Effect: Waking Nightmare (Ephemeral)",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.spells-srd.Item.Waking Nightmare]</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+        },
+        "rules": [
+            {
+                "damageType": "mental",
+                "key": "FlatModifier",
+                "label": "PF2E.SpecificRule.SpellEffectWakingNightmare.Label",
+                "selector": "strike-damage",
+                "value": "@item.origin.flags.system.wakingNightmare"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

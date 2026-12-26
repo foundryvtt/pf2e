@@ -1,0 +1,115 @@
+{
+    "_id": "Pin9dPJffknbrTI6",
+    "img": "icons/creatures/invertebrates/spider-large-white-green.webp",
+    "name": "Spell Effect: Waking Nightmare",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.spells-srd.Item.Waking Nightmare]</p>\n<p>You become frightened. While you're frightened by this spell you take additional mental damage each time you're hit by a Strike.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+        },
+        "rules": [
+            {
+                "choices": [
+                    {
+                        "label": "PF2E.Check.Result.Degree.Check.success",
+                        "value": "success"
+                    },
+                    {
+                        "label": "PF2E.Check.Result.Degree.Check.failure",
+                        "value": "failure"
+                    },
+                    {
+                        "label": "PF2E.Check.Result.Degree.Check.criticalFailure",
+                        "value": "critical-failure"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.DegreeOfSuccess",
+                "rollOption": "waking-nightmare"
+            },
+            {
+                "key": "GrantItem",
+                "onDeleteActions": {
+                    "grantee": "cascade"
+                },
+                "predicate": [
+                    "waking-nightmare:success"
+                ],
+                "uuid": "Compendium.pf2e.conditionitems.Item.Frightened"
+            },
+            {
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 2
+                    }
+                ],
+                "key": "GrantItem",
+                "onDeleteActions": {
+                    "grantee": "cascade"
+                },
+                "predicate": [
+                    "waking-nightmare:failure"
+                ],
+                "uuid": "Compendium.pf2e.conditionitems.Item.Frightened"
+            },
+            {
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 3
+                    }
+                ],
+                "key": "GrantItem",
+                "onDeleteActions": {
+                    "grantee": "cascade"
+                },
+                "predicate": [
+                    "waking-nightmare:critical-failure"
+                ],
+                "uuid": "Compendium.pf2e.conditionitems.Item.Frightened"
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "flags.system.wakingNightmare",
+                "value": "@item.level"
+            },
+            {
+                "affects": "origin",
+                "key": "EphemeralEffect",
+                "selectors": [
+                    "strike-damage"
+                ],
+                "uuid": "Compendium.pf2e.spell-effects.Item.Effect: Waking Nightmare (Ephemeral)"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
