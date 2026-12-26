@@ -1,0 +1,97 @@
+{
+    "_id": "YR892N3w54ahovOf",
+    "img": "systems/pf2e/icons/features/ancestry/keen-eyes.webp",
+    "name": "Stance: Foeseeker Stance",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.feats-srd.Item.Foeseeker Stance]</p>\n<p>Your ranged attacks ignore concealment and cover from natural sources, such as foliage or mist. You apply the bow's critical specialization effect even if a creature you critically hit isn't adjacent to a surface or would otherwise be immune due to being incorporeal or liquid.</p>\n<p>If your hunting partner is in the emanation of your wild link aura, they gain the same benefits.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "encounter",
+            "value": -1
+        },
+        "level": {
+            "value": 10
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Feybound"
+        },
+        "rules": [
+            {
+                "effects": [
+                    {
+                        "affects": "allies",
+                        "events": [
+                            "enter"
+                        ],
+                        "includesSelf": false,
+                        "predicate": [
+                            "target:effect:hunting-partner"
+                        ],
+                        "uuid": "Compendium.pf2e.feat-effects.Item.Stance: Foeseeker Stance"
+                    }
+                ],
+                "key": "Aura",
+                "predicate": [
+                    "self:signature:{item|origin.signature}"
+                ],
+                "radius": 60,
+                "slug": "foeseeker-stance",
+                "traits": [
+                    "primal"
+                ]
+            },
+            {
+                "key": "Note",
+                "predicate": [
+                    {
+                        "or": [
+                            "target:condition:concealed",
+                            "target:cover-level:greater",
+                            "target:cover-level:greater-prone",
+                            "target:cover-level:lesser",
+                            "target:cover-level:standard"
+                        ]
+                    }
+                ],
+                "selector": "ranged-attack-roll",
+                "text": "PF2E.SpecificRule.WildHunter.FoeseekerStance.CoverNote",
+                "title": "{item|name}"
+            },
+            {
+                "key": "Note",
+                "outcome": [
+                    "criticalSuccess"
+                ],
+                "predicate": [
+                    "critical-specialization",
+                    {
+                        "or": [
+                            "item:group:bow",
+                            "item:slug:spike-launcher"
+                        ]
+                    }
+                ],
+                "selector": "strike-damage",
+                "text": "PF2E.SpecificRule.WildHunter.FoeseekerStance.CritSpecNote",
+                "title": "{item|name}"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    },
+    "type": "effect"
+}

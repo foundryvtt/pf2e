@@ -32,7 +32,26 @@
             "remaster": true,
             "title": "Pathfinder Feybound"
         },
-        "rules": [],
+        "rules": [
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "armor:category:medium",
+                    "armor:group:leather"
+                ],
+                "type": "bludgeoning",
+                "value": "1 + @armor.system.runes.potency"
+            },
+            {
+                "key": "Resistance",
+                "predicate": [
+                    "armor:category:medium",
+                    "armor:group:skeletal"
+                ],
+                "type": "precision",
+                "value": "3 + @armor.system.runes.potency"
+            }
+        ],
         "subfeatures": {
             "proficiencies": {},
             "senses": {},
