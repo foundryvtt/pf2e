@@ -1395,7 +1395,7 @@
                     }
                 },
                 "description": {
-                    "value": "<p>Ground in the area turns swampy and fetid. The area is difficult terrain. The sludge at the bottom of the morass animates into diminutive sludge beasts that have a demonic appearance. These don't function as normal creatures, but they swarm over creatures in the swamp and exude a noxious stench. The swamp deals 1d6 poison damage to creatures that end their turn in the area (basic Fortitude save). For each additional action you use when Casting the Spell, increase the burst's radius by 5 feet.</p><hr /><p><strong>Heightened (+2)</strong> The damage increases by 1d6, and the initial radius increases by 5 feet</p>"
+                    "value": "<p><strong>Area</strong> 5-foot burst or more</p><hr /><p>Ground in the area turns swampy and fetid. The area is difficult terrain. The sludge at the bottom of the morass animates into diminutive sludge beasts that have a demonic appearance. These don't function as normal creatures, but they swarm over creatures in the swamp and exude a noxious stench. The swamp deals 1d6 poison damage to creatures that end their turn in the area (basic Fortitude save). For each additional action you use when Casting the Spell, increase the burst's radius by 5 feet.</p><hr /><p><strong>Heightened (+2)</strong> The damage increases by 1d6, and the initial radius increases by 5 feet.</p>"
                 },
                 "duration": {
                     "sustained": false,
@@ -1416,19 +1416,20 @@
                 },
                 "overlays": {
                     "jnp3ni6b93pdifaq": {
-                        "_id": "jnp3ni6b93pdifaq",
                         "overlayType": "override",
                         "sort": 3,
                         "system": {
                             "area": {
-                                "areaType": "burst",
+                                "type": "burst",
                                 "value": "15"
                             },
                             "damage": {
                                 "0": {
-                                    "applyMod": false,
                                     "category": null
                                 }
+                            },
+                            "heightening": {
+                                "area": 5
                             },
                             "time": {
                                 "value": "3"
@@ -1440,7 +1441,6 @@
                         "sort": 1,
                         "system": {
                             "area": {
-                                "areaType": "burst",
                                 "type": "burst",
                                 "value": 5
                             },
@@ -1449,25 +1449,29 @@
                                     "category": null
                                 }
                             },
+                            "heightening": {
+                                "area": 5
+                            },
                             "time": {
                                 "value": "1"
                             }
                         }
                     },
                     "pf2bpfyrg68sglcv": {
-                        "_id": "pf2bpfyrg68sglcv",
                         "overlayType": "override",
                         "sort": 2,
                         "system": {
                             "area": {
-                                "areaType": "burst",
+                                "type": "burst",
                                 "value": "10"
                             },
                             "damage": {
                                 "0": {
-                                    "applyMod": false,
                                     "category": null
                                 }
+                            },
+                            "heightening": {
+                                "area": 5
                             },
                             "time": {
                                 "value": "2"
