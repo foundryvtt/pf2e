@@ -1,0 +1,64 @@
+{
+    "_id": "0lZ47HKddHieZ3Ew",
+    "img": "icons/commodities/metal/barstock-heated-steel.webp",
+    "name": "Effect: Sharpen (Zeroedge Blade Sharpener)",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.equipment.Item.Zeroedge Blade Sharpener]</p>\n<p>Your melee weapon that deals slashing damage and does not have the deadly trait gains the deadly d6 trait.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 4
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "choices": {
+                    "ownedItems": true,
+                    "predicate": [
+                        {
+                            "not": "item:trait:deadly"
+                        },
+                        "item:damage:type:slashing"
+                    ],
+                    "types": [
+                        "weapon"
+                    ]
+                },
+                "flag": "sharpenWeapon",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+            },
+            {
+                "definition": [
+                    "item:id:{item|flags.system.rulesSelections.sharpenWeapon}"
+                ],
+                "key": "AdjustStrike",
+                "mode": "add",
+                "property": "weapon-traits",
+                "value": "deadly-d6"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

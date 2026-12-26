@@ -1,0 +1,61 @@
+{
+    "_id": "F0dY9PZ2zSbdl4IW",
+    "img": "icons/commodities/tech/cog-gear-crank-steel.webp",
+    "name": "Effect: Burrow (Micro-cutters)",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.equipment.Item.Micro-cutters (Commercial)], @UUID[Compendium.sf2e.equipment.Item.Micro-cutters (Tactical)]</p>\n<p>You gain burrow Speed.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 5
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "key": "BaseSpeed",
+                "selector": "burrow",
+                "value": "@actor.flags.system.microCutters.burrowSpeed"
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "flags.system.microCutters.burrowSpeed",
+                "predicate": [
+                    "parent:origin:item:slug:micro-cutters-commercial"
+                ],
+                "value": 20
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "flags.system.microCutters.burrowSpeed",
+                "predicate": [
+                    "parent:origin:item:slug:micro-cutters-tactical"
+                ],
+                "value": 40
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
