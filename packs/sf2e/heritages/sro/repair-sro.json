@@ -23,37 +23,32 @@
                 "choices": [
                     {
                         "label": "PF2E.Skill.Computers",
-                        "value": "computers"
+                        "value": {
+                            "feat": "Compendium.sf2e.feats.Item.Phreaker",
+                            "skill": "computers"
+                        }
                     },
                     {
                         "label": "PF2E.Skill.Crafting",
-                        "value": "crafting"
+                        "value": {
+                            "feat": "Compendium.sf2e.feats.Item.Quick Repair",
+                            "skill": "crafting"
+                        }
                     }
                 ],
-                "flag": "repairSROSkill",
+                "flag": "repairSRO",
                 "key": "ChoiceSet",
-                "prompt": "PF2E.SpecificRule.Prompt.Skill",
-                "rollOption": "repair-SRO-skill"
+                "prompt": "PF2E.SpecificRule.Prompt.Skill"
             },
             {
                 "key": "ActiveEffectLike",
                 "mode": "upgrade",
-                "path": "system.skills.{item|flags.system.rulesSelections.repairSROSkill}.rank",
+                "path": "system.skills.{item|flags.system.rulesSelections.repairSRO.skill}.rank",
                 "value": 1
             },
             {
                 "key": "GrantItem",
-                "predicate": [
-                    "repair-SRO-skill:computers"
-                ],
-                "uuid": "Compendium.sf2e.feats.Item.Phreaker"
-            },
-            {
-                "key": "GrantItem",
-                "predicate": [
-                    "repair-SRO-skill:crafting"
-                ],
-                "uuid": "Compendium.sf2e.feats.Item.Quick Repair"
+                "uuid": "{item|flags.system.rulesSelections.repairSRO.feat}"
             }
         ],
         "traits": {
