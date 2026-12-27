@@ -38,19 +38,16 @@
         "rules": [
             {
                 "key": "FlatModifier",
-                "selector": [
-                    "initiative"
-                ],
-                "type": "item",
-                "value": 1
-            },
-            {
-                "key": "FlatModifier",
                 "predicate": [
                     {
-                        "lte": [
-                            "target:distance",
-                            60
+                        "or": [
+                            {
+                                "lte": [
+                                    "target:distance",
+                                    60
+                                ]
+                            },
+                            "check:type:initiative"
                         ]
                     }
                 ],
