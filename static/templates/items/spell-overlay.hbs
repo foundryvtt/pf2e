@@ -94,6 +94,22 @@
         </div>
     {{/if}}
 
+    {{#if (includes system "duration")}}
+        <div class="form-group duration">
+            <label class="short">
+                <a data-action="delete-overlay-property" data-property="duration"><i class="fa-solid fa-xmark"></i></a>
+                {{localize "PF2E.Time.Duration"}}
+            </label>
+            <div class="form-fields">
+                <input type="text" name="{{dataPath}}.duration.value" value="{{system.duration.value}}" />
+                <label class="sustained">
+                    {{localize "PF2E.Item.Spell.Sustained.Label"}}
+                    <input type="checkbox" name="{{dataPath}}.duration.sustained" {{checked system.duration.sustained}} />
+                </label>
+            </div>
+        </div>
+    {{/if}}
+
     {{#if (includes system "damage")}}
         <div class="damage-formulas">
             <h3>
