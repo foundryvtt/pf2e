@@ -78,9 +78,11 @@ function processDamageCategoryStacking(
         ...new StatisticModifier("persistent", groupedModifiers.persistent ?? [], options.test).modifiers,
     ];
     const allPersistent = base.length > 0 && base.every((b) => b.category === "persistent");
+    // Purely persistent damage gets no regular or precision damage added to it, but can still have splash
+    const excluded = [null, "precision"];
     return {
-        modifiers: allPersistent ? modifiers.filter((m) => m.category === "persistent") : modifiers,
-        dice: allPersistent ? dice.filter((d) => d.category === "persistent") : dice,
+        modifiers: allPersistent ? modifiers.filter((m) => !excluded.includes(m.category)) : modifiers,
+        dice: allPersistent ? dice.filter((d) => !excluded.includes(d.category)) : dice,
     };
 }
 
