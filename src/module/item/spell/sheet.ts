@@ -39,6 +39,7 @@ const spellOverridable: Partial<Record<keyof SpellSystemData, string>> = {
     area: "PF2E.Area.Label",
     range: "PF2E.TraitRange",
     damage: "PF2E.DamageLabel",
+    duration: "PF2E.Time.Duration",
 };
 
 export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
