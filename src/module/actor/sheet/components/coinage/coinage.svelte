@@ -147,6 +147,7 @@
         /* Core gives every dt a text shadow */
         dt {
             font-size: var(--font-size-11);
+            line-height: 1;
             font-weight: normal;
             text-shadow: none;
             text-transform: uppercase;
@@ -155,6 +156,7 @@
 
         dd {
             margin: 0;
+            line-height: var(--spacer-20);
             font-weight: bold;
             font-variant-numeric: tabular-nums;
         }

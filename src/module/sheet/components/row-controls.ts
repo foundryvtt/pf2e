@@ -12,9 +12,12 @@ interface RowControl {
 /** The small icon button used in list rows and beside compact headings */
 const SMALL_CONTROL_SIZE = "var(--spacer-20)";
 
+/** The gap between buttons, which a list can override */
+const CONTROL_GAP = "var(--row-control-gap, var(--spacer-2))";
+
 /** CSS width of a controls column holding at most `count` buttons, so lists size it without measuring */
 function rowControlsWidth(count: number): string {
-    return count > 0 ? `calc(${count} * ${SMALL_CONTROL_SIZE} + ${count - 1} * var(--spacer-2))` : "0px";
+    return count > 0 ? `calc(${count} * ${SMALL_CONTROL_SIZE} + ${count - 1} * ${CONTROL_GAP})` : "0px";
 }
 
 export { SMALL_CONTROL_SIZE, rowControlsWidth };

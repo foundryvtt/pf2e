@@ -22,7 +22,7 @@
 
     // Report this row's control-cell width so the list can size the shared controls column
     const reportWidth = reportControlsWidth();
-    const LOOK = { striped: true };
+    const LOOK = { striped: true, framed: true };
 
     function onDragStart(event: DragEvent): void {
         event.dataTransfer?.setData("text/plain", JSON.stringify({ type: "Item", uuid: spell.uuid }));
@@ -123,24 +123,7 @@
 <style>
     /* The li and row are ListRow's, so the spell list's look is keyed by this row's class */
     :global(li.spell-row) {
-        --list-row-padding-block: var(--spacer-4);
         --list-row-padding-inline: var(--spacer-8);
-
-        :global(.row-image) {
-            aspect-ratio: 1;
-            border-radius: 2px;
-            box-shadow:
-                0 0 0 1px var(--tertiary),
-                0 0 0 2px #9f725b,
-                inset 0 0 0.25rem rgba(0, 0, 0, 0.5);
-            height: auto;
-            min-height: 0;
-        }
-
-        :global(.row-image img),
-        :global(.row-image i) {
-            border-radius: 2px;
-        }
 
         :global(.name-button) {
             align-items: center;

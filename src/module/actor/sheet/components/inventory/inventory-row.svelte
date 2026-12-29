@@ -286,10 +286,8 @@
         opacity: 0.75;
     }
 
-    /* In the name button, at the size of the row's cells */
     .uses {
         margin-inline-start: auto;
-        font-size: var(--font-size-13);
     }
 
     .size {
@@ -319,7 +317,7 @@
         margin-inline-start: calc(var(--list-row-padding-inline-start) + var(--depth));
         padding-inline: var(--spacer-4);
         font-size: var(--font-size-11);
-        line-height: 1.5;
+        line-height: round(1.5em, 1px);
         color: var(--color-light-1);
         background: linear-gradient(
             to right,

@@ -75,7 +75,7 @@
 
 <style>
     .label-cell {
-        align-items: baseline;
+        align-self: stretch;
         display: flex;
         gap: var(--spacer-4);
 

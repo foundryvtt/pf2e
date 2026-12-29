@@ -72,6 +72,8 @@
 
     /* Rows are subgrids of this: name, buttons, frequency, controls */
     ul {
+        --list-row-image-size: var(--spacer-20);
+        --list-row-padding-inline-start: var(--spacer-6);
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto auto auto;
         column-gap: var(--spacer-8);

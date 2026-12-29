@@ -20,7 +20,7 @@
     aria-pressed={direction !== null}
     onclick={() => sort.cycle(column)}
 >
-    {@render children()}
+    <span class="text">{@render children()}</span>
     {#if direction}
         <i class="fa-solid {direction === 'ascending' ? 'fa-caret-up' : 'fa-caret-down'}" aria-hidden="true"></i>
         <!-- aria-pressed doesn't change between ascending and descending, so the direction is read out -->
@@ -36,6 +36,7 @@
     /* Keeps the header's type. Less end padding, since the glyph has its own whitespace */
     .sort-label {
         align-items: center;
+        align-self: stretch;
         display: inline-flex;
         font: inherit;
         gap: var(--spacer-2);
@@ -43,6 +44,15 @@
         min-height: 0;
         padding: 0;
         padding-inline: var(--spacer-4) var(--spacer-1);
+
+        /* Flat buttons take their parent's background on hover, which is the wrong color on a sticky header */
+        &:hover {
+            background: none;
+        }
+
+        .text {
+            text-box: trim-both cap alphabetic;
+        }
 
         /* A faded glyph marks a sortable but unsorted column */
         .sortable-hint {

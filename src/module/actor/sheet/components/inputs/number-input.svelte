@@ -30,6 +30,8 @@
         ...rest
     }: NumberInputProps = $props();
 
+    const uid = $props.id();
+
     const resolve = (raw: string): number => {
         const text = raw.trim();
         const parsed = parseInteger(text);
@@ -53,6 +55,7 @@
 
 {#if allowDelta}
     <input
+        id="{uid}-input"
         {...rest}
         class={[rest.class, { compact }]}
         type="text"
@@ -68,6 +71,7 @@
     />
 {:else}
     <input
+        id="{uid}-input"
         {...rest}
         class={[rest.class, { compact }]}
         type="number"

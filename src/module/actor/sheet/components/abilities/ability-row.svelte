@@ -14,7 +14,7 @@
 
     const { row, actions, draggable }: AbilityRowProps = $props();
     // Subgrid rows: the buttons and frequencies are auto-sized but line up across the section
-    const LOOK = { summary: "card", subgrid: true, ruled: true } as const;
+    const LOOK = { summary: "card", subgrid: true, ruled: true, framed: true } as const;
     const uid = $props.id();
 
     const label = (key: string) => `${_loc(key)}: ${row.name}`;

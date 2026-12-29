@@ -22,6 +22,8 @@
         subgrid?: boolean;
         /** A plain list, with dividers between rows and no side padding */
         ruled?: boolean;
+        /** Draw a frame around the images */
+        framed?: boolean;
     }
 
     /**
@@ -145,6 +147,7 @@
             "summary-card": look.summary === "card",
             subgrid: look.subgrid,
             ruled: look.ruled,
+            framed: look.framed,
             dragging,
         },
     ]}
@@ -236,6 +239,24 @@
             }
         }
 
+        /* The background keeps black action glyphs readable in dark mode. The padding is room for the frame, which is
+           drawn outside the image. */
+        &.framed {
+            --_padding-block: var(--list-row-padding-block, var(--spacer-4));
+
+            > .row > .name > :global(.row-image) {
+                border-radius: 2px;
+                background: var(--color-pf-tertiary);
+                box-shadow:
+                    var(--pf-shadow-frame-icon),
+                    inset 0 0 0.25rem rgb(0 0 0 / 0.5);
+            }
+
+            > .row > .name > :global(.row-image > *) {
+                border-radius: 2px;
+            }
+        }
+
         /* The row being dragged. Chrome doesn't repaint until the drag is underway, so hiding it would visibly
            linger while a late fade doesn't. */
         &.dragging {
@@ -275,6 +296,7 @@
 
         /* An open summary runs the row's width under a divider, indented with the row's nesting */
         > :global(.item-summary) {
+            font-size: var(--list-row-summary-size, inherit);
             margin-inline-start: var(--depth);
             border-block: 1px solid var(--table-header-border-color);
             padding: var(--spacer-8);
@@ -350,7 +372,7 @@
         padding-inline: var(--_padding-inline);
         /* A list can move the start edge alone, to sit its images against a frame */
         padding-inline-start: var(--list-row-padding-inline-start, var(--_padding-inline));
-        font-size: var(--font-size-13);
+        font-size: var(--list-row-font-size, var(--font-size-13));
 
         .subgrid > & {
             grid-template-columns: subgrid;
@@ -361,7 +383,7 @@
     .name {
         display: flex;
         align-items: center;
-        gap: var(--spacer-8);
+        gap: var(--list-row-name-gap, var(--spacer-8));
         min-width: 0;
         padding-inline-start: var(--depth);
 
@@ -387,6 +409,13 @@
         min-width: 0;
     }
 
+    /* Registered so it's computed in the name's font, for qualifiers in other fonts to use */
+    @property --name-descent {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 0px;
+    }
+
     /* Sized by its text rather than core's button height, so rows stay compact. Long names wrap rather than
        truncate: baseline keeps the qualifiers on the name's line, align-content centers that line in the button. */
     .name-button {
@@ -398,10 +427,19 @@
         align-content: center;
         gap: 0 var(--spacer-4);
         min-width: 0;
-        padding-block: var(--spacer-2);
-        padding-inline: 0;
-        font-size: var(--font-size-14);
+        padding: 0;
+        font-size: var(--list-row-name-size, var(--font-size-14));
+        /* Whole pixels, or headers further down land at a fraction of one and their text jumps on hover */
+        line-height: round(1.35em, 1px);
         text-align: start;
+        --name-descent: calc((1lh - 1cap) / 2);
+
+        /* Centers the name on its capitals in any font. The padding makes it a full line again. */
+        > :global(*) {
+            min-block-size: 1lh;
+            padding-block: calc(1lh - 1cap - var(--name-descent)) var(--name-descent);
+            text-box: trim-both cap alphabetic;
+        }
 
         > span:first-child {
             overflow-wrap: anywhere;
