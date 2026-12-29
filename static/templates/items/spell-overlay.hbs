@@ -102,10 +102,12 @@
             </label>
             <div class="form-fields">
                 <input type="text" name="{{dataPath}}.duration.value" value="{{system.duration.value}}" />
-                <label class="sustained">
-                    {{localize "PF2E.Item.Spell.Sustained.Label"}}
-                    <input type="checkbox" name="{{dataPath}}.duration.sustained" {{checked system.duration.sustained}} />
-                </label>
+                {{#unless @root.item.isRitual}}
+                    <label class="sustained">
+                        {{localize "PF2E.Item.Spell.Sustained.Label"}}
+                        <input type="checkbox" name="{{dataPath}}.duration.sustained" {{checked system.duration.sustained}} />
+                    </label>
+                {{/unless}}
             </div>
         </div>
     {{/if}}
