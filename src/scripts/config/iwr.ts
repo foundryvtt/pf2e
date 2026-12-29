@@ -10,6 +10,7 @@ const materialIWR = R.mapValues(
         "keep-stone",
         "sisterstone-dusk",
         "sisterstone-scarlet",
+        "sloughstone",
         "sovereign-steel",
         "warpglass",
     ]),
