@@ -168,16 +168,11 @@ class EarnIncomeDialog extends fa.api.HandlebarsApplicationMixin(fa.api.Applicat
         type IncomeEarnerLevel = keyof IncomeLevelMap;
         type IncomeForLevel = { failure: Coins; rewards: Record<OneToFour, Coins> };
 
-        const adjustSF2eCoins = (coins: Coins): Coins => {
-            if (SYSTEM_ID !== "sf2e") return coins;
-            return new Coins({ credits: Math.ceil(coins.copperValue / 10) });
-        };
-
         const incomeForLevel = (level: number): IncomeForLevel => {
             const income = EarnIncomeDialog.REWARDS_BY_LEVEL[Math.clamp(level, 0, 21) as IncomeEarnerLevel];
             return {
-                failure: adjustSF2eCoins(new Coins(income.failure)),
-                rewards: R.mapValues(income.rewards, adjustSF2eCoins),
+                failure: new Coins(income.failure).normalized(),
+                rewards: R.mapValues(income.rewards, (c) => c.normalized()),
             };
         };
 
