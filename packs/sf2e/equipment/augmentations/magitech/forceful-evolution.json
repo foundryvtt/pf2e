@@ -35,7 +35,36 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "choices": {
+                    "filter": [
+                        {
+                            "not": "item:slug:{actor|system.details.ancestry.trait}"
+                        }
+                    ],
+                    "itemType": "ancestry",
+                    "slugsAsValues": true
+                },
+                "flag": "forcefulEvolutionAncestry",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Ancestry"
+            },
+            {
+                "choices": {
+                    "filter": [
+                        "item:trait:{item|flags.system.rulesSelections.forcefulEvolutionAncestry}"
+                    ]
+                },
+                "flag": "forcefulEvolutionFeat",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.LevelOneAncestryFeat"
+            },
+            {
+                "key": "GrantItem",
+                "uuid": "{item|flags.system.rulesSelections.forcefulEvolutionFeat}"
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

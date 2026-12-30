@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>Bony fins are grafted to your arms, legs, or other appropriate appendages. These fins seamlessly fold alongside your natural appendages, though frilly \"old Golarion\" models still exist. You can deploy the fins with an Interact action, but you can't deploy or use them while you're wearing more than light armor, as they require enough space to unfold. While the fins are deployed and you aren't encumbered, you gain a swim Speed of 40 feet.</p>"
+            "value": "<p>Bony fins are grafted to your arms, legs, or other appropriate appendages. These fins seamlessly fold alongside your natural appendages, though frilly \"old Golarion\" models still exist. You can deploy the fins with an Interact action, but you can't deploy or use them while you're wearing more than light armor, as they require enough space to unfold. While the fins are deployed and you aren't @UUID[Compendium.sf2e.conditions.Item.Encumbered], you gain a swim Speed of 40 feet.</p>"
         },
         "hardness": 0,
         "hp": {
@@ -39,14 +39,15 @@
             {
                 "key": "BaseSpeed",
                 "predicate": [
-                    "fins"
+                    "fins-deployed"
                 ],
                 "selector": "swim",
                 "value": 40
             },
             {
                 "key": "RollOption",
-                "option": "fins",
+                "label": "SF2E.SpecificRule.Equipment.Fins.FinsDeployed",
+                "option": "fins-deployed",
                 "toggleable": true
             }
         ],
