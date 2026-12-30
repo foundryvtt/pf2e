@@ -25,6 +25,7 @@ const materialDamageEffects = R.pick(preciousMaterials, [
     "silver",
     "sisterstone-dusk",
     "sisterstone-scarlet",
+    "sloughstone",
     "sovereign-steel",
     "warpglass",
 ]);
