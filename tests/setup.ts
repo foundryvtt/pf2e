@@ -53,7 +53,18 @@ for (const [shorthand, namespace] of Object.entries(foundryNamespaces)) {
 }
 
 Object.assign(globalThis, {
-    CONFIG: { PF2E: { skills: {} } },
+    CONFIG: {
+        PF2E: {
+            skills: { arcana: {}, crafting: {}, nature: {} },
+            creatureIdentificationSkills: {
+                animal: ["nature"],
+                construct: ["arcana", "crafting"],
+                elemental: ["arcana", "nature"],
+                fey: ["nature"],
+                robot: ["computers", "crafting"],
+            },
+        },
+    },
     Actor: MockActor,
     Item: MockItem,
     Token: MockToken,

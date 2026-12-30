@@ -59,4 +59,8 @@ describe("test recall knowledge on creatures", () => {
             ],
         });
     });
+
+    test("creature has trait with unregistered identification skill", () => {
+        expect(creatureIdentificationDCs(createCreature(1, "common", ["robot"])).skills).toEqual(["crafting"]);
+    });
 });
