@@ -866,11 +866,38 @@
                 "damage": {},
                 "defense": null,
                 "description": {
-                    "value": "<p>You obscure the tracks you leave behind and make it harder for others to find you. The DC of checks to Track you gains a +4 status bonus or is equal to your spell DC, whichever results in a higher DC. You can benefit from only one pass without trace spell at a time.</p>\n<hr />\n<p><strong>Heightened (2nd)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (4th)</strong> The duration increases to 8 hours. The spell has a range of 20 feet and an area of a 20-foot-emanation, affecting up to 10 creatures of your choice within that area.</p>"
+                    "value": "<p>You obscure the tracks you leave behind and make it harder for others to find you. The DC of checks to @UUID[Compendium.pf2e.actionspf2e.Item.Track] you gains a +4 status bonus or is equal to your spell DC, whichever results in a higher DC. You can benefit from only one <em>pass without trace</em> spell at a time.</p><hr /><p><strong>Heightened (2nd)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (4th)</strong> The duration increases to 8 hours. The spell has a range of 20 feet and an area of a 20-foot-emanation, affecting up to 10 creatures of your choice within that area.</p>"
                 },
                 "duration": {
                     "sustained": false,
                     "value": "1 hour"
+                },
+                "heightening": {
+                    "levels": {
+                        "2": {
+                            "duration": {
+                                "sustained": false,
+                                "value": "8 hours"
+                            }
+                        },
+                        "4": {
+                            "area": {
+                                "type": "emanation",
+                                "value": 20
+                            },
+                            "duration": {
+                                "sustained": false,
+                                "value": "8 hours"
+                            },
+                            "range": {
+                                "value": "20 feet"
+                            },
+                            "target": {
+                                "value": "up to 10 creatures"
+                            }
+                        }
+                    },
+                    "type": "fixed"
                 },
                 "level": {
                     "value": 1
@@ -881,7 +908,7 @@
                 "publication": {
                     "license": "OGL",
                     "remaster": false,
-                    "title": ""
+                    "title": "Pathfinder Core Rulebook"
                 },
                 "range": {
                     "value": ""
