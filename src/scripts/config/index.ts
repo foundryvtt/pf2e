@@ -304,7 +304,7 @@ const creatureTypes = R.pick(creatureTraits, [
     "undead",
 ]);
 
-const creatureIdentificationSkills: Partial<Record<keyof typeof creatureTraits, string[]>> = {
+const creatureIdentificationSkills: Partial<Record<keyof typeof creatureTraits, SkillSlug[]>> = {
     aberration: ["occultism"],
     animal: ["nature"],
     astral: ["occultism"],

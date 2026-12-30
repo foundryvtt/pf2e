@@ -1,5 +1,7 @@
 import { ActorPF2e, NPCPF2e } from "@actor";
 import {
+    ActionCheckPreview,
+    ActionVariantCheckPreviewOptions,
     SingleCheckAction,
     SingleCheckActionUseOptions,
     SingleCheckActionVariant,
@@ -17,6 +19,25 @@ interface RecallKnowledgeActionUseOptions extends Partial<SingleCheckActionUseOp
 }
 
 class RecallKnowledgeActionVariant extends SingleCheckActionVariant {
+    override preview(options: Partial<ActionVariantCheckPreviewOptions> = {}): ActionCheckPreview[] {
+        const basePreviews = super.preview(options);
+
+        const actorSkills = options.actor?.skills;
+        if (!actorSkills) return basePreviews;
+
+        const lorePreviews = Object.values(actorSkills)
+            .filter((s) => s.lore)
+            .map((candidate) =>
+                this.toActionCheckPreview({
+                    actor: options.actor,
+                    rollOptions: this.rollOptions,
+                    slug: candidate.slug,
+                }),
+            )
+            .filter((preview): preview is ActionCheckPreview => !!preview);
+        return [...basePreviews, ...lorePreviews];
+    }
+
     override async use(options: RecallKnowledgeActionUseOptions): Promise<CheckResultCallback[]> {
         // ensure a statistic is provided
         if (!options?.statistic) {
