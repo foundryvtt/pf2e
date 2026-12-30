@@ -1036,6 +1036,8 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
         isDelta = false,
         isBar?: boolean,
     ): Promise<this> {
+        if (!Number.isFinite(value)) return this;
+
         const token = this.getActiveTokens(true, true).shift();
         const { hitPoints } = this;
         const isDamage = !!(
