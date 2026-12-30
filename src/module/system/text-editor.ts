@@ -488,7 +488,7 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
                     const text = statistic
                         ? _loc("PF2E.InlineAction.Check.StatisticVsDefense", {
                               defense,
-                              statistic: ActionMacroHelpers.getSimpleCheckLabel(statistic) || statistic,
+                              statistic: ActionMacroHelpers.getSimpleCheckLabel(statistic) ?? capitalizeSlug(statistic),
                           })
                         : _loc("PF2E.InlineAction.Check.VsDefense", { defense });
                     details.innerText = `(${text})`;
@@ -498,7 +498,9 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
                         dataset: { visibility },
                         children: [_loc("PF2E.InlineAction.Check.DC", { dc })],
                     });
-                    const end = statistic ? ` ${ActionMacroHelpers.getSimpleCheckLabel(statistic) || statistic})` : ")";
+                    const end = statistic
+                        ? ` ${ActionMacroHelpers.getSimpleCheckLabel(statistic) ?? capitalizeSlug(statistic)})`
+                        : ")";
                     details.append("(", span, end);
                 } else {
                     // <span data-visibility="...">(DC #)</span>
@@ -507,7 +509,7 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
                 }
             } else {
                 // (Statistic)
-                const text = ActionMacroHelpers.getSimpleCheckLabel(statistic) || statistic;
+                const text = ActionMacroHelpers.getSimpleCheckLabel(statistic) ?? capitalizeSlug(statistic);
                 details.innerText = `(${text})`;
             }
             element.appendChild(details);
@@ -666,15 +668,7 @@ class TextEditorPF2e extends foundry.applications.ux.TextEditor {
                 const saveName = _loc(CONFIG.PF2E.saves[params.type]);
                 return params.basic ? localize("BasicWithSave", { save: saveName }) : saveName;
             }
-            return (
-                ActionMacroHelpers.getSimpleCheckLabel(params.type) ??
-                params.type
-                    .split("-")
-                    .map((word) => {
-                        return word.slice(0, 1).toUpperCase() + word.slice(1);
-                    })
-                    .join(" ")
-            );
+            return ActionMacroHelpers.getSimpleCheckLabel(params.type) ?? capitalizeSlug(params.type);
         })();
         const createLabel = (content: string): HTMLSpanElement =>
             createHTMLElement("span", { classes: ["label"], innerHTML: content });
@@ -1039,6 +1033,15 @@ async function augmentInlineDamageRoll(
         console.error(`Failed to parse inline @Damage ${baseFormula}:`, ex);
         return null;
     }
+}
+
+function capitalizeSlug(slug: string): string {
+    return slug
+        .split("-")
+        .map((word) => {
+            return word.slice(0, 1).toLocaleUpperCase(game.i18n.lang) + word.slice(1);
+        })
+        .join(" ");
 }
 
 function resolveRollData(rollData: EnrichmentOptionsPF2e["rollData"] = {}): RollDataPF2e {
