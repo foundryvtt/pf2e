@@ -35,7 +35,35 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "allowCustom": true,
+                "choices": {
+                    "config": "specificLore",
+                    "predicate": [
+                        {
+                            "not": "memory-expansion:{choice|value}"
+                        }
+                    ]
+                },
+                "customSuffix": "lore",
+                "flag": "memoryExpansionLore",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.AdditionalLore.Prompt",
+                "rollOption": "memory-expansion"
+            },
+            {
+                "key": "ActiveEffectLike",
+                "merge": true,
+                "mode": "override",
+                "path": "system.skills.{item|flags.system.rulesSelections.memoryExpansionLore}",
+                "value": {
+                    "attribute": "int",
+                    "label": "{item|flags.system.rulesSelectionLabels.memoryExpansionLore}",
+                    "rank": 2
+                }
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

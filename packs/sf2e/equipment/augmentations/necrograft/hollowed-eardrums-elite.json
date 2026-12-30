@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>Your eardrums are filled with hollow, necrotic tissue that can open and close to protect you from loud sounds.</p>\n<p><strong>Activate—Seal Drums</strong> <span class=\"action-glyph\">1</span> For 1 minute, your eardrums seal, muffling the sounds around you. You gain resistance 15 to sonic damage and a +1 circumstance bonus to saving throws against auditory effects. You aren't clumsy while @UUID[Compendium.sf2e.conditions.Item.Untethered].</p>"
+            "value": "<p>Your eardrums are filled with hollow, necrotic tissue that can open and close to protect you from loud sounds.</p>\n<p><strong>Activate—Seal Drums</strong> <span class=\"action-glyph\">1</span></p>\n<p><strong>Effect</strong> For 1 minute, your eardrums seal, muffling the sounds around you. You gain resistance 15 to sonic damage and a +1 circumstance bonus to saving throws against auditory effects. You aren't @UUID[Compendium.sf2e.conditions.Item.Clumsy] while @UUID[Compendium.sf2e.conditions.Item.Untethered].</p>\n<p>@UUID[Compendium.sf2e.equipment-effects.Item.Effect: Seal Drums]</p>"
         },
         "hardness": 0,
         "hp": {
@@ -35,7 +35,16 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "actorFlag": true,
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "flags.system.sealDrums.resistance",
+                "priority": 53,
+                "value": 15
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",
