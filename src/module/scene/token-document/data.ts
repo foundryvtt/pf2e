@@ -1,4 +1,5 @@
 import type { DocumentFlags } from "@common/data/_module.d.mts";
+import type { ActorUUID } from "@common/documents/_module.d.mts";
 import type { ModelPropsFromSchema } from "@common/data/fields.d.mts";
 import type { TokenSchema } from "@common/documents/token.d.mts";
 import { TokenDocumentPF2e } from "./document.ts";
@@ -9,6 +10,8 @@ type TokenFlagsPF2e = DocumentFlags & {
         autoscale: boolean;
         /** Root token data, used for troops and in the future eidolons */
         troop?: TroopFlags;
+        /** The UUID of the actor a spawned token was copied from */
+        spawned?: ActorUUID;
     };
 };
 

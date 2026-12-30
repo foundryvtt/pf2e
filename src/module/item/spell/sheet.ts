@@ -1,6 +1,13 @@
 import type { ActorPF2e } from "@actor";
 import type { FormSelectOption } from "@client/applications/forms/fields.d.mts";
 import { ItemSheetDataPF2e, ItemSheetOptions, ItemSheetPF2e } from "@item/base/sheet/sheet.ts";
+import {
+    activateSummonListeners,
+    createSummonSheetData,
+    handleSummonDrop,
+    processSummonFormData,
+    type SummonCreatureSheetData,
+} from "@item/base/sheet/summon.ts";
 import type { EffectAreaShape } from "@item/types.ts";
 import { EFFECT_AREA_SHAPES } from "@item/values.ts";
 import type { OneToTen } from "@module/data.ts";
@@ -103,6 +110,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
 
         return {
             ...sheetData,
+            summonCreatures: createSummonSheetData(spell),
             areaShapes: R.mapToObj(EFFECT_AREA_SHAPES, (s) => [s, `PF2E.Area.Shape.${s}`]),
             itemType: createSpellRankLabel(this.item),
             variants,
@@ -153,6 +161,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
         for (const tags of htmlQueryAll<HTMLTagifyTagsElement>(html, "tagify-tags.spell-traits")) {
             tagify(tags, { whitelist: this.validTraits });
         }
+        activateSummonListeners(this.item, html);
 
         for (const anchor of htmlQueryAll(html, "a[data-action=add-damage-partial]")) {
             anchor.addEventListener("click", () => {
@@ -332,6 +341,8 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
             formData["system.area"] = null;
         }
 
+        processSummonFormData(this.item, formData);
+
         // Handle closing of override spell variant sheets
         if (this.item.original && this.item.appliedOverlays?.has("override") && !this.rendered) {
             await this.item.original.overlays.updateOverride(this.item as SpellPF2e<ActorPF2e>, formData);
@@ -350,6 +361,8 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
         event.preventDefault();
         const transferString = event.dataTransfer?.getData("text/plain");
         if (!transferString) return;
+
+        if (await handleSummonDrop(this.item, event)) return;
 
         const { action, data } = (JSON.parse(transferString) ?? {}) as { action?: string; data?: { sourceId: string } };
 
@@ -482,6 +495,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
 
 interface SpellSheetData extends ItemSheetDataPF2e<SpellPF2e> {
     isVariant: boolean;
+    summonCreatures: SummonCreatureSheetData[];
     variants: {
         name: string;
         variantId: string | null;

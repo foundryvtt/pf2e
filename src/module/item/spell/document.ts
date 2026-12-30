@@ -34,6 +34,7 @@ import {
 } from "@module/rules/helpers.ts";
 import { eventToRollParams } from "@module/sheet/helpers.ts";
 import type { RegionDocumentPF2e, TokenDocumentPF2e } from "@scene";
+import { describeSummon, prepareSummonData } from "@scene/summon.ts";
 import { CheckRoll } from "@system/check/index.ts";
 import { DamagePF2e } from "@system/damage/damage.ts";
 import { DamageModifierDialog } from "@system/damage/dialog.ts";
@@ -571,6 +572,8 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
             this.system.area = null;
         }
 
+        this.system.summon = prepareSummonData(this.system.summon);
+
         const traits = this.system.traits;
 
         if (this.isRitual) {
@@ -935,6 +938,7 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
             traits: spellTraits,
             rarity,
             area,
+            summonDetail: describeSummon(this),
             variants,
             isAura: this.system.traits.value.includes("aura"),
         });

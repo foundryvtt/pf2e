@@ -53,6 +53,7 @@ import {
     TokenDocumentPF2e,
 } from "@scene/index.ts";
 import { DifficultTerrainBehaviorType } from "@scene/region-behavior/difficult-terrain.ts";
+import { handleSpawnQuery, SPAWN_QUERY } from "@scene/spawn.ts";
 import { PrototypeTokenConfigPF2e } from "@scene/token-document/index.ts";
 import { monkeyPatchFoundry } from "@scripts/🐵🩹.ts";
 import { CheckRoll, StrikeAttackRoll } from "@system/check/roll.ts";
@@ -153,6 +154,7 @@ export class Load {
         Math.when = (condition, then) => (condition ? then : null);
 
         CONFIG.queries[`${SYSTEM_ID}.trade`] = TradeDialog.handleQuery;
+        CONFIG.queries[SPAWN_QUERY] = handleSpawnQuery;
 
         // Mystery Man but with a drop shadow
         Actor.DEFAULT_ICON = `systems/${SYSTEM_ID}/icons/default-icons/mystery-man.svg`;

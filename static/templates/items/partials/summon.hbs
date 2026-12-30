@@ -1,0 +1,54 @@
+<fieldset class="summon">
+    <legend>{{localize "PF2E.Summon.Label"}}</legend>
+
+    <div class="form-group" data-drop-zone="summon-creature">
+        <label>{{localize "PF2E.Summon.Sheet.Creatures"}}</label>
+        <div class="drop-zones">
+            {{#each summonCreatures as |creature|}}
+                <div class="drop-zone" data-can-drop="true">
+                    <a class="content-link" data-tooltip="CONTROLS.CommonOpenSheet" data-link data-uuid="{{creature.uuid}}">
+                        <img src="{{creature.img}}" />
+                        <span class="name">{{creature.name}}</span>
+                    </a>
+                    <a class="delete" data-action="delete-summon-creature" data-uuid="{{creature.uuid}}" data-tooltip="PF2E.Summon.Sheet.Remove"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            {{/each}}
+            <div class="drop-zone empty" data-can-drop="true">
+                <picture class="icon-placeholder"></picture>
+                <span class="name">{{localize "PF2E.Summon.Sheet.Drop"}}</span>
+            </div>
+        </div>
+    </div>
+
+    {{#unless summonCreatures}}
+        <div class="form-group">
+            <label>{{localize "PF2E.Summon.Sheet.Traits"}}</label>
+            <tagify-tags class="tags paizo-style" name="system.summon.traits" value="{{json source.system.summon.traits}}" />
+        </div>
+
+        <div class="form-group">
+            <label for="{{fieldIdPrefix}}summon-max-level">{{localize "PF2E.Summon.Sheet.MaxLevel"}}</label>
+            <input id="{{fieldIdPrefix}}summon-max-level" type="text" name="system.summon.maxLevel" value="{{source.system.summon.maxLevel}}" placeholder="{{localize "PF2E.Summon.Sheet.MaxLevelPlaceholder"}}" />
+        </div>
+    {{/unless}}
+
+    <div class="form-group">
+        <label for="{{fieldIdPrefix}}summon-count">{{localize "PF2E.Summon.Sheet.Count"}}</label>
+        <input id="{{fieldIdPrefix}}summon-count" type="number" name="system.summon.count" value="{{source.system.summon.count}}" min="1" step="1" placeholder="1" />
+    </div>
+
+    {{! Spells have their own duration }}
+    {{#unless (eq item.type "spell")}}
+        <div class="form-group">
+            <label for="{{fieldIdPrefix}}summon-duration">{{localize "PF2E.Time.Duration"}}</label>
+            <div class="form-fields">
+                <input id="{{fieldIdPrefix}}summon-duration" type="number" name="system.summon.duration.value" value="{{source.system.summon.duration.value}}" min="1" step="1" />
+                <select name="system.summon.duration.unit" aria-label="{{localize "PF2E.Summon.Sheet.DurationUnit"}}">
+                    {{selectOptions summonTimeUnits selected=source.system.summon.duration.unit localize=true}}
+                </select>
+                <label for="{{fieldIdPrefix}}summon-sustained">{{localize "PF2E.Item.Spell.Sustained.Label"}}</label>
+                <input id="{{fieldIdPrefix}}summon-sustained" type="checkbox" name="system.summon.duration.sustained" {{checked source.system.summon.duration.sustained}} />
+            </div>
+        </div>
+    {{/unless}}
+</fieldset>

@@ -2,7 +2,7 @@ import type { Language, SenseAcuity, SenseType } from "@actor/creature/types.ts"
 import type { AttributeString, SaveType } from "@actor/types.ts";
 import type { ItemUUID } from "@client/documents/_module.d.mts";
 import type { SourceFromDataField } from "@common/data/fields.d.mts";
-import { FrequencyField, SelfEffectReference } from "@item/ability/index.ts";
+import { FrequencyField, SelfEffectReference, SummonField } from "@item/ability/index.ts";
 import { AbilityTraitToggles } from "@item/ability/trait-toggles.ts";
 import type { ArmorCategory } from "@item/armor/types.ts";
 import { ItemSystemModel, ItemSystemSchema } from "@item/base/data/model.ts";
@@ -17,6 +17,7 @@ import type { ClassTrait } from "@item/class/types.ts";
 import type { WeaponCategory } from "@item/weapon/types.ts";
 import type { OneToFour, OneToThree } from "@module/data.ts";
 import { RarityField } from "@module/model.ts";
+import { prepareSummonData, type SummonData } from "@scene/summon.ts";
 import { LaxArrayField, RecordField, SlugField } from "@system/schema-data-fields.ts";
 import type { FeatPF2e } from "./document.ts";
 import type { FeatOrFeatureCategory, FeatTrait } from "./types.ts";
@@ -32,6 +33,8 @@ class FeatSystemData extends ItemSystemModel<FeatPF2e, FeatSystemSchema> {
     declare frequency: Frequency | null;
 
     declare selfEffect: SelfEffectReference | null;
+
+    declare summon: SummonData | null;
 
     declare subfeatures: FeatSubfeatures;
 
@@ -213,6 +216,7 @@ class FeatSystemData extends ItemSystemModel<FeatPF2e, FeatSystemSchema> {
                 },
                 { required: false, nullable: true, initial: undefined },
             ),
+            summon: new SummonField(),
             location: new fields.StringField({ required: true, nullable: true, blank: false, initial: null }),
         };
     }
@@ -224,6 +228,7 @@ class FeatSystemData extends ItemSystemModel<FeatPF2e, FeatSystemSchema> {
 
         this.frequency ??= null;
         this.selfEffect ??= null;
+        this.summon = prepareSummonData(this.summon);
         if (this.actor && this.frequency) this.frequency.value ??= this.frequency.max;
 
         this.traits.toggles ??= new AbilityTraitToggles({}, { parent: this });
@@ -319,6 +324,7 @@ type FeatSystemSchema = Omit<ItemSystemSchema, "traits"> & {
         true,
         false
     >;
+    summon: SummonField;
 };
 
 type SensesField = RecordField<

@@ -1,5 +1,7 @@
-import type { ItemUUID } from "@client/documents/_module.d.mts";
+import type { ActorUUID, ItemUUID } from "@client/documents/_module.d.mts";
 import type { ImageFilePath } from "@common/constants.d.mts";
+import type { TimeUnit } from "@item/abstract-effect/types.ts";
+import { EFFECT_TIME_UNITS } from "@item/abstract-effect/values.ts";
 import { ItemSystemModel, ItemSystemSchema } from "@item/base/data/model.ts";
 import type {
     ActionType,
@@ -10,6 +12,7 @@ import type {
     ItemSystemSource,
 } from "@item/base/data/system.ts";
 import type { OneToThree } from "@module/data.ts";
+import { prepareSummonData, type SummonData, type SummonDuration } from "@scene/summon.ts";
 import { LaxArrayField, SlugField } from "@system/schema-data-fields.ts";
 import type { AbilityItemPF2e } from "./document.ts";
 import { AbilityTraitToggles } from "./trait-toggles.ts";
@@ -49,6 +52,62 @@ class FrequencyField extends fields.SchemaField<FrequencySchema, FrequencySource
     }
 }
 
+/** What an action or feat summons. `prepareSummonData` narrows this to either creatures or traits. */
+class SummonField extends fields.SchemaField<SummonSchema, SummonSource, SummonData, false, true, false> {
+    constructor() {
+        super(
+            {
+                uuids: new fields.ArrayField(
+                    new fields.DocumentUUIDField({
+                        required: true,
+                        nullable: false,
+                        type: "Actor",
+                        initial: undefined,
+                    }),
+                    { required: false, initial: undefined },
+                ),
+                traits: new fields.ArrayField(
+                    new SlugField({ required: true, nullable: false, blank: false, initial: undefined }),
+                    { required: false, initial: undefined },
+                ),
+                maxLevel: new fields.StringField({
+                    required: false,
+                    nullable: false,
+                    blank: false,
+                    initial: undefined,
+                }),
+                count: new fields.NumberField({
+                    required: true,
+                    nullable: false,
+                    integer: true,
+                    positive: true,
+                    initial: 1,
+                }),
+                duration: new fields.SchemaField(
+                    {
+                        value: new fields.NumberField({
+                            required: true,
+                            nullable: false,
+                            integer: true,
+                            positive: true,
+                            initial: 1,
+                        }),
+                        unit: new fields.StringField({
+                            required: true,
+                            nullable: false,
+                            choices: EFFECT_TIME_UNITS,
+                            initial: "minutes",
+                        }),
+                        sustained: new fields.BooleanField(),
+                    },
+                    { required: false, initial: undefined },
+                ),
+            },
+            { required: false, nullable: true, initial: undefined },
+        );
+    }
+}
+
 class AbilitySystemData extends ItemSystemModel<AbilityItemPF2e, AbilitySystemSchema> {
     static override LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "PF2E.Item.Ability"];
 
@@ -57,6 +116,8 @@ class AbilitySystemData extends ItemSystemModel<AbilityItemPF2e, AbilitySystemSc
     declare frequency: Frequency | null;
 
     declare selfEffect: SelfEffectReference | null;
+
+    declare summon: SummonData | null;
 
     declare deathNote: boolean;
 
@@ -111,6 +172,7 @@ class AbilitySystemData extends ItemSystemModel<AbilityItemPF2e, AbilitySystemSc
                 },
                 { required: false, nullable: true, initial: undefined },
             ),
+            summon: new SummonField(),
         };
     }
 
@@ -124,10 +186,12 @@ class AbilitySystemData extends ItemSystemModel<AbilityItemPF2e, AbilitySystemSc
             this.frequency.value ??= this.frequency.max;
         }
 
-        // Self effects are only usable with actions
+        // Self effects and summoning are only usable with actions
         this.selfEffect ??= null;
+        this.summon = prepareSummonData(this.summon);
         if (this.actionType.value === "passive") {
             this.selfEffect = null;
+            this.summon = null;
         }
 
         this.traits.toggles ??= new AbilityTraitToggles(this.traits.toggles ?? {}, { parent: this });
@@ -177,7 +241,42 @@ type AbilitySystemSchema = Omit<ItemSystemSchema, "traits"> & {
         true,
         false
     >;
+    summon: SummonField;
 };
+
+type SummonSchema = {
+    uuids: fields.ArrayField<
+        fields.DocumentUUIDField<ActorUUID, true, false, false>,
+        ActorUUID[],
+        ActorUUID[],
+        false,
+        false,
+        false
+    >;
+    traits: fields.ArrayField<SlugField<true, false, false>, string[], string[], false, false, false>;
+    maxLevel: fields.StringField<string, string, false, false, false>;
+    count: fields.NumberField<number, number, true, false, true>;
+    duration: fields.SchemaField<
+        {
+            value: fields.NumberField<number, number, true, false, true>;
+            unit: fields.StringField<TimeUnit, TimeUnit, true, false, true>;
+            sustained: fields.BooleanField;
+        },
+        SummonDuration,
+        SummonDuration,
+        false,
+        false,
+        false
+    >;
+};
+
+interface SummonSource {
+    uuids: ActorUUID[] | undefined;
+    traits: string[] | undefined;
+    maxLevel: string | undefined;
+    count: number;
+    duration: SummonDuration | undefined;
+}
 
 type FrequencySchema = {
     value: fields.NumberField<number, number, false, false, false>;
@@ -203,5 +302,5 @@ interface SelfEffectReference extends SelfEffectReferenceSource {
     img?: Maybe<ImageFilePath>;
 }
 
-export { AbilitySystemData, FrequencyField };
+export { AbilitySystemData, FrequencyField, SummonField };
 export type { AbilitySource, AbilitySystemSchema, AbilitySystemSource, SelfEffectReference, SelfEffectReferenceSource };

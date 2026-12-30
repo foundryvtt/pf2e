@@ -2,6 +2,7 @@ import type { SaveType } from "@actor/types.ts";
 import type { BaseItemSourcePF2e, ItemSystemData, ItemSystemSource, ItemTraits } from "@item/base/data/system.ts";
 import type { EffectAreaShape } from "@item/types.ts";
 import type { OneToTen, ValueAndMax, ZeroToThree } from "@module/data.ts";
+import type { SummonData } from "@scene/summon.ts";
 import type { DamageCategoryUnique, DamageKind, DamageType, MaterialDamageEffect } from "@system/damage/index.ts";
 import type { MagicTradition, SpellTrait } from "./types.ts";
 
@@ -18,6 +19,7 @@ interface SpellSystemSource extends ItemSystemSource {
         value: string;
     };
     area: SpellArea | null;
+    summon?: SummonData | null;
     time: {
         value: string;
     };
@@ -102,11 +104,12 @@ interface SpellOverlayOverride {
 }
 
 interface SpellSystemData
-    extends Omit<SpellSystemSource, "damage" | "description">, Omit<ItemSystemData, "level" | "traits"> {
+    extends Omit<SpellSystemSource, "damage" | "description" | "summon">, Omit<ItemSystemData, "level" | "traits"> {
     /** Time and resources consumed in the casting of this spell */
     cast: SpellCastData;
     damage: Record<string, SpellDamage>;
     defense: SpellDefenseData | null;
+    summon: SummonData | null;
 }
 
 interface SpellCastData {

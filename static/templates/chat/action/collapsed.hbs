@@ -20,7 +20,7 @@
     {{/if}}
 </div>
 
-{{#if (or selfEffect craftedItem activate)}}
+{{#if (or selfEffect craftedItem activate data.summonDetail)}}
     <div class="message-buttons">
         {{#if craftedItem}}
             <div class="crafted-item">
@@ -31,6 +31,9 @@
             <button type="button" data-action="applyEffect" data-targets="{{actor.uuid}}" data-visibility="owner">
                 {{localize "PF2E.Action.ApplyEffect"}}
             </button>
+        {{/if}}
+        {{#if data.summonDetail}}
+            {{> (resolvePath "templates/chat/action/summon-button.hbs") detail=data.summonDetail}}
         {{/if}}
         {{#if activate}}
             <button type="button" data-action="activate" data-uuid="{{activate.uuid}}" data-visibility="owner">

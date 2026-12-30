@@ -27,12 +27,12 @@ class UserConfigPF2e extends fa.sheets.UserConfig<UserPF2e> {
     override async _prepareContext(options: fa.api.DocumentSheetRenderOptions): Promise<UserConfigRenderContextPF2e> {
         const context = await super._prepareContext(options);
         const createCharacterWidget = context.characterWidget;
-        // Remove party actors from the selection
+        // Remove party actors and the spawn host from the selection
         const createAdjustedCharacterWidget = (...args: unknown[]): HTMLDivElement => {
             const widget = createCharacterWidget(...args);
             for (const option of widget.querySelectorAll("option")) {
                 const actor = game.actors.get(option.value);
-                if (actor?.isOfType("party")) {
+                if (actor?.isOfType("party") || actor?.id === CONFIG.PF2E.spawnHostId) {
                     option.remove();
                 }
             }
