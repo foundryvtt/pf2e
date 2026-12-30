@@ -53,7 +53,14 @@ for (const [shorthand, namespace] of Object.entries(foundryNamespaces)) {
 }
 
 Object.assign(globalThis, {
-    CONFIG: { PF2E: { skills: {} } },
+    CONFIG: {
+        PF2E: {
+            skills: {},
+            damageTypes: new Proxy({}, { get: (_target, type) => String(type), has: () => true }),
+            immunityTypes: new Proxy({}, { get: (_target, type) => String(type) }),
+            resistanceTypes: new Proxy({}, { get: (_target, type) => String(type) }),
+        },
+    },
     Actor: MockActor,
     Item: MockItem,
     Token: MockToken,
