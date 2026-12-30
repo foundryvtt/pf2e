@@ -12,11 +12,28 @@
         "damage": {},
         "defense": null,
         "description": {
-            "value": "<p>You manipulate the fundamental forces of gravity to lock an item in place. The object remains in the exact spot where you released it, even floating in the air, until the spell ends or the item is broken. A creature can Interact with the object to move it up to 10 feet by succeeding at an Athletics check equal to your spell DC (up to 20 feet on a critical success). After the item is moved, the spell's effects resume. You can Dismiss this spell.</p><hr /><p><strong>Heightened (5th)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (7th)</strong> The duration is unlimited.</p>"
+            "value": "<p>You manipulate the fundamental forces of gravity to lock an item in place. The object remains in the exact spot where you released it, even floating in the air, until the spell ends or the item is broken. A creature can Interact with the object to move it up to 10 feet by succeeding at an @Check[athletics|against:spell|rollerRole:target] check equal to your spell DC (up to 20 feet on a critical success). After the item is moved, the spell's effects resume. You can Dismiss this spell.</p><hr /><p><strong>Heightened (5th)</strong> The duration increases to 8 hours.</p>\n<p><strong>Heightened (7th)</strong> The duration is unlimited.</p>"
         },
         "duration": {
             "sustained": false,
             "value": "1 minute"
+        },
+        "heightening": {
+            "levels": {
+                "5": {
+                    "duration": {
+                        "sustained": false,
+                        "value": "8 hours"
+                    }
+                },
+                "7": {
+                    "duration": {
+                        "sustained": false,
+                        "value": "unlimited"
+                    }
+                }
+            },
+            "type": "fixed"
         },
         "level": {
             "value": 3
