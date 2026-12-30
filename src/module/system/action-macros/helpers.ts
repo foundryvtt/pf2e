@@ -377,7 +377,8 @@ class ActionMacroHelpers {
             default: {
                 const saves: Record<string, string> = CONFIG.PF2E.saves;
                 const skills: Record<string, { label: string }> = CONFIG.PF2E.skills;
-                const label = saves[slug] ?? skills[slug]?.label;
+                const lores = CONFIG.PF2E.specificLore;
+                const label = saves[slug] ?? skills[slug]?.label ?? lores[slug];
                 return label ? _loc(label) : null;
             }
         }
