@@ -232,10 +232,8 @@ class SingleCheckActionVariant extends BaseActionVariant {
                 return { label: statistic.label, modifier: modifier.totalModifier, slug: args.slug };
             }
         } else {
-            if (args.slug in CONFIG.PF2E.saves || args.slug in CONFIG.PF2E.skills) {
-                const label = ActionMacroHelpers.getSimpleCheckLabel(args.slug) ?? _loc(args.slug);
-                return { label, slug: args.slug };
-            }
+            const label = ActionMacroHelpers.getSimpleCheckLabel(args.slug);
+            if (label) return { label, slug: args.slug };
         }
         return null;
     }
