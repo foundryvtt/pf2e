@@ -225,6 +225,7 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
         options.isUndeadNPC === true ||
         (options.thresholds !== null && options.thresholds !== undefined) ||
         (hasShield && !isCharacter);
+    const healing = { critical: null, label: "healing", predicate: { test: () => true } };
     const actor = {
         attributes: {
             hp: { sp: options.sp ?? null },
@@ -251,7 +252,18 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
         modeOfBeing: options.isUndeadNPC ? "undead" : "living",
         isAffectedBy: prepared?.isAffectedBy ?? (() => true),
         isDead: false,
-        synthetics: { damageDice: {} },
+        synthetics: {
+            damageDice: {
+                "healing-received": options.diceAdjustment
+                    ? [{ ...healing, diceNumber: options.diceAdjustment, dieSize: "" }]
+                    : [],
+            },
+            modifiers: {
+                "healing-received": options.modifierAdjustment
+                    ? [{ ...healing, enabled: true, modifier: options.modifierAdjustment }]
+                    : [],
+            },
+        },
         system: { attributes: { hp: { thresholds: options.thresholds ?? null } } },
     } as unknown as ActorPF2e;
     const damage: ApplyDamageParams["damage"] =
@@ -291,11 +303,8 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
     const variants = game.pf2e.settings.variants;
     const previousStamina = variants.stamina;
     const previousIWR = game.pf2e.settings.iwr;
-    const healingGlobals = globalThis as { pf2eTestHealingDice?: number; pf2eTestHealingModifier?: number };
     variants.stamina = options.staminaVariant ?? false;
     game.pf2e.settings.iwr = true;
-    healingGlobals.pf2eTestHealingDice = options.diceAdjustment ?? 0;
-    healingGlobals.pf2eTestHealingModifier = options.modifierAdjustment ?? 0;
     const applied = await calculateAppliedDamage(actor, {
         breakdown: [],
         damage,
@@ -309,8 +318,6 @@ async function calculate(options: CalculateOptions): Promise<AppliedDamage> {
     }).finally(() => {
         variants.stamina = previousStamina;
         game.pf2e.settings.iwr = previousIWR;
-        healingGlobals.pf2eTestHealingDice = 0;
-        healingGlobals.pf2eTestHealingModifier = 0;
     });
     if (!applied) throw new Error("Mock actor has no hit points.");
     return applied;

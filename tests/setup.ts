@@ -65,15 +65,7 @@ Object.assign(globalThis, {
     Item: MockItem,
     Token: MockToken,
     FormApplication: class {},
-    Roll: class {
-        total = 0;
-        async evaluate() {
-            this.total = (globalThis as { pf2eTestHealingDice?: number }).pf2eTestHealingDice ?? 0;
-            return this;
-        }
-        async toMessage() {}
-    },
-    ChatMessage: { getSpeaker: () => ({}) },
+    Roll: class {},
     Application: class {},
     Hooks: class {
         static on(..._args: unknown[]) {}
