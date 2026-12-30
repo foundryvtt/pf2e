@@ -129,7 +129,6 @@
 
         .gm-notes {
             background-color: var(--visibility-gm-bg);
-            color: var(--color-text-dark-0);
             border: 1px dotted rgba(75, 74, 68, 0.5);
             padding: 0 0.25em;
             flex: 0 0 auto;
