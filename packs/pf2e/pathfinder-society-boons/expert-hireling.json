@@ -28,7 +28,21 @@
             "remaster": false,
             "title": ""
         },
-        "rules": [],
+        "rules": [
+            {
+                "key": "AdjustModifier",
+                "selector": "skill-check",
+                "predicate": [
+                    {
+                        "not": "feature:master-hireling"
+                    },
+                    "bonus:slug:pfs-hireling"
+                ],
+                "mode": "override",
+                "value": "4 + @actor.level",
+                "relabel": "Expert Hireling"
+            }
+        ],
         "traits": {
             "rarity": "common",
             "value": []

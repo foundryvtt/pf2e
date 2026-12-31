@@ -11,7 +11,7 @@
         },
         "category": "pfsboon",
         "description": {
-            "value": "<p><strong>Cost</strong>: 0 AcP</p><hr /><p>When you gain this boon, select one Hireling boon you possess. The selected ally adds a second Lore skill to the list of skill checks they can attempt. In addition, select one skill feat whose prerequisite is being trained in one of the hireling's selected skills. The hireling gains the benefits of that skill feat when attempting skill checks.</p><hr /><p><strong>Special</strong>: You can apply this boon multiple times to the same character. Each time you purchase this boon, you must apply its benefits to a different Hireling boon.</p>"
+            "value": "<p><strong>Cost</strong>: 0 AcP</p><hr /><p>When you gain this boon, select one Hireling boon you possess. The selected ally's proficiency for their selected skills improves to master, and their modifier to skill checks increases to 6 + your level.</p><hr /><p><strong>Special</strong>: You can purchase this boon multiple times. Each time you purchase this boon, you must apply its benefits to a different Hireling boon.</p>"
         },
         "level": {
             "value": 0
@@ -28,7 +28,18 @@
             "remaster": false,
             "title": ""
         },
-        "rules": [],
+        "rules": [
+            {
+                "key": "AdjustModifier",
+                "selector": "skill-check",
+                "predicate": [
+                    "bonus:slug:pfs-hireling"
+                ],
+                "mode": "override",
+                "value": "6 + @actor.level",
+                "relabel": "Master Hireling"
+            }
+        ],
         "traits": {
             "rarity": "common",
             "value": []
