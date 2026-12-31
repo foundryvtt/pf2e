@@ -43,6 +43,8 @@
 
     /* The rows' template: name, then the shared controls column */
     ul {
+        --list-row-image-size: var(--spacer-20);
+        --list-row-padding-inline-start: var(--spacer-6);
         --list-columns: minmax(0, 1fr) var(--controls-width);
         margin: 0;
         padding: 0;

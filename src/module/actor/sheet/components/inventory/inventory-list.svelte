@@ -201,8 +201,9 @@
 
 <style>
     .inventory-list {
-        /* The section frames' corners. The frame's bottom cap is this tall too. */
         --frame-radius: 4px;
+        --row-control-gap: 0px;
+        --row-control-icon-size: var(--font-size-12);
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -230,9 +231,28 @@
         flex: 0 1 auto;
         min-height: 0;
         overflow-y: auto;
-        /* Room for focus rings at the edges, which the scroll box would clip. The content stays aligned. */
-        margin-inline: calc(-1 * var(--spacer-4));
-        padding-inline: var(--spacer-4);
+        /* Space before the scrollbar */
+        margin-inline-end: calc(-1 * var(--spacer-4));
+        padding-inline-end: var(--spacer-4);
+        /* Keeps a stuck header's top line a pixel off the clipping edge, or it can disappear when zoomed */
+        margin-block-start: -1px;
+        padding-block-start: 1px;
+        /* Rounds the top corners like a stuck header's, so rows don't show past them. Clockwise from the bottom left,
+           with a step up at the end to leave the scrollbar whole. */
+        --corner: calc(var(--frame-radius) + 1px);
+        --scrollbar: calc(100% - var(--scrollbar-size, 0px));
+        --end: calc(var(--scrollbar) - var(--spacer-4));
+        clip-path: shape(
+            from 0 100%,
+            vline to var(--corner),
+            arc to var(--corner) 0.5px of var(--corner) cw,
+            hline to calc(var(--end) - var(--corner)),
+            arc to var(--end) var(--corner) of var(--corner) cw,
+            hline to var(--scrollbar),
+            vline to 0,
+            hline to 100%,
+            vline to 100%
+        );
 
         > section + section {
             margin-block-start: var(--spacer-8);
@@ -241,78 +261,63 @@
 
     /* Name, value, quantity, bulk, controls: the template the rows and the shared header read */
     section {
-        --list-columns: minmax(0, 1fr) 5rem 4rem 3rem var(--controls-width);
-        --list-header-padding-block: 1px;
+        --list-columns: minmax(0, 1fr) 4.5rem 4rem 2.75rem var(--controls-width);
+        --list-row-image-size: 1.375rem;
+        --list-row-name-gap: var(--spacer-6);
+        --list-row-summary-size: var(--font-size-12);
+        --list-header-padding-block: 0px;
+        /* The rows' padding, minus the header's border */
+        --list-header-padding-inline: calc(var(--spacer-4) - 1px);
         --list-row-padding-inline-start: 0px;
         --list-row-padding-block: 0px;
+        --list-row-font-size: var(--font-size-12);
+        --list-row-name-size: var(--font-size-12);
         /* V1's indent for container contents and attachments */
         --list-row-indent: var(--spacer-10);
         color: var(--color-text-primary);
 
         &.no-value {
-            --list-columns: minmax(0, 1fr) 4rem 3rem var(--controls-width);
+            --list-columns: minmax(0, 1fr) 4rem 2.75rem var(--controls-width);
         }
 
-        /* Framed like a core table; clip keeps the header and stripes inside the rounded corners. The header owns the
-           frame's top, so a stuck header keeps its rounded corners. Its square box is filled with the window
-           background, which covers the rows and the side lines in the corners once it's stuck. The bottom corners are
-           drawn over the header, so a header pushed to the section's end still meets the rounded corners. */
+        /* The header and the list have separate borders, so the header can slide over the list */
+        > :global(.list-header) {
+            min-height: 1.625rem;
+            border: 1px solid var(--table-header-border-color);
+        }
+
+        /* The padding keeps the bottom line of a header pushed to the end from being clipped when zoomed */
         &:not(.empty) {
-            position: relative;
-            border-radius: var(--frame-radius);
+            margin-block-end: -1px;
+            border-radius: var(--frame-radius) var(--frame-radius) 0 0;
+            padding-block-end: 1px;
             overflow: clip;
-
-            &::before,
-            &::after {
-                content: "";
-                position: absolute;
-                border: 1px solid var(--table-header-border-color);
-                pointer-events: none;
-            }
-
-            /* Sides, under the header */
-            &::before {
-                inset: 0;
-                border-block: none;
-                z-index: 1;
-            }
-
-            /* Bottom edge and corners, over it */
-            &::after {
-                inset: auto 0 0;
-                block-size: var(--frame-radius);
-                border-block-start: none;
-                border-radius: 0 0 var(--frame-radius) var(--frame-radius);
-                z-index: 3;
-            }
-
-            > :global(.list-header.sticky) {
-                box-shadow: none;
-                z-index: 2;
-            }
-
-            > :global(.list-header.sticky)::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                z-index: -1;
-                background: var(--table-header-bg-color);
-                border: 1px solid var(--table-header-border-color);
-                border-block-end: none;
-                border-radius: var(--frame-radius) var(--frame-radius) 0 0;
-                pointer-events: none;
-            }
         }
 
-        /* An empty section has a real border, so the header gives up 1px of padding on each side to match the
-           others' size and alignment. */
+        /* Square under its rounded border, so rows don't show in the corners while it's stuck. The outer shadow covers
+           the rows just above it. */
+        > :global(.list-header.sticky) {
+            --list-header-inset: 0px;
+            border-color: transparent;
+            box-shadow:
+                inset 0 0 0 100vmax var(--table-header-bg-color, transparent),
+                0 -2px 0 var(--table-header-border-color);
+        }
+
+        > :global(.list-header.sticky)::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border: 1px solid var(--table-header-border-color);
+            border-radius: var(--frame-radius) var(--frame-radius) 0 0;
+            pointer-events: none;
+        }
+
         &.empty {
             --list-columns: minmax(0, 1fr) var(--controls-width);
-            --list-header-padding-block: 0px;
-            --list-header-padding-inline: calc(var(--spacer-4) - 1px);
 
             > :global(.list-header) {
-                border-block-end: none;
+                border-radius: var(--frame-radius);
                 background: var(--table-header-bg-color);
             }
 
@@ -320,6 +325,7 @@
             .section-label {
                 padding-inline-start: var(--spacer-4);
                 color: var(--color-text-secondary);
+                text-box: trim-both cap alphabetic;
             }
         }
     }
@@ -333,7 +339,8 @@
     /* Truncates rather than running under the column labels, with room for the sort button's focus ring */
     .label-cell {
         display: flex;
-        align-items: baseline;
+        align-items: center;
+        align-self: stretch;
         gap: var(--spacer-8);
         min-width: 0;
         overflow: clip;
@@ -359,19 +366,13 @@
         color: var(--color-text-secondary);
     }
 
-    /* The frame's side and bottom lines are drawn over the section, not as a border, so the list keeps clear of
-       them itself */
+    /* Clipped so the last row's image follows the rounded corner */
     ul {
         margin: 0;
-        padding-block: 0 1px;
-        padding-inline: 1px;
-    }
-
-    /* The header-bar frame on its own, for an empty section and the total bulk bar */
-    section.empty,
-    .bulk-total {
+        padding: 0;
         border: 1px solid var(--table-header-border-color);
-        border-radius: var(--frame-radius);
+        border-block-start: none;
+        border-radius: 0 0 var(--frame-radius) var(--frame-radius);
         overflow: clip;
     }
 
@@ -382,11 +383,18 @@
         align-items: center;
         gap: var(--spacer-8);
         margin-inline-end: var(--scrollbar-size, 0px);
+        border: 1px solid var(--table-header-border-color);
+        border-radius: var(--frame-radius);
+        overflow: clip;
         background: var(--table-header-bg-color);
         font-size: var(--font-size-11);
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
+
+        span {
+            text-box: trim-both cap alphabetic;
+        }
 
         img {
             width: var(--spacer-24);

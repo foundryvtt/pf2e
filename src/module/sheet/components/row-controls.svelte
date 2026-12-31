@@ -26,7 +26,11 @@
 <style>
     .item-controls {
         display: flex;
-        gap: var(--spacer-2);
+        gap: var(--row-control-gap, var(--spacer-2));
         justify-self: end;
+
+        :global(.inline-control) {
+            font-size: var(--row-control-icon-size, var(--font-size-14));
+        }
     }
 </style>

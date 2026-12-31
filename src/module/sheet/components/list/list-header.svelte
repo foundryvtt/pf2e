@@ -1,10 +1,11 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import type { ClassValue } from "svelte/elements";
 
     interface ListHeaderProps {
         /** Pinned to the top of the scroll box while its section scrolls through */
         sticky?: boolean;
-        class?: string;
+        class?: ClassValue;
         children: Snippet;
     }
 
@@ -36,7 +37,8 @@
         &.sticky {
             background: var(--background);
             box-shadow: inset 0 0 0 100vmax var(--table-header-bg-color, transparent);
-            inset-block-start: 0;
+            /* A pixel past the edge, or a sliver of a row can show above it when zoomed */
+            inset-block-start: var(--list-header-inset, -1px);
             position: sticky;
             z-index: 1;
         }

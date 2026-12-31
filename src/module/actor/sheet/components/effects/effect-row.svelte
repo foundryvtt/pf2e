@@ -13,7 +13,7 @@
     }
 
     const { row, actions, controls, draggable }: EffectRowProps = $props();
-    const LOOK = { summary: "card", ruled: true } as const;
+    const LOOK = { summary: "card", ruled: true, framed: true } as const;
 
     function onDragStart(event: DragEvent): void {
         event.stopPropagation();
