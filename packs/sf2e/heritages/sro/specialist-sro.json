@@ -19,10 +19,31 @@
         },
         "rules": [
             {
+                "allowCustom": true,
+                "choices": {
+                    "config": "specificLore",
+                    "predicate": [
+                        {
+                            "not": "additional-lore:{choice|value}"
+                        }
+                    ]
+                },
+                "customSuffix": "lore",
+                "flag": "lore",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.AdditionalLore.Prompt"
+            },
+            {
+                "preselectChoices": {
+                    "lore": "{item|flags.system.rulesSelections.lore}"
+                },
                 "key": "GrantItem",
                 "uuid": "Compendium.sf2e.feats.Item.Additional Lore"
             },
             {
+                "preselectChoices": {
+                    "assurance": "{item|flags.system.rulesSelections.lore}"
+                },
                 "key": "GrantItem",
                 "uuid": "Compendium.sf2e.feats.Item.Assurance"
             }
