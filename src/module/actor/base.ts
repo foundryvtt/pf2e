@@ -1098,7 +1098,7 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
         });
         if (!damageResult) return this;
 
-        const { hitPoints } = this;
+        const hitPoints = this.hitPoints;
         if (!hitPoints) return this;
 
         const {
