@@ -229,6 +229,12 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
             return statistic ? R.pick(statistic, ["slug", "mod", "label", "rank"]) : null;
         }
 
+        function getBestLore(slug: string): SkillData | null {
+            const best = getBestSkill(slug);
+            const label = members.map((m) => m.skills[slug]?.label).find((l) => l && /\blore\b/i.test(l));
+            return best && label ? { ...best, label } : best;
+        }
+
         return {
             languages: R.sortBy(
                 [...allLanguages].map((language): LanguageSheetData => ({
@@ -252,7 +258,7 @@ class PartySheetPF2e extends ActorSheetPF2e<PartyPF2e> {
             ),
             knowledge: {
                 regular: baseKnowledgeSkills.map(getBestSkill).filter(R.isTruthy),
-                lore: R.sortBy([...loreSkills].map(getBestSkill).filter(R.isTruthy), (s) => s.label),
+                lore: R.sortBy([...loreSkills].map(getBestLore).filter(R.isTruthy), (s) => s.label),
             },
         };
     }
