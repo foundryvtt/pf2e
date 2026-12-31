@@ -1,0 +1,42 @@
+{
+    "_id": "JYc2d8FHhg3t3gea",
+    "img": "icons/commodities/bones/bone-jaw-teeth-white.webp",
+    "name": "Effect: Vampiric Teeth (Temporary Hit Points)",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.equipment.Item.Vampiric Teeth (Commercial)], @UUID[Compendium.sf2e.equipment.Item.Vampiric Teeth (Tactical)]</p>\n<p>You gain temporary Hit Points equal to half your level.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 4
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "key": "TempHP",
+                "value": "ceil(@actor.level / 2)"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

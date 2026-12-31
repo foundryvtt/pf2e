@@ -1,0 +1,63 @@
+{
+    "_id": "eOyXYLB5x0A69o0G",
+    "img": "icons/creatures/magical/spirit-undead-horned-blue.webp",
+    "name": "Effect: Phasic Limb",
+    "system": {
+        "description": {
+            "value": ""
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 8
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "choices": {
+                    "attacks": true,
+                    "predicate": [
+                        {
+                            "or": [
+                                "item:usage:hands:1",
+                                "item:trait:unarmed"
+                            ]
+                        }
+                    ]
+                },
+                "flag": "phasicLimbStrike",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.WeaponOrUnarmed"
+            },
+            {
+                "definition": [
+                    "item:slug:{item|flags.system.rulesSelections.phasicLimbStrike}"
+                ],
+                "key": "AdjustStrike",
+                "mode": "add",
+                "property": "property-runes",
+                "value": "ghost-touch"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": false
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}

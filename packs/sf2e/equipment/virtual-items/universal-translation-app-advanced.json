@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>Developed by vulkarisu linguists on Absalom Station, the Universal Translation App (or UTA) automatically scans any written text to display a phonetic translation in Common on the comm unit or any head-up display, such as an armor's visor. This provides a +2 item bonus to Society checks to Decipher Writing.</p>\n<p>Using advanced linguistics and artificial intelligence, the advanced UTA can translate to and from any spoken and written language, but it can't be used when you attempt to use a skill action with the linguistics trait without the Digital Ambassador skill feat. GMs can determine that a Rare language with completely alien phonetics is beyond the capabilities of the advanced UTA.</p>"
+            "value": "<p>Developed by vulkarisu linguists on Absalom Station, the Universal Translation App (or UTA) automatically scans any written text to display a phonetic translation in Common on the comm unit or any head-up display, such as an armor's visor. This provides a +2 item bonus to Society checks to @UUID[Compendium.sf2e.actions.Item.Decipher Writing].</p>\n<p>Using advanced linguistics and artificial intelligence, the advanced UTA can translate to and from any spoken and written language, but it can't be used when you attempt to use a skill action with the linguistic trait without the @UUID[Compendium.sf2e.feats.Item.Digital Ambassador] skill feat. GMs can determine that a rare language with completely alien phonetics is beyond the capabilities of the advanced UTA.</p>"
         },
         "hardness": 0,
         "hp": {
@@ -35,7 +35,19 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "action:decipher-writing"
+                ],
+                "selector": [
+                    "society"
+                ],
+                "type": "item",
+                "value": 2
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",
