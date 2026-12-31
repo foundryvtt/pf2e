@@ -33,7 +33,7 @@
         "rules": [],
         "summon": {
             "count": 1,
-            "maxLevel": "min(3, @item.level -1)",
+            "maxLevel": "@item.rank == 1 ? -1 : min(3, @item.rank - 1)",
             "traits": [
                 "celestial",
                 "fiend",
