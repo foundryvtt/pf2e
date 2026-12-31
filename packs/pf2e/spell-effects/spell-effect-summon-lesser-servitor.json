@@ -1,0 +1,73 @@
+{
+    "_id": "PAzHgV2eSTtgc3J1",
+    "img": "icons/sundries/misc/pet-collar-spiked-yellow.webp",
+    "name": "Spell Effect: Summon Lesser Servitor",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.spells-srd.Item.Summon Lesser Servitor]</p>\n<p>You gain your choice of the celestial and holy traits, the fiend and unholy traits, or the monitor trait.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core 2"
+        },
+        "rules": [
+            {
+                "choices": [
+                    {
+                        "label": "PF2E.SpecificRule.SummonLesserServitor.CelestialAndHoly",
+                        "value": {
+                            "one": "celestial",
+                            "two": "holy"
+                        }
+                    },
+                    {
+                        "label": "PF2E.SpecificRule.SummonLesserServitor.FiendAndUnholy",
+                        "value": {
+                            "one": "fiend",
+                            "two": "unholy"
+                        }
+                    },
+                    {
+                        "label": "PF2E.TraitMonitor",
+                        "value": {
+                            "one": "monitor",
+                            "two": "monitor"
+                        }
+                    }
+                ],
+                "flag": "traits",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.SummonLesserServitor.Prompt"
+            },
+            {
+                "add": [
+                    "{item|flags.system.rulesSelections.traits.one}",
+                    "{item|flags.system.rulesSelections.traits.two}"
+                ],
+                "key": "ActorTraits"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
