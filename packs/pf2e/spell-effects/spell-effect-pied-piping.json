@@ -1,0 +1,87 @@
+{
+    "_id": "BqwvDtlfCGFbZlcl",
+    "img": "systems/pf2e/icons/spells/pied-piping.webp",
+    "name": "Spell Effect: Pied Piping",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.pf2e.spells-srd.Item.Pied Piping]</p>\n<p><strong>Success</strong> or <strong>Failure</strong> You are fascinated.</p>\n<p><strong>Critical Failure</strong> You gain the minion trait and are controlled.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 10
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+        },
+        "rules": [
+            {
+                "choices": [
+                    {
+                        "label": "PF2E.Check.Result.Degree.Check.success",
+                        "value": "success"
+                    },
+                    {
+                        "label": "PF2E.Check.Result.Degree.Check.failure",
+                        "value": "failure"
+                    },
+                    {
+                        "label": "PF2E.Check.Result.Degree.Check.criticalFailure",
+                        "value": "critical-failure"
+                    }
+                ],
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.DegreeOfSuccess",
+                "rollOption": "pied-piping"
+            },
+            {
+                "inMemoryOnly": true,
+                "key": "GrantItem",
+                "predicate": [
+                    {
+                        "or": [
+                            "pied-piping:success",
+                            "pied-piping:failure"
+                        ]
+                    }
+                ],
+                "uuid": "Compendium.pf2e.conditionitems.Item.Fascinated"
+            },
+            {
+                "add": [
+                    "minion"
+                ],
+                "key": "ActorTraits",
+                "predicate": [
+                    "pied-piping:critical-failure"
+                ]
+            },
+            {
+                "inMemoryOnly": true,
+                "key": "GrantItem",
+                "predicate": [
+                    "pied-piping:critical-failure"
+                ],
+                "uuid": "Compendium.pf2e.conditionitems.Item.Controlled"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
