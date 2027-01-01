@@ -27,6 +27,45 @@
         },
         "rules": [
             {
+                "allowCustom": true,
+                "choices": [
+                    {
+                        "label": "PF2E.SpecificLore.Corporate",
+                        "value": "corporate-lore",
+                        "predicate": [
+                            {
+                                "not": "additional-lore:corporate-lore"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "PF2E.SpecificLore.Labor",
+                        "value": "labor-lore",
+                        "predicate": [
+                            {
+                                "not": "additional-lore:labor-lore"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "PF2E.SpecificLore.Legal",
+                        "value": "legal-lore",
+                        "predicate": [
+                            {
+                                "not": "additional-lore:legal-lore"
+                            }
+                        ]
+                    }
+                ],
+                "customSuffix": "lore",
+                "flag": "lore",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.AdditionalLore.Prompt"
+            },
+            {
+                "preselectChoices": {
+                    "lore": "{item|flags.system.rulesSelections.lore}"
+                },
                 "key": "GrantItem",
                 "uuid": "Compendium.sf2e.feats.Item.Additional Lore"
             }
