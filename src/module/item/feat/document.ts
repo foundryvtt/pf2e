@@ -384,12 +384,13 @@ class FeatPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Item
             ? `<p class="embed publication">${_loc("PF2E.Item.Feat.PublicationSource", { publication: this.system.publication.title })}</p>`
             : "";
 
+        const addHr = typeof config.hr === "boolean" ? config.hr : !description.startsWith("<p><strong>");
+
         return (
             header +
             (traits ? `<ul class="tags paizo-style">${traits}</ul>` : "") +
             (prerequisites
-                ? `<p><strong>${_loc("PF2E.FeatPrereqLabel")}</strong> ${prerequisites}</p>` +
-                  (config.hr === false ? "" : "<hr>")
+                ? `<p><strong>${_loc("PF2E.FeatPrereqLabel")}</strong> ${prerequisites}</p>` + (addHr ? "" : "<hr>")
                 : "") +
             description +
             publication
