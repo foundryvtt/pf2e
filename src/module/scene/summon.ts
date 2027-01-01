@@ -1,7 +1,8 @@
 import type { ActorPF2e } from "@actor";
 import type { CreatureTrait } from "@actor/creature/types.ts";
-import type { ActorUUID, TokenDocumentUUID } from "@common/documents/_module.d.mts";
-import { ItemProxyPF2e, type AbilityItemPF2e, type FeatPF2e, type ItemPF2e, type SpellPF2e } from "@item";
+import type { ActorUUID, ItemUUID, TokenDocumentUUID } from "@common/documents/_module.d.mts";
+import { ItemPF2e, ItemProxyPF2e, type AbilityItemPF2e, type FeatPF2e, type SpellPF2e } from "@item";
+import type { EffectContextData } from "@item/abstract-effect/data.ts";
 import type { TimeUnit } from "@item/abstract-effect/types.ts";
 import { EFFECT_TIME_UNITS } from "@item/abstract-effect/values.ts";
 import type { ItemSourcePF2e, TraitChatData } from "@item/base/data/index.ts";
@@ -17,7 +18,7 @@ import type { TokenDocumentPF2e } from "./token-document/document.ts";
 
 /** What an item summons: specific creatures, or any common creature with one of the traits up to a maximum level */
 type SummonData = (
-    | { uuids: ActorUUID[]; count: number }
+    | { uuids: ActorUUID[]; adjustment?: "elite" | "weak"; count: number }
     | {
           traits: CreatureTrait[];
           /** A formula for the highest level, if not the one given by the summon trait */
@@ -25,6 +26,8 @@ type SummonData = (
           count: number;
       }
 ) & {
+    /** Items added to each creature once it is placed */
+    items?: ItemUUID[];
     /** How long the creatures stay, for items without a duration of their own */
     duration?: SummonDuration;
 };
@@ -40,16 +43,18 @@ type SummoningItem = AbilityItemPF2e | FeatPF2e | SpellPF2e;
 /** The highest level the summon trait allows, by rank */
 const SUMMON_MAX_LEVELS = [-1, 1, 2, 3, 5, 7, 9, 11, 13, 15] as const;
 
-/** Clean up summon source data. Creatures take precedence over traits, as a heightened level can leave both. */
+/** Clean up summon source data. Creatures take precedence over traits. */
 function prepareSummonData(source: unknown): SummonData | null {
     if (!R.isPlainObject(source)) return null;
     const count = Math.max(Math.trunc(Number(source.count)) || 1, 1);
     const duration = prepareSummonDuration(source.duration);
-    const common = duration ? { count, duration } : { count };
-    const uuids = Array.isArray(source.uuids)
-        ? R.unique(source.uuids.filter((u): u is ActorUUID => typeof u === "string" && isActorUUID(u)))
-        : [];
-    if (uuids.length > 0) return { uuids, ...common };
+    const items = filterUUIDs<ItemUUID>(source.items, "Item");
+    const common = { count, ...(items.length > 0 ? { items } : {}), ...(duration ? { duration } : {}) };
+    const uuids = filterUUIDs<ActorUUID>(source.uuids, "Actor");
+    if (uuids.length > 0) {
+        const adjustment = tupleHasValue(["elite", "weak"] as const, source.adjustment) ? source.adjustment : null;
+        return adjustment ? { uuids, adjustment, ...common } : { uuids, ...common };
+    }
     const traits = Array.isArray(source.traits)
         ? source.traits.filter((t): t is CreatureTrait => objectHasKey(CONFIG.PF2E.creatureTraits, t))
         : [];
@@ -71,12 +76,17 @@ function getSpellDuration(spell: SpellPF2e): SummonDuration | null {
     return match ? prepareSummonDuration({ value: match[1], unit: `${match[2].toLowerCase()}s`, sustained }) : null;
 }
 
-function isActorUUID(uuid: string): uuid is ActorUUID {
-    try {
-        return fu.parseUuid(uuid)?.type === "Actor";
-    } catch {
-        return false;
-    }
+/** Drop duplicates and anything that isn't a UUID for the type of document */
+function filterUUIDs<T extends string>(uuids: unknown, type: "Actor" | "Item"): T[] {
+    if (!Array.isArray(uuids)) return [];
+    const isValid = (uuid: unknown): uuid is T => {
+        try {
+            return typeof uuid === "string" && fu.parseUuid(uuid)?.type === type;
+        } catch {
+            return false;
+        }
+    };
+    return R.unique(uuids.filter(isValid));
 }
 
 function getSummonMaxLevel(item: SummoningItem, formula?: string): number {
@@ -111,12 +121,6 @@ function createSummonedEffect(
     token: TokenDocumentUUID | null,
     item: ItemPF2e | null,
 ): ItemSourcePF2e {
-    const spell = item?.isOfType("spell") ? item : null;
-    const summon = item?.isOfType("action", "feat", "spell") ? item.system.summon : null;
-    const lasts = summon?.duration ?? (spell ? getSpellDuration(spell) : null);
-    const duration = lasts
-        ? { ...lasts, expiry: "turn-start" as const }
-        : { value: -1, unit: "unlimited" as const, sustained: false, expiry: null };
     const source: PreCreate<EffectSource> = {
         type: "effect",
         name: _loc("PF2E.Summon.Effect.Name"),
@@ -128,24 +132,67 @@ function createSummonedEffect(
                     summoner: `@UUID[${summoner.uuid}]{${summoner.name}}`,
                 }),
             },
-            duration,
+            duration: getEffectDuration(item),
             // The effect's `_preCreate` normally sets this, but it doesn't run for items in a token's delta
             start: { value: game.time.worldTime, initiative: game.combat?.combatant?.initiative ?? null },
-            fromSpell: !!spell,
-            context: {
-                origin: {
-                    actor: summoner.uuid,
-                    token,
-                    item: item?.uuid ?? null,
-                    spellcasting: null,
-                    rollOptions: item?.getOriginData().rollOptions ?? [],
-                },
-                target: null,
-                roll: null,
-            },
+            fromSpell: !!item?.isOfType("spell"),
+            context: createEffectContext(summoner, token, item),
         },
     };
     return { ...new ItemProxyPF2e(source).toObject(), _id: fu.randomID() };
+}
+
+/** The duration of a summon's effects, unlimited if the item has none */
+function getEffectDuration(item: ItemPF2e | null): EffectSource["system"]["duration"] {
+    const summon = item?.isOfType("action", "feat", "spell") ? item.system.summon : null;
+    const duration = summon?.duration ?? (item?.isOfType("spell") ? getSpellDuration(item) : null);
+    return duration
+        ? { ...duration, expiry: "turn-start" }
+        : { value: -1, unit: "unlimited", sustained: false, expiry: null };
+}
+
+function createEffectContext(
+    summoner: ActorPF2e,
+    token: TokenDocumentUUID | null,
+    item: ItemPF2e | null,
+): EffectContextData {
+    return {
+        origin: {
+            actor: summoner.uuid,
+            token,
+            item: item?.uuid ?? null,
+            spellcasting: null,
+            rollOptions: item?.getOriginData().rollOptions ?? [],
+        },
+        target: null,
+        roll: null,
+    };
+}
+
+/** Add a summon's items to its placed creatures. Choice sets wouldn't prompt if these were in the token data. */
+async function addSummonItems(
+    tokens: TokenDocumentPF2e<ScenePF2e>[],
+    origin: TokenDocumentPF2e<ScenePF2e>,
+    item: SummoningItem,
+): Promise<void> {
+    const uuids = item.system.summon?.items ?? [];
+    const sources = (await Promise.all(uuids.map((u) => fromUuid(u)))).flatMap((document, index) => {
+        if (!(document instanceof ItemPF2e)) {
+            console.error(ErrorPF2e(`Unable to find an item added by ${item.name} (${item.uuid}): ${uuids[index]}`));
+            return [];
+        }
+        const source: ItemSourcePF2e = document.toObject();
+        if (source.type === "effect") {
+            source.system.duration = getEffectDuration(item);
+            if (origin.actor) source.system.context = createEffectContext(origin.actor, origin.uuid, item);
+            if (item.isOfType("spell")) source.system.level.value = item.rank;
+        }
+        return [source];
+    });
+    if (sources.length === 0) return;
+    for (const token of tokens) {
+        await token.actor?.createEmbeddedDocuments("Item", fu.deepClone(sources));
+    }
 }
 
 /** Text for the summon button's second line */
@@ -154,7 +201,11 @@ function describeSummon(item: SummoningItem): string | null {
     if (!summon) return null;
     if ("uuids" in summon) {
         // Show an unresolved UUID as is, so the mistake is visible
-        const names = summon.uuids.map((u) => fromUuidSync(u)?.name ?? u);
+        const format = { elite: "PF2E.NPC.Adjustment.EliteNameFormat", weak: "PF2E.NPC.Adjustment.WeakNameFormat" };
+        const names = summon.uuids.map((u) => {
+            const name = fromUuidSync(u)?.name ?? u;
+            return summon.adjustment ? _loc(format[summon.adjustment], { name }) : name;
+        });
         const detail =
             names.length > 3
                 ? _loc("PF2E.Summon.DetailChoice", { count: names.length })
@@ -186,7 +237,9 @@ async function placeSummon(item: SummoningItem, message?: ChatMessagePF2e): Prom
             ? await pickNamedSummon(summon.uuids, item)
             : await pickSummon({ traits: summon.traits, maxLevel: getSummonMaxLevel(item, summon.maxLevel), item });
     if (!uuid) return [];
-    return spawnTokens({ actor: uuid, origin, count: summon.count, summoned: true, item, message });
+    const tokens = await spawnTokens({ actor: uuid, origin, count: summon.count, summoned: true, item, message });
+    await addSummonItems(tokens, origin, item);
+    return tokens;
 }
 
 function toChoice(c: SummonCandidate): PickableThing<ActorUUID> {

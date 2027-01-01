@@ -6,7 +6,7 @@ import {
     createSummonSheetData,
     handleSummonDrop,
     processSummonFormData,
-    type SummonCreatureSheetData,
+    type SummonSheetData,
 } from "@item/base/sheet/summon.ts";
 import type { EffectAreaShape } from "@item/types.ts";
 import { EFFECT_AREA_SHAPES } from "@item/values.ts";
@@ -47,6 +47,7 @@ const spellOverridable: Partial<Record<keyof SpellSystemData, string>> = {
     range: "PF2E.TraitRange",
     damage: "PF2E.DamageLabel",
     duration: "PF2E.Time.Duration",
+    summon: "PF2E.Summon.Label",
 };
 
 export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
@@ -110,7 +111,7 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
 
         return {
             ...sheetData,
-            summonCreatures: createSummonSheetData(spell),
+            summon: createSummonSheetData(spell),
             areaShapes: R.mapToObj(EFFECT_AREA_SHAPES, (s) => [s, `PF2E.Area.Shape.${s}`]),
             itemType: createSpellRankLabel(this.item),
             variants,
@@ -455,6 +456,8 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
             return baseValue;
         } else if (property === "area") {
             return { value: 5, type: "burst" } satisfies SpellSystemSource["area"];
+        } else if (property === "summon") {
+            return { traits: [], count: 1 } satisfies SpellSystemSource["summon"];
         }
 
         throw ErrorPF2e(`Failed to initialize property ${property} for overlay`);
@@ -488,14 +491,15 @@ export class SpellSheetPF2e extends ItemSheetPF2e<SpellPF2e> {
                 traits: layer.system.traits?.value
                     ? createTagifyTraits(layer.system.traits.value, { record: CONFIG.PF2E.spellTraits })
                     : null,
+                summon: createSummonSheetData(spell, `${base}.summon`),
             };
         });
     }
 }
 
 interface SpellSheetData extends ItemSheetDataPF2e<SpellPF2e> {
+    summon: SummonSheetData;
     isVariant: boolean;
-    summonCreatures: SummonCreatureSheetData[];
     variants: {
         name: string;
         variantId: string | null;
@@ -526,6 +530,7 @@ interface SpellSheetOverlayData {
 }
 
 interface SpellSheetHeightenOverlayData extends SpellSheetOverlayData {
+    summon: SummonSheetData;
     system: Partial<SpellSystemSource>;
     heightenLevels: FormSelectOption[];
     missing: { key: keyof SpellSystemData; label: string }[];

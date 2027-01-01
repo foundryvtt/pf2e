@@ -1,10 +1,13 @@
-<fieldset class="summon">
-    <legend>{{localize "PF2E.Summon.Label"}}</legend>
+<fieldset class="summon" data-summon-path="{{path}}">
+    <legend>
+        {{#if heightened}}<a data-action="delete-overlay-property" data-property="summon"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+        {{localize "PF2E.Summon.Label"}}
+    </legend>
 
     <div class="form-group" data-drop-zone="summon-creature">
         <label>{{localize "PF2E.Summon.Sheet.Creatures"}}</label>
         <div class="drop-zones">
-            {{#each summonCreatures as |creature|}}
+            {{#each creatures as |creature|}}
                 <div class="drop-zone" data-can-drop="true">
                     <a class="content-link" data-tooltip="CONTROLS.CommonOpenSheet" data-link data-uuid="{{creature.uuid}}">
                         <img src="{{creature.img}}" />
@@ -20,34 +23,62 @@
         </div>
     </div>
 
-    {{#unless summonCreatures}}
+    {{#if creatures}}
+        <div class="form-group">
+            <label for="{{@root.fieldIdPrefix}}{{path}}-adjustment">{{localize "PF2E.Summon.Sheet.Adjustment"}}</label>
+            <select id="{{@root.fieldIdPrefix}}{{path}}-adjustment" name="{{path}}.adjustment">
+                <option value="">{{localize "PF2E.NPC.Adjustment.NormalLabel"}}</option>
+                <option value="elite" {{#if (eq source.adjustment "elite")}}selected{{/if}}>{{localize "PF2E.NPC.Adjustment.EliteLabel"}}</option>
+                <option value="weak" {{#if (eq source.adjustment "weak")}}selected{{/if}}>{{localize "PF2E.NPC.Adjustment.WeakLabel"}}</option>
+            </select>
+        </div>
+    {{else}}
         <div class="form-group">
             <label>{{localize "PF2E.Summon.Sheet.Traits"}}</label>
-            <tagify-tags class="tags paizo-style" name="system.summon.traits" value="{{json source.system.summon.traits}}" />
+            <tagify-tags class="tags paizo-style" name="{{path}}.traits" value="{{json source.traits}}" />
         </div>
 
         <div class="form-group">
-            <label for="{{fieldIdPrefix}}summon-max-level">{{localize "PF2E.Summon.Sheet.MaxLevel"}}</label>
-            <input id="{{fieldIdPrefix}}summon-max-level" type="text" name="system.summon.maxLevel" value="{{source.system.summon.maxLevel}}" placeholder="{{localize "PF2E.Summon.Sheet.MaxLevelPlaceholder"}}" />
+            <label for="{{@root.fieldIdPrefix}}{{path}}-max-level">{{localize "PF2E.Summon.Sheet.MaxLevel"}}</label>
+            <input id="{{@root.fieldIdPrefix}}{{path}}-max-level" type="text" name="{{path}}.maxLevel" value="{{source.maxLevel}}" placeholder="{{localize "PF2E.Summon.Sheet.MaxLevelPlaceholder"}}" />
         </div>
-    {{/unless}}
+    {{/if}}
 
     <div class="form-group">
-        <label for="{{fieldIdPrefix}}summon-count">{{localize "PF2E.Summon.Sheet.Count"}}</label>
-        <input id="{{fieldIdPrefix}}summon-count" type="number" name="system.summon.count" value="{{source.system.summon.count}}" min="1" step="1" placeholder="1" />
+        <label for="{{@root.fieldIdPrefix}}{{path}}-count">{{localize "PF2E.Summon.Sheet.Count"}}</label>
+        <input id="{{@root.fieldIdPrefix}}{{path}}-count" type="number" name="{{path}}.count" value="{{source.count}}" min="1" step="1" placeholder="1" />
+    </div>
+
+    <div class="form-group" data-drop-zone="summon-item">
+        <label>{{localize "PF2E.Summon.Sheet.Items"}}</label>
+        <div class="drop-zones">
+            {{#each items as |added|}}
+                <div class="drop-zone" data-can-drop="true">
+                    <a class="content-link" data-tooltip="CONTROLS.CommonOpenSheet" data-link data-uuid="{{added.uuid}}">
+                        <img src="{{added.img}}" />
+                        <span class="name">{{added.name}}</span>
+                    </a>
+                    <a class="delete" data-action="delete-summon-item" data-uuid="{{added.uuid}}" data-tooltip="PF2E.Summon.Sheet.RemoveItem"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            {{/each}}
+            <div class="drop-zone empty" data-can-drop="true">
+                <picture class="icon-placeholder"></picture>
+                <span class="name">{{localize "PF2E.Summon.Sheet.DropItem"}}</span>
+            </div>
+        </div>
     </div>
 
     {{! Spells have their own duration }}
-    {{#unless (eq item.type "spell")}}
+    {{#unless (eq @root.item.type "spell")}}
         <div class="form-group">
-            <label for="{{fieldIdPrefix}}summon-duration">{{localize "PF2E.Time.Duration"}}</label>
+            <label for="{{@root.fieldIdPrefix}}{{path}}-duration">{{localize "PF2E.Time.Duration"}}</label>
             <div class="form-fields">
-                <input id="{{fieldIdPrefix}}summon-duration" type="number" name="system.summon.duration.value" value="{{source.system.summon.duration.value}}" min="1" step="1" />
-                <select name="system.summon.duration.unit" aria-label="{{localize "PF2E.Summon.Sheet.DurationUnit"}}">
-                    {{selectOptions summonTimeUnits selected=source.system.summon.duration.unit localize=true}}
+                <input id="{{@root.fieldIdPrefix}}{{path}}-duration" type="number" name="{{path}}.duration.value" value="{{source.duration.value}}" min="1" step="1" />
+                <select name="{{path}}.duration.unit" aria-label="{{localize "PF2E.Summon.Sheet.DurationUnit"}}">
+                    {{selectOptions @root.summonTimeUnits selected=source.duration.unit localize=true}}
                 </select>
-                <label for="{{fieldIdPrefix}}summon-sustained">{{localize "PF2E.Item.Spell.Sustained.Label"}}</label>
-                <input id="{{fieldIdPrefix}}summon-sustained" type="checkbox" name="system.summon.duration.sustained" {{checked source.system.summon.duration.sustained}} />
+                <label for="{{@root.fieldIdPrefix}}{{path}}-sustained">{{localize "PF2E.Item.Spell.Sustained.Label"}}</label>
+                <input id="{{@root.fieldIdPrefix}}{{path}}-sustained" type="checkbox" name="{{path}}.duration.sustained" {{checked source.duration.sustained}} />
             </div>
         </div>
     {{/unless}}

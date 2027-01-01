@@ -7,7 +7,7 @@ import {
     createSummonSheetData,
     handleSummonDrop,
     processSummonFormData,
-    type SummonCreatureSheetData,
+    type SummonSheetData,
 } from "@item/base/sheet/summon.ts";
 import { getItemFromDragEvent } from "@module/sheet/helpers.ts";
 import { ErrorPF2e } from "@util";
@@ -52,7 +52,7 @@ class AbilitySheetPF2e extends ItemSheetPF2e<AbilityItemPF2e> {
             frequencies: CONFIG.PF2E.frequencies,
             proficiencies: CONFIG.PF2E.proficiencyLevels,
             selfEffect: createSelfEffectSheetData(sheetData.data.selfEffect),
-            summonCreatures: createSummonSheetData(this.item),
+            summon: createSummonSheetData(this.item),
             summonTimeUnits: R.pick(CONFIG.PF2E.timeUnits, EFFECT_TIME_UNITS),
         };
     }
@@ -87,6 +87,7 @@ class AbilitySheetPF2e extends ItemSheetPF2e<AbilityItemPF2e> {
 }
 
 interface ActionSheetData extends ItemSheetDataPF2e<AbilityItemPF2e> {
+    summon: SummonSheetData;
     fields: AbilitySystemSchema;
     actionTypes: typeof CONFIG.PF2E.actionTypes;
     actionsNumber: typeof CONFIG.PF2E.actionsNumber;
@@ -94,7 +95,6 @@ interface ActionSheetData extends ItemSheetDataPF2e<AbilityItemPF2e> {
     frequencies: typeof CONFIG.PF2E.frequencies;
     proficiencies: typeof CONFIG.PF2E.proficiencyLevels;
     selfEffect: SelfEffectReference | null;
-    summonCreatures: SummonCreatureSheetData[];
     summonTimeUnits: Record<TimeUnit, string>;
 }
 

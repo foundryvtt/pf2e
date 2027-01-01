@@ -511,6 +511,8 @@ class SpellPF2e<TParent extends ActorPF2e | null = ActorPF2e | null> extends Ite
 
             // Overlays can override heightening
             for (const overlay of this.getHeightenLayers(castRank ?? this.rank, source.system.heightening)) {
+                // Replace summon data whole, so that a rank can remove what the base spell has
+                if ("summon" in overlay.system) source.system.summon = null;
                 source.system = fu.mergeObject(source.system, overlay.system);
             }
 
