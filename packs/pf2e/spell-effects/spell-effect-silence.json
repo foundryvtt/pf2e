@@ -4,7 +4,7 @@
     "name": "Spell Effect: Silence",
     "system": {
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.pf2e.spells-srd.Item.Silence]</p>\n<p>You make no sound, preventing creatures from noticing you using hearing alone.</p><hr /><p><strong>Heightened (4th)</strong> The spell creates an aura in a 10-foot emanation around you, silencing all sound in or passing through it. While within the aura, creatures are subject to the same effects as the target.</p>"
+            "value": "<p>Granted by @UUID[Compendium.pf2e.spells-srd.Item.Silence]</p>\n<p>You make no sound, preventing creatures from noticing you using hearing alone. You can't use sonic attacks, nor can you use auditory actions. This also prevents you from casting spells due to the magical words involved in casting, with the exception of subtle spells.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -27,6 +27,67 @@
                 "path": "system.attributes.emitsSound",
                 "phase": "beforeDerived",
                 "value": false
+            },
+            {
+                "key": "Note",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:trait:sonic",
+                            "item:damage:type:sonic"
+                        ]
+                    }
+                ],
+                "selector": [
+                    "attack-roll",
+                    "attack-damage"
+                ],
+                "text": "PF2E.SpecificRule.SpellEffectSilence.Note",
+                "title": "{item|name}"
+            },
+            {
+                "itemType": "action",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "item:trait:auditory"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "PF2E.SpecificRule.SpellEffectSilence.Note"
+                    }
+                ]
+            },
+            {
+                "itemType": "feat",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    "item:trait:auditory"
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "PF2E.SpecificRule.SpellEffectSilence.Note"
+                    }
+                ]
+            },
+            {
+                "itemType": "spell",
+                "key": "ItemAlteration",
+                "mode": "add",
+                "predicate": [
+                    {
+                        "not": "item:trait:subtle"
+                    }
+                ],
+                "property": "description",
+                "value": [
+                    {
+                        "text": "PF2E.SpecificRule.SpellEffectSilence.Note"
+                    }
+                ]
             },
             {
                 "effects": [
