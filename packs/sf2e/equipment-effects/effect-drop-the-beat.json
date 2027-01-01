@@ -1,0 +1,56 @@
+{
+    "_id": "TaDzoAg2AXQsxxJd",
+    "img": "icons/magic/sonic/projectile-sound-rings-wave.webp",
+    "name": "Effect: Drop the Beat",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.equipment.Item.Beatbot (Commercial)], @UUID[Compendium.sf2e.equipment.Item.Beatbot (Tactical)]</p>\n<p>You take a –4 penalty to Stealth checks. If your minibot is tactical, you also gain a +1 item bonus to Performance checks</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": [
+                    "stealth"
+                ],
+                "value": -4
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "parent:origin:item:slug:beatbot-tactical"
+                ],
+                "selector": [
+                    "performance"
+                ],
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
