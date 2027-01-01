@@ -23,11 +23,69 @@
         },
         "rules": [
             {
-                "actorFlag": true,
-                "key": "ActiveEffectLike",
-                "mode": "override",
-                "path": "flags.system.sealDrums.resistance",
-                "value": 3
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.Item.Physical.Grade.commercial",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-commercial",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 3
+                    },
+                    {
+                        "label": "PF2E.Item.Physical.Grade.tactical",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-tactical",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 6
+                    },
+                    {
+                        "label": "PF2E.Item.Physical.Grade.advanced",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-advanced",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 12
+                    },
+                    {
+                        "label": "PF2E.Item.Physical.Grade.elite",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-elite",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 15
+                    }
+                ],
+                "flag": "sealDrums",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Grade",
+                "rollOption": "seal-eardrums"
             },
             {
                 "key": "FlatModifier",
@@ -56,7 +114,7 @@
             {
                 "key": "Resistance",
                 "type": "sonic",
-                "value": "{actor|flags.system.sealDrums.resistance}"
+                "value": "{item|flags.system.rulesSelections.sealDrums}"
             }
         ],
         "start": {
