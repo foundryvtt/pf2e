@@ -28,7 +28,64 @@
             "remaster": false,
             "title": ""
         },
-        "rules": [],
+        "rules": [
+            {
+                "allowCustom": true,
+                "choices": {
+                    "config": "specificLore"
+                },
+                "customSuffix": "lore",
+                "flag": "lore",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Lore"
+            },
+            {
+                "key": "AdjustModifier",
+                "suppress": true,
+                "selector": "{item|flags.system.rulesSelections.lore}-check",
+                "predicate": [
+                    {
+                        "not": "bonus:slug:pfs-hireling"
+                    }
+                ]
+            },
+            {
+                "key": "FlatModifier",
+                "value": "2 + @actor.level",
+                "type": "proficiency",
+                "slug": "pfs-hireling",
+                "selector": [
+                    "{item|flags.system.rulesSelections.lore}"
+                ]
+            },
+            {
+                "key": "ActiveEffectLike",
+                "merge": true,
+                "mode": "override",
+                "path": "system.skills.{item|flags.system.rulesSelections.lore}",
+                "value": {
+                    "attribute": "int",
+                    "label": "{item|flags.system.rulesSelectionLabels.lore}",
+                    "rank": "0"
+                }
+            },
+            {
+                "adjustName": false,
+                "choices": {
+                    "filter": [
+                        "item:category:skill"
+                    ],
+                    "itemType": "feat"
+                },
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.SkillFeat",
+                "flag": "skillFeat"
+            },
+            {
+                "key": "GrantItem",
+                "uuid": "{item|flags.system.rulesSelections.skillFeat}"
+            }
+        ],
         "traits": {
             "rarity": "common",
             "value": []
