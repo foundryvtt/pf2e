@@ -119,3 +119,4 @@ export { Migration958GnollGrippliRemaster } from "./958-gnoll-grippli-remaster.t
 export { Migration959ChangeShapeLocalizationKeys } from "./959-changeshape-localization-keys.ts";
 export { Migration960NPCAttackLinkFromWeapon } from "./960-npc-attack-link-from-weapon.ts";
 export { Migration961UntetheredConditionPredicates } from "./961-untethered-condition-predicates.ts";
+export { Migration962CoatlTrait } from "./962-coatl-trait.ts";
