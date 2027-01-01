@@ -15,7 +15,7 @@ import {
     createSummonSheetData,
     handleSummonDrop,
     processSummonFormData,
-    type SummonCreatureSheetData,
+    type SummonSheetData,
 } from "@item/base/sheet/summon.ts";
 import type { FeatPF2e } from "@item/feat/document.ts";
 import { WEAPON_CATEGORIES } from "@item/weapon/values.ts";
@@ -92,7 +92,7 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
             selfEffect: createSelfEffectSheetData(sheetData.data.selfEffect),
             senses: this.#getSenseOptions(),
             showPrerequisites,
-            summonCreatures: createSummonSheetData(feat),
+            summon: createSummonSheetData(feat),
             summonTimeUnits: R.pick(CONFIG.PF2E.timeUnits, EFFECT_TIME_UNITS),
             suppressedFeatures: (await UUIDUtils.fromUUIDs(this.item.system.subfeatures.suppressedFeatures)).map((f) =>
                 R.pick(f, ["uuid", "name", "img"]),
@@ -431,6 +431,7 @@ class FeatSheetPF2e extends ItemSheetPF2e<FeatPF2e> {
 }
 
 interface FeatSheetData extends ItemSheetDataPF2e<FeatPF2e> {
+    summon: SummonSheetData;
     actionsNumber: typeof CONFIG.PF2E.actionsNumber;
     actionTypes: typeof CONFIG.PF2E.actionTypes;
     acuityOptions: typeof CONFIG.PF2E.senseAcuities;
@@ -450,7 +451,6 @@ interface FeatSheetData extends ItemSheetDataPF2e<FeatPF2e> {
     selfEffect: SelfEffectReference | null;
     senses: SenseOption[];
     showPrerequisites: boolean;
-    summonCreatures: SummonCreatureSheetData[];
     summonTimeUnits: Record<TimeUnit, string>;
     suppressedFeatures: { uuid: string; name: string; img: string }[];
 }

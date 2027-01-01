@@ -76,6 +76,21 @@ class SummonField extends fields.SchemaField<SummonSchema, SummonSource, SummonD
                     blank: false,
                     initial: undefined,
                 }),
+                adjustment: new fields.StringField({
+                    required: false,
+                    nullable: false,
+                    choices: ["elite", "weak"],
+                    initial: undefined,
+                }),
+                items: new fields.ArrayField(
+                    new fields.DocumentUUIDField({
+                        required: true,
+                        nullable: false,
+                        type: "Item",
+                        initial: undefined,
+                    }),
+                    { required: false, initial: undefined },
+                ),
                 count: new fields.NumberField({
                     required: true,
                     nullable: false,
@@ -255,6 +270,15 @@ type SummonSchema = {
     >;
     traits: fields.ArrayField<SlugField<true, false, false>, string[], string[], false, false, false>;
     maxLevel: fields.StringField<string, string, false, false, false>;
+    adjustment: fields.StringField<"elite" | "weak", "elite" | "weak", false, false, false>;
+    items: fields.ArrayField<
+        fields.DocumentUUIDField<ItemUUID, true, false, false>,
+        ItemUUID[],
+        ItemUUID[],
+        false,
+        false,
+        false
+    >;
     count: fields.NumberField<number, number, true, false, true>;
     duration: fields.SchemaField<
         {
@@ -274,6 +298,8 @@ interface SummonSource {
     uuids: ActorUUID[] | undefined;
     traits: string[] | undefined;
     maxLevel: string | undefined;
+    adjustment: "elite" | "weak" | undefined;
+    items: ItemUUID[] | undefined;
     count: number;
     duration: SummonDuration | undefined;
 }

@@ -495,6 +495,17 @@ class CompendiumPack {
             }
         }
 
+        if (itemIsOfType(source, "feat", "action", "spell")) {
+            // Heightened levels can have summon data of their own
+            const heightening = source.type === "spell" ? source.system.heightening : null;
+            const levels = heightening?.type === "fixed" ? Object.values(heightening.levels) : [];
+            for (const summon of [source.system.summon, ...levels.map((l) => l.summon)]) {
+                if (summon?.items) {
+                    summon.items = summon.items.map((u) => CompendiumPack.convertUUID(u, convertOptions));
+                }
+            }
+        }
+
         source.system.rules = source.system.rules.map((r) =>
             recursiveReplaceString(r, (s) => (s.startsWith("Compendium.") ? this.convertUUID(s, convertOptions) : s)),
         );

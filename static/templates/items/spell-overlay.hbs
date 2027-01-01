@@ -157,4 +157,8 @@
             {{/each}}
         </div>
     {{/if}}
+
+    {{#if (includes system "summon")}}
+        {{> (resolvePath "templates/items/partials/summon.hbs") summon heightened=true}}
+    {{/if}}
 </div>

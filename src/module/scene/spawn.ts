@@ -1,4 +1,5 @@
 import { ActorPF2e } from "@actor";
+import { getHpAdjustment } from "@actor/creature/helpers.ts";
 import type { ActorUUID, ItemUUID } from "@common/documents/_module.d.mts";
 import { ItemPF2e } from "@item";
 import type { ChatMessagePF2e } from "@module/chat-message/index.ts";
@@ -183,6 +184,15 @@ async function createSpawnData(
             if (!traits.includes(trait)) traits.push(trait);
         }
         actor.system.details.alliance = origin.actor?.alliance ?? null;
+        const summon = item?.isOfType("action", "feat", "spell") ? item.system.summon : null;
+        if (summon && "uuids" in summon && summon.adjustment) {
+            const { attributes, details } = actor.system;
+            // Data preparation adjusts only the maximum
+            attributes.hp.value +=
+                getHpAdjustment(details.level.value, summon.adjustment) -
+                getHpAdjustment(details.level.value, attributes.adjustment);
+            attributes.adjustment = summon.adjustment;
+        }
         if (origin.actor) actor.items.push(createSummonedEffect(origin.actor, origin.uuid, item));
     }
     const tokenSource = R.omit(token.toObject(), ["_id"]);
@@ -235,7 +245,7 @@ interface SpawnTokensParams {
     count?: number;
     /** Whether to add the summoned effect, the minion and summoned traits, and the origin's alliance */
     summoned?: boolean;
-    /** The item doing the summoning, for the effect's origin and duration */
+    /** The item doing the summoning, for the elite/weak adjustment and the effect's origin and duration */
     item?: ItemPF2e | null;
     /** The chat message the item was used from */
     message?: ChatMessagePF2e | null;

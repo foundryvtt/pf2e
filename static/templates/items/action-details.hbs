@@ -2,7 +2,7 @@
 
 {{#unless (eq item.system.actionType.value "passive")}}
     {{> (resolvePath "templates/items/partials/self-applied-effect.hbs")}}
-    {{> (resolvePath "templates/items/partials/summon.hbs")}}
+    {{> (resolvePath "templates/items/partials/summon.hbs") summon}}
 {{/unless}}
 {{formGroup fields.deathNote value=data.deathNote rootId=fieldRootId}}
 
