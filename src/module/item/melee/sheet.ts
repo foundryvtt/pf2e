@@ -26,6 +26,7 @@ export class MeleeSheetPF2e extends ItemSheetPF2e<MeleePF2e> {
             ...sheetData,
             attackActions: R.mapValues(NPC_ATTACK_ACTIONS, (a) => _loc(a)),
             areaShapes: R.mapToObj(EFFECT_AREA_SHAPES, (s) => [s, `PF2E.Area.Shape.${s}`]),
+            saveTypes: CONFIG.PF2E.saves,
             damageTypes: CONFIG.PF2E.damageTypes,
             damageCategories: damageCategoriesUnique,
             attackEffects: createSheetOptions(this.getAttackEffectOptions(), item.system.attackEffects),
@@ -88,6 +89,7 @@ export class MeleeSheetPF2e extends ItemSheetPF2e<MeleePF2e> {
 interface MeleeSheetData extends ItemSheetDataPF2e<MeleePF2e> {
     attackActions: Record<string, string>;
     areaShapes: Record<EffectAreaShape, string>;
+    saveTypes: ConfigPF2e["PF2E"]["saves"];
     damageTypes: ConfigPF2e["PF2E"]["damageTypes"];
     damageCategories: Record<DamageCategoryUnique, string>;
     attackEffects: SheetOptions;

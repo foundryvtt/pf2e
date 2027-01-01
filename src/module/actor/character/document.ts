@@ -1228,6 +1228,7 @@ class CharacterPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e
                             actionCost,
                             options,
                             area,
+                            save: { statistic: "reflex", basic: true },
                         });
                     },
                 },
