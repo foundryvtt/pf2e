@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>These implants reinforce your spinal column with nanocarbon rods, improving your leverage while lifting and carrying. You can carry up to 1 additional Bulk without becoming encumbered, and you gain a +1 item bonus to your Fortitude DC against checks to [[/act reposition]] or [[/act shove]] you.</p>"
+            "value": "<p>These implants reinforce your spinal column with nanocarbon rods, improving your leverage while lifting and carrying. You can carry up to 1 additional Bulk without becoming @UUID[Compendium.sf2e.conditions.Item.Encumbered], and you gain a +1 item bonus to your Fortitude DC against checks to [[/act reposition]] or [[/act shove]] you.</p>"
         },
         "hardness": 0,
         "hp": {
@@ -35,7 +35,30 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "action:shove",
+                            "action:reposition"
+                        ]
+                    }
+                ],
+                "selector": [
+                    "fortitude"
+                ],
+                "type": "item",
+                "value": 1
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "add",
+                "path": "inventory.bulk.encumberedAfterAddend",
+                "value": 1
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

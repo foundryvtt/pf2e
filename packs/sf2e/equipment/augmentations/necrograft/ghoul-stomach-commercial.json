@@ -39,10 +39,68 @@
             {
                 "key": "FlatModifier",
                 "predicate": [
-                    "ghoul-stomach"
+                    {
+                        "or": [
+                            {
+                                "and": [
+                                    "item:trait:injested",
+                                    "item:trait:poison"
+                                ]
+                            },
+                            "action:retch"
+                        ]
+                    }
                 ],
                 "selector": [
                     "fortitude"
+                ],
+                "type": "item",
+                "value": 1
+            },
+            {
+                "key": "RollOption",
+                "label": "SF2E.SpecificRule.Equipment.GhoulStomach.HungerSated",
+                "option": "hunger-sated",
+                "toggleable": true
+            },
+            {
+                "hideIfDisabled": true,
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "not": "hunger-sated"
+                    }
+                ],
+                "selector": [
+                    "all-speeds"
+                ],
+                "type": "item",
+                "value": -5
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "hunger-sated"
+                ],
+                "selector": [
+                    "all-speeds"
+                ],
+                "type": "item",
+                "value": 5
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "hunger-sated",
+                    {
+                        "or": [
+                            "action:high-jump",
+                            "action:long-jump"
+                        ]
+                    }
+                ],
+                "selector": [
+                    "athletics"
                 ],
                 "type": "item",
                 "value": 1

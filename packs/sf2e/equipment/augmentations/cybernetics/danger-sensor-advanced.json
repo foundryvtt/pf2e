@@ -38,6 +38,21 @@
         "rules": [
             {
                 "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            {
+                                "or": [
+                                    "target:type:character",
+                                    "target:type:npc",
+                                    "target:type:familiar",
+                                    "target:type:hazard"
+                                ]
+                            },
+                            "check:type:initiative"
+                        ]
+                    }
+                ],
                 "selector": [
                     "perception"
                 ],

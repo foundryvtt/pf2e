@@ -10,7 +10,7 @@
         },
         "containerId": null,
         "description": {
-            "value": "<p>A <em>chronoculus eye</em> is an ocular implant that allows you to see in a wide spectrum of wavelengths as well as partially predict the future. You gain darkvision, you aren't @UUID[Compendium.sf2e.conditions.Item.Off-Guard] to hidden, undetected, or flanking creatures of your level or lower, and you gain a +2 item bonus to Perception checks for initiative.</p><hr /><p><strong>Activate—Wide-Spectrum Scan</strong> <span class=\"action-glyph\">1</span></p>\n<p><strong>Frequency</strong> once per 10 minutes</p>\n<p><strong>Effect</strong> Until the start of your next turn, you gain the effects of a 7th-rank truesight spell and can see infrared and ultraviolet light as well as all other wavelengths of light and radiation.</p><hr /><p><strong>Activate—Future Sight</strong> <span class=\"action-glyph\">r</span> (fortune)</p>\n<p><strong>Frequency</strong> once per hour</p>\n<p><strong>Trigger</strong> You fail or critically fail an attack roll or saving throw</p>\n<p><strong>Effect</strong> You roll the triggering attack roll or saving throw again, taking the second result.</p>"
+            "value": "<p>A <em>chronoculus eye</em> is an ocular implant that allows you to see in a wide spectrum of wavelengths as well as partially predict the future. You gain darkvision, you aren't @UUID[Compendium.sf2e.conditions.Item.Off-Guard] to @UUID[Compendium.sf2e.conditions.Item.Hidden], @UUID[Compendium.sf2e.conditions.Item.Undetected], or flanking creatures of your level or lower, and you gain a +2 item bonus to Perception checks for initiative.</p><hr /><p><strong>Activate—Wide-Spectrum Scan</strong> <span class=\"action-glyph\">1</span></p>\n<p><strong>Frequency</strong> once per 10 minutes</p>\n<p><strong>Effect</strong> Until the start of your next turn, you gain the effects of a 7th-rank @UUID[Compendium.sf2e.spells.Item.Truesight] spell and can see infrared and ultraviolet light as well as all other wavelengths of light and radiation.</p><hr /><p><strong>Activate—Future Sight</strong> <span class=\"action-glyph\">r</span> (fortune)</p>\n<p><strong>Frequency</strong> once per hour</p>\n<p><strong>Trigger</strong> You fail or critically fail an attack roll or saving throw</p>\n<p><strong>Effect</strong> You roll the triggering attack roll or saving throw again, taking the second result.</p>"
         },
         "hardness": 0,
         "hp": {
@@ -38,11 +38,20 @@
         "rules": [
             {
                 "key": "FlatModifier",
+                "predicate": [
+                    "check:type:initiative"
+                ],
                 "selector": [
-                    "initiative"
+                    "perception"
                 ],
                 "type": "item",
                 "value": 2
+            },
+            {
+                "key": "ActiveEffectLike",
+                "mode": "override",
+                "path": "system.attributes.flanking.flatFootable",
+                "value": "@actor.level"
             }
         ],
         "size": "med",

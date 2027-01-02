@@ -35,7 +35,52 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "choices": [
+                    {
+                        "label": "PF2E.Actor.Speed.Type.Burrow",
+                        "predicate": [
+                            "speed:burrow"
+                        ],
+                        "value": "burrow-speed"
+                    },
+                    {
+                        "label": "PF2E.Actor.Speed.Type.Climb",
+                        "predicate": [
+                            "speed:climb"
+                        ],
+                        "value": "climb-speed"
+                    },
+                    {
+                        "label": "PF2E.Actor.Speed.Type.Fly",
+                        "predicate": [
+                            "speed:fly"
+                        ],
+                        "value": "fly-speed"
+                    },
+                    {
+                        "label": "PF2E.Actor.Speed.Type.Swim",
+                        "predicate": [
+                            "speed:swim"
+                        ],
+                        "value": "swim-speed"
+                    }
+                ],
+                "flag": "mobilityEnhancerSpeed",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.MovementType",
+                "selection": "fly-speed"
+            },
+            {
+                "key": "FlatModifier",
+                "selector": [
+                    "{item|flags.system.rulesSelections.mobilityEnhancerSpeed}"
+                ],
+                "type": "item",
+                "value": 5
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

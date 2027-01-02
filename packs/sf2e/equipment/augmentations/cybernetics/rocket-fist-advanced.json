@@ -35,7 +35,48 @@
             "title": "Starfinder Tech Core"
         },
         "quantity": 1,
-        "rules": [],
+        "rules": [
+            {
+                "key": "RollOption",
+                "label": "SF2E.SpecificRule.Equipment.RocketFist.RocketPunch",
+                "option": "rocket-punch",
+                "toggleable": true
+            },
+            {
+                "definition": [
+                    {
+                        "or": [
+                            "item:slug:basic-unarmed",
+                            "item:slug:fist"
+                        ]
+                    }
+                ],
+                "key": "AdjustStrike",
+                "mode": "add",
+                "predicate": [
+                    "rocket-punch"
+                ],
+                "property": "weapon-traits",
+                "value": "thrown-60"
+            },
+            {
+                "definition": [
+                    {
+                        "or": [
+                            "item:slug:basic-unarmed",
+                            "item:slug:fist"
+                        ]
+                    }
+                ],
+                "key": "AdjustStrike",
+                "mode": "add",
+                "predicate": [
+                    "rocket-punch"
+                ],
+                "property": "weapon-traits",
+                "value": "tethered"
+            }
+        ],
         "size": "med",
         "traits": {
             "rarity": "common",

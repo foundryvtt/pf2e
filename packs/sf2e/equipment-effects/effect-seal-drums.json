@@ -1,0 +1,132 @@
+{
+    "_id": "IPeOJvguAjIpMABW",
+    "img": "icons/commodities/biological/ear-grey-brown.webp",
+    "name": "Effect: Seal Drums",
+    "system": {
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.sf2e.equipment.Item.Hollowed Eardrums (Commercial)], @UUID[Compendium.sf2e.equipment.Item.Hollowed Eardrums (Tactical)], @UUID[Compendium.sf2e.equipment.Item.Hollowed Eardrums (Advanced)], @UUID[Compendium.sf2e.equipment.Item.Hollowed Eardrums (Elite)]</p>\n<p>You gain resistance to sonic damage, a +1 circumstance bonus to saving throws against auditory effects. If your hollowed eardrums aren't elite, you also take a –1 circumstance penalty to Perception checks to hear.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "fromSpell": false,
+        "level": {
+            "value": 4
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Starfinder Tech Core"
+        },
+        "rules": [
+            {
+                "adjustName": false,
+                "choices": [
+                    {
+                        "label": "PF2E.Item.Physical.Grade.commercial",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-commercial",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 3
+                    },
+                    {
+                        "label": "PF2E.Item.Physical.Grade.tactical",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-tactical",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 6
+                    },
+                    {
+                        "label": "PF2E.Item.Physical.Grade.advanced",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-advanced",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 12
+                    },
+                    {
+                        "label": "PF2E.Item.Physical.Grade.elite",
+                        "predicate": [
+                            {
+                                "or": [
+                                    "parent:origin:item:slug:hollowed-eardrums-elite",
+                                    {
+                                        "not": "parent:origin:item"
+                                    }
+                                ]
+                            }
+                        ],
+                        "value": 15
+                    }
+                ],
+                "flag": "sealDrums",
+                "key": "ChoiceSet",
+                "prompt": "PF2E.SpecificRule.Prompt.Grade",
+                "rollOption": "seal-eardrums"
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "hearing",
+                    {
+                        "not": "parent:origin:item:slug:hollowed-eardrums-elite"
+                    }
+                ],
+                "selector": [
+                    "perception"
+                ],
+                "value": -1
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:auditory"
+                ],
+                "selector": [
+                    "saving-throw"
+                ],
+                "type": "circumstance",
+                "value": 1
+            },
+            {
+                "key": "Resistance",
+                "type": "sonic",
+                "value": "{item|flags.system.rulesSelections.sealDrums}"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "value": []
+        }
+    },
+    "type": "effect"
+}
